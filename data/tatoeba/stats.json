@@ -1,0 +1,51 @@
+{
+  "version": "OPUS Tatoeba v2026-07-08 en-tr (Moses)",
+  "seed": 13,
+  "raw_pairs": 686483,
+  "removed": {
+    "length_ratio": 1600,
+    "too_long": 309,
+    "turkish_chars_in_english": 61,
+    "exact_duplicate": 80
+  },
+  "kept_pairs": 684433,
+  "groups": 632764,
+  "split_pairs": {
+    "train": 616213,
+    "dev": 34006,
+    "test": 34214
+  },
+  "split_groups": {
+    "train": 569640,
+    "dev": 31436,
+    "test": 31688
+  },
+  "test_sources": 31688,
+  "multi_ref_sources": 1980,
+  "traps_available": {
+    "negation": 14674,
+    "antonym": 4116,
+    "number": 1013,
+    "role": 787,
+    "time": 503,
+    "omission": 1315
+  },
+  "traps_written": {
+    "negation": 300,
+    "antonym": 300,
+    "number": 300,
+    "role": 300,
+    "time": 300,
+    "omission": 300
+  },
+  "fluency_model": "gpt2",
+  "fluency_threshold": 1.5,
+  "traps_fluent": {
+    "negation": 193,
+    "antonym": 169,
+    "number": 277,
+    "role": 224,
+    "time": 136,
+    "omission": 147
+  }
+}

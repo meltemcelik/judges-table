@@ -1,0 +1,13 @@
+# Raw data and large files: regenerate with data/prepare_data.py
+data/Tatoeba.en-tr.*
+Tatoeba.en-tr.*
+data/tatoeba/train.tsv
+*.zip
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
