@@ -1,7 +1,7 @@
 # Judges' Table 
 
 **Candidate selection and error detection for Turkish→English machine translation with decision models.**
-COE025 Natural Language Processing · Project 4: Language Translation
+COE025 Natural Language Processing · Project 4: Machine Translation
 
 ---
 
