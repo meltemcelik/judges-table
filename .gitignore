@@ -11,3 +11,7 @@ data/tatoeba/train.tsv
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Training runs and checkpoints (kept on Google Drive)
+runs/
+*.pt
