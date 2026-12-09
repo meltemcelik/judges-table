@@ -1,0 +1,33 @@
+{
+  "data_dir": "data/tatoeba",
+  "run_dir": "/content/drive/MyDrive/judges-table/runs/attn_seed2",
+  "spm_model": "/content/drive/MyDrive/judges-table/runs/spm/tr_en_bpe16k.model",
+  "vocab_size": 16000,
+  "seed": 2,
+  "no_attention": false,
+  "emb": 256,
+  "hid": 512,
+  "enc_layers": 2,
+  "att_dim": 512,
+  "dropout": 0.3,
+  "batch_size": 128,
+  "lr": 0.001,
+  "label_smoothing": 0.1,
+  "clip": 1.0,
+  "max_epochs": 12,
+  "patience": 3,
+  "max_len": 64,
+  "dev_size": 2000,
+  "max_train": 0,
+  "no_amp": false,
+  "resume": false,
+  "model": {
+    "vocab": 16000,
+    "emb": 256,
+    "hid": 512,
+    "enc_layers": 2,
+    "att_dim": 512,
+    "dropout": 0.3,
+    "use_attention": true
+  }
+}

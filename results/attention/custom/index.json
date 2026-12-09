@@ -1,0 +1,20 @@
+[
+  {
+    "file": "attention_01_custom.png",
+    "type": "custom",
+    "tr": "Yarın toplantıya katılmayacağım.",
+    "output": "I won't attend the meeting tomorrow."
+  },
+  {
+    "file": "attention_02_custom.png",
+    "type": "custom",
+    "tr": "Tom Mary'yi aradı.",
+    "output": "Tom called Mary."
+  },
+  {
+    "file": "attention_03_custom.png",
+    "type": "custom",
+    "tr": "İki erkek kardeşim var.",
+    "output": "I have two brothers."
+  }
+]

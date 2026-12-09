@@ -37,7 +37,8 @@ Owner: Member 2 (Berk)
 | `attn_seed1`, `attn_seed2`, `attn_seed3` | `--seed 1/2/3` | baseline, mean ± sd over seeds |
 | `noattn_seed1` | `--no-attention --seed 1` | attention ablation |
 
-`candidates.jsonl` for the team comes from the attention run with the best dev BLEU.
+`candidates.jsonl` for the team comes from `attn_seed1` (fixed hand-off seed; its candidates were ready first).
+Results of all runs are in `results/seq2seq_bleu.csv`; see `contributions/` for the analysis.
 
 ## Output contract: `candidates.jsonl`
 

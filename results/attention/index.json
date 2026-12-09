@@ -1,0 +1,50 @@
+[
+  {
+    "file": "attention_01_negation.png",
+    "type": "negation",
+    "tr": "Ragbi bir açık hava oyunudur.",
+    "output": "The rugby is a fresh air."
+  },
+  {
+    "file": "attention_02_negation.png",
+    "type": "negation",
+    "tr": "O, hırsızlık şüphesi altında.",
+    "output": "She's under the thief."
+  },
+  {
+    "file": "attention_03_role.png",
+    "type": "role",
+    "tr": "Tom Mary'ye onun gerçekten cevap vermek istemediği bir soru sordu.",
+    "output": "Tom asked Mary if she really wanted to answer."
+  },
+  {
+    "file": "attention_04_role.png",
+    "type": "role",
+    "tr": "Tom Mary'nin onu çok iyi yapamadığını biliyor.",
+    "output": "Tom knows Mary can't do that very well."
+  },
+  {
+    "file": "attention_05_number.png",
+    "type": "number",
+    "tr": "Genellikle yaklaşık saat 6:30 da kalkarım.",
+    "output": "I usually wake up at 6:30."
+  },
+  {
+    "file": "attention_06_number.png",
+    "type": "number",
+    "tr": "Saat beşte çay molamız var.",
+    "output": "We have tea to five at five."
+  },
+  {
+    "file": "attention_07_time.png",
+    "type": "time",
+    "tr": "Geçen hafta onu seninle tanıştırmıştım.",
+    "output": "I introduced it to you last week."
+  },
+  {
+    "file": "attention_08_time.png",
+    "type": "time",
+    "tr": "O geçen yıl oldu.",
+    "output": "That happened last year."
+  }
+]

@@ -1,0 +1,142 @@
+# Individual contribution — Berk Ötün
+
+- **Student name:** Berk Ötün
+- **Student ID:** 220901605
+- **GitHub account:** berkotun
+- **Project role:** Seq2seq Baseline, Candidate Generation and Attention Analysis (Member 2)
+
+## Scope of my work (2026-12-09)
+
+I built the translation model that the whole Judges' Table pipeline starts from: a GRU encoder–decoder
+with Bahdanau attention, trained from scratch on Member 1's Tatoeba TR→EN split. Beam search on this
+model produces up to 8 candidate translations per test sentence, and those candidates are what
+CometKiwi and the decision models (Laya, JEV, …) re-rank and audit. My main deliverable for the team is
+`data/tatoeba/candidates.jsonl`, in the format fixed in the file contracts
+(`id, tr, candidates, scores, model`).
+
+## Implementation (`src/seq2seq/`)
+
+- **`data.py`:** reads the splits and multi-reference test file, trains a shared SentencePiece BPE model
+  (16k vocabulary, Turkish and English together), length-sorted batching and padding.
+- **`model.py`:** 2-layer bidirectional GRU encoder (hidden 512, embeddings 256), additive (Bahdanau)
+  attention, GRU-cell decoder with a deep output layer, greedy decoding and batched beam search with a
+  length penalty ((5 + len) / 6)^0.6. A `--no-attention` switch replaces the attention context with a
+  fixed encoder summary, for the ablation. The model has 48.0 M parameters.
+- **`train.py`:** Adam (lr 1e-3), label smoothing 0.1, dropout 0.3, gradient clipping 1.0, batch 128,
+  mixed precision on GPU. After every epoch it measures greedy BLEU on 2,000 dev sources (all references),
+  halves the learning rate when dev BLEU stalls, and keeps the best checkpoint. Checkpoints go to
+  Google Drive and `--resume` continues a run after a Colab disconnect.
+- **`generate.py`:** beam 8 over all 31,688 test sources, keeping up to 8 unique strings per source;
+  resumable, about 17 sentences per second on a T4 (≈ 31 minutes per run).
+- **`evaluate.py`:** sacreBLEU BLEU and chrF of the first candidate against all references, overall
+  and by source length (1–5, 6–10, 11–15, 16+ words), and mean ± sd over seeds.
+- **`plot_attention.py`:** attention heat maps for trap sentences and custom sentences.
+- **`colab_seq2seq.ipynb`:** the whole workflow as a Colab notebook.
+- **`tests/test_seq2seq.py`:** 5 unit tests (target shifting, batching, output shapes, padding
+  invariance, and a copy task the model must learn with beam outputs sorted by score). All 5 pass
+  locally and on Colab.
+
+## Runs and results
+
+I trained three attention models (seeds 1, 2, 3; 12 epochs each, about 5.6 minutes per epoch on a T4)
+and one model without attention (seed 1).
+
+| Run | Epochs | Best dev BLEU (greedy) |
+| --- | --- | --- |
+| `attn_seed1` | 12 | 39.49 |
+| `attn_seed2` | 12 | 42.58 |
+| `attn_seed3` | 12 | 39.51 |
+| `noattn_seed1` | 12 | 41.05 |
+
+Test results of `attn_seed1` (beam 8, first candidate, 31,688 sources, multi-reference):
+
+| Source length | Sentences | BLEU | chrF |
+| --- | --- | --- | --- |
+| all | 31,688 | 47.04 | 62.26 |
+| 1–5 | 21,299 | 51.57 | 65.55 |
+| 6–10 | 9,833 | 44.07 | 60.38 |
+| 11–15 | 493 | 20.10 | 40.36 |
+| 16+ | 63 | 8.63 | 27.46 |
+
+Attention seeds (mean ± sd over seeds 1–3) against the model without attention (seed 1), same test set:
+
+| Source length | Attention, 3 seeds BLEU | No attention BLEU | Attention, 3 seeds chrF | No attention chrF |
+| --- | --- | --- | --- | --- |
+| all | 48.09 ± 1.90 | 48.20 | 63.30 ± 1.66 | 62.39 |
+| 1–5 | 52.57 ± 1.78 | 54.66 | 66.56 ± 1.53 | 67.33 |
+| 6–10 | 45.22 ± 2.11 | 43.20 | 61.46 ± 1.83 | 58.87 |
+| 11–15 | 20.99 ± 1.80 | 14.16 | 41.14 ± 1.55 | 33.86 |
+| 16+ | 10.54 ± 2.49 | 6.00 | 29.74 ± 3.26 | 24.15 |
+
+Per seed (all sentences): seed 1 BLEU 47.04 / chrF 62.26, seed 2 50.29 / 65.21, seed 3 46.95 / 62.42.
+
+**Findings**
+
+- **Attention matters for longer sentences, not for short ones.** Overall, the model without attention
+  is as good as the attention models (BLEU 48.20 vs 48.09 ± 1.90) and even slightly better on 1–5 word
+  sources, which are two thirds of the test set. From 6 words on, attention wins, and the gap grows with
+  length: +2.0 BLEU on 6–10, +6.8 on 11–15 and +4.5 on 16+ words (chrF: +2.6, +7.3, +5.6). With a
+  fixed-size sentence summary the decoder loses information on long inputs, which is the problem
+  attention was designed to solve. The overall score hides this because Tatoeba sentences are short; only 556 of 31,688 test sources
+  have more than 10 words, so the long-sentence buckets are small and their numbers are noisy.
+- **Quality drops sharply with sentence length.** For the attention models BLEU falls from 52.6 on
+  1–5 word sources to 10.5 on 16+ word sources (seed 1: 51.6 to 8.6). Most Tatoeba sentences are short, so the overall score is driven by the short ones.
+- **The learning-rate schedule, not the seed, explains most of the gap between seeds.** In seed 2 dev
+  BLEU stalled at epochs 6–7, the learning rate was halved (1e-3 → 5e-4), and dev BLEU jumped from 37.6
+  to 41.5 in the next epoch. Seeds 1 and 3 kept improving slowly, so their learning rate stayed at
+  1e-3 (seed 3 was halved only after its last epoch). On the test set seed 2 is also clearly better
+  (BLEU 50.29 vs 47.04 and 46.95). This also means the models were still improving at 12 epochs and are not fully converged;
+  a fixed decay schedule or more epochs would probably raise all seeds. The model without
+  attention never had its learning rate reduced either and was still gaining at epoch 12
+  (dev BLEU 40.5 → 41.0).
+- **The baseline makes exactly the kinds of errors the judges should catch.** Examples from the trap
+  sources: "Tom Mary'ye onun gerçekten cevap vermek istemediği bir soru sordu." → "Tom asked Mary if she
+  really wanted to answer." (the negation is lost), "O, hırsızlık şüphesi altında." → "She's under the
+  thief." (meaning changed), "Saat beşte çay molamız var." → "We have tea to five at five." (repetition).
+  These are fluent-looking outputs with wrong meaning, which supports the motivation for re-ranking and
+  auditing the beam candidates.
+
+## Hand-off to the team
+
+- `data/tatoeba/candidates.jsonl` comes from `attn_seed1`. I fixed the hand-off seed to seed 1 instead
+  of selecting the best dev BLEU seed, because seed 1's candidates were ready first and the Colab GPU
+  quota ran out before the other runs had finished. Seed 2 is better (dev BLEU 42.58 vs 39.49, test BLEU 50.29 vs 47.04); its
+  candidates stay in the team Google Drive (`runs/attn_seed2/test_candidates.jsonl`) for comparison.
+- `results/seq2seq_bleu.csv` (BLEU/chrF per run, per length bucket and mean ± sd, with sacreBLEU
+  signatures), `results/seq2seq_runs/` (config and per-epoch metrics of every run) and
+  `results/attention/` (heat maps).
+
+## Problems and how I solved them
+
+- **Colab disconnects and the free GPU quota.** The quota ran out after seed 1, seed 2 and most of
+  seed 3. Because every checkpoint is saved to Google Drive, I continued the remaining runs with
+  `--resume` from the last finished epoch (seed 3 resumed from epoch 9) instead of starting again.
+- **Seed 2 restart.** Seed 2 was interrupted during its first epoch and restarted from scratch with the
+  same seed, which is why its `metrics.jsonl` lists epoch 1 twice.
+- **Checking that the model can learn at all.** Before the long runs I trained the model on a small
+  copy task; with a fixed learning rate it reproduced 60 / 60 sequences exactly, which confirmed that
+  the encoder, attention, decoder and beam search are wired correctly.
+
+The following are not my responsibility and are assigned to other team members: the data pipeline and
+trap set (Member 1), the decision-model adapters (Member 3), the evaluation including the E1 trap test
+(Member 4), and calibration, order-bias analysis, demo and presentation (Member 5). The final README
+and the presentation remain shared deliverables.
+
+## Attribution limitations
+
+The seq2seq code, unit tests, notebook and this text were prepared with AI assistance under my
+direction. I ran all training, generation, evaluation and plotting myself on Google Colab, checked the
+logs and results, and committed the work from my own GitHub account. The model is a small baseline
+trained from scratch on Tatoeba only; it is not meant to compete with pretrained MT systems. Dev BLEU
+for model selection uses greedy decoding on 2,000 dev sources, while test results use beam 8, so the
+two numbers are not directly comparable. Each configuration was trained for a fixed 12 epochs because
+of the limited GPU time.
+
+## Evidence
+
+- Commit `a45846b` (seq2seq code) and the commit "Add seq2seq results, candidates.jsonl and Berk's contribution" on `main` in
+  `meltemcelik/judges-table`.
+- `src/seq2seq/`, `tests/test_seq2seq.py`, `data/tatoeba/candidates.jsonl`, `results/seq2seq_bleu.csv`,
+  `results/seq2seq_runs/`, `results/attention/` and this file's Git history.
+- Reproduce: open `src/seq2seq/colab_seq2seq.ipynb` on a T4 GPU, put `train.tsv` in
+  `MyDrive/judges-table/`, and run the cells in order.

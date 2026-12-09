@@ -1,0 +1,22 @@
+run,bucket,sources,BLEU,chrF,bleu_signature,chrf_signature
+attn_seed1,all,31688,47.04,62.26,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed1,src_words_1-5,21299,51.57,65.55,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed1,src_words_6-10,9833,44.07,60.38,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed1,src_words_11-15,493,20.1,40.36,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed1,src_words_16+,63,8.63,27.46,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed2,all,31688,50.29,65.21,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed2,src_words_1-5,21299,54.62,68.32,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed2,src_words_6-10,9833,47.66,63.57,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed2,src_words_11-15,493,23.06,42.92,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed2,src_words_16+,63,13.36,33.48,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed3,all,31688,46.95,62.42,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed3,src_words_1-5,21299,51.52,65.81,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed3,src_words_6-10,9833,43.94,60.43,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed3,src_words_11-15,493,19.81,40.14,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+attn_seed3,src_words_16+,63,9.63,28.29,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+noattn_seed1,all,31688,48.2,62.39,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+noattn_seed1,src_words_1-5,21299,54.66,67.33,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+noattn_seed1,src_words_6-10,9833,43.2,58.87,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+noattn_seed1,src_words_11-15,493,14.16,33.86,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+noattn_seed1,src_words_16+,63,6.0,24.15,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
+"attn (mean+-sd, 3 seeds)",all,31688,48.09 +- 1.90,63.30 +- 1.66,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0
