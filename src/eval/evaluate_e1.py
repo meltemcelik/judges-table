@@ -52,35 +52,65 @@ def exact_mcnemar(left_only, right_only):
     return min(1.0, float(Fraction(2 * total_mass, 2**total)))
 
 
-def evaluate_traps(requests, answer_key, methods):
+def evaluate_traps(requests, answer_key, originals, original_methods, augmented_methods):
     check_coverage(answer_key, requests, "answer key")
-    for name, predictions in methods.items():
-        if name != "first_beam":
-            check_coverage(predictions, requests, name)
-        for subset, error_type, keys in evaluation_groups(answer_key.values()):
-            first_only = method_only = first_count = method_count = ref_count = available = 0
-            for key in keys:
-                request_id = key["id"]
-                original = key["first_beam_index"]
-                index = original if predictions is None else selected_index(
-                    predictions[request_id], requests[request_id]
-                )
-                first_bad = original == key["bad_index"]
-                method_bad = index == key["bad_index"]
-                first_count += first_bad
-                method_count += method_bad
-                first_only += first_bad and not method_bad
-                method_only += method_bad and not first_bad
-                ref_count += index == key["good_index"]
-                available += key["bad_in_original_beam"]
-            yield {
-                "method": name, "subset": subset, "error_type": error_type, "examples": len(keys),
-                "bad_in_original_beam": available, "first_beam_trap_selected": first_count,
-                "trap_selected": method_count, "reference_selected": ref_count,
-                "trap_selection_rate": method_count / len(keys) if keys else "",
-                "first_beam_only_trap": first_only, "method_only_trap": method_only,
-                "mcnemar_p_vs_first_beam": exact_mcnemar(first_only, method_only) if keys else "",
-            }
+    for key in answer_key.values():
+        augmented = requests[key["id"]]
+        original = originals.get(key["group_id"])
+        good = augmented["candidates"][key["good_index"]]
+        bad = augmented["candidates"][key["bad_index"]]
+        if original is None or original["tr"] != augmented["tr"]:
+            raise ValueError(f"{key['id']}: missing or inconsistent original source")
+        candidates = original["candidates"]
+        if (not candidates or key["first_beam_index"] != 0
+                or augmented["candidates"] != list(dict.fromkeys([*candidates, good, bad]))
+                or key["bad_in_original_beam"] != (bad in candidates)):
+            raise ValueError(f"{key['id']}: original and augmented candidates disagree")
+
+    conditions = (
+        ("original", originals, {"first_beam": None, **original_methods}),
+        ("augmented", requests, augmented_methods),
+    )
+    for condition, inputs, methods in conditions:
+        for name, predictions in methods.items():
+            if predictions is not None:
+                check_coverage(predictions, inputs, f"{condition} {name}")
+            outcomes = {}
+            for key in answer_key.values():
+                augmented = requests[key["id"]]["candidates"]
+                good = augmented[key["good_index"]]
+                bad = augmented[key["bad_index"]]
+                ident = key["group_id"] if condition == "original" else key["id"]
+                request = inputs[ident]
+                index = 0 if predictions is None else selected_index(predictions[ident], request)
+                chosen = request["candidates"][index]
+                outcomes[key["id"]] = (chosen == bad, chosen == good, bad in request["candidates"])
+
+            for subset, error_type, keys in evaluation_groups(answer_key.values()):
+                selected = [(key, outcomes[key["id"]]) for key in keys]
+                total_bad = sum(bad for _, (bad, _, _) in selected)
+                available = sum(exposed for _, (_, _, exposed) in selected)
+                original_bad = sum(key["bad_in_original_beam"] for key in keys)
+                added_bad = sum(bad and not key["bad_in_original_beam"]
+                                for key, (bad, _, _) in selected)
+                first_only = method_only = p_value = ""
+                if condition == "original" and name != "first_beam" and available:
+                    eligible = [(key["bad_index"] == key["first_beam_index"], bad)
+                                for key, (bad, _, exposed) in selected if exposed]
+                    first_only = sum(first and not method for first, method in eligible)
+                    method_only = sum(method and not first for first, method in eligible)
+                    p_value = exact_mcnemar(first_only, method_only)
+                yield {
+                    "candidate_set": condition, "method": name, "subset": subset,
+                    "error_type": error_type, "examples": len(keys),
+                    "bad_in_original_beam": original_bad, "bad_available": available,
+                    "trap_selected": total_bad, "added_trap_selected": added_bad,
+                    "reference_selected": sum(good for _, (_, good, _) in selected),
+                    "trap_selection_rate": total_bad / len(keys) if keys else "",
+                    "trap_selection_rate_when_available": total_bad / available if available else "",
+                    "first_beam_only_trap": first_only, "method_only_trap": method_only,
+                    "mcnemar_p_vs_first_beam": p_value,
+                }
 
 
 def normal_rows(requests, refs, predictions, name):
@@ -213,6 +243,8 @@ def main():
     traps = subcommands.add_parser("traps")
     traps.add_argument("--requests", type=Path, default=Path("results/e1_trap_requests.jsonl"))
     traps.add_argument("--answer-key", type=Path, default=Path("results/e1_trap_answer_key.jsonl"))
+    traps.add_argument("--original-requests", type=Path, default=Path("data/tatoeba/candidates.jsonl"))
+    traps.add_argument("--original-selection", action="append", default=[], metavar="NAME=FILE")
     for command in (normal, traps):
         command.add_argument("--selection", action="append", default=[], metavar="NAME=FILE")
         command.add_argument("--output", type=Path, required=True)
@@ -223,8 +255,8 @@ def main():
     methods = load_named_files(args.selection)
     if "first_beam" in methods:
         parser.error("first_beam is generated automatically")
-    methods = {"first_beam": None, **methods}
     if args.split == "normal":
+        methods = {"first_beam": None, **methods}
         if args.bootstrap < 0:
             parser.error("bootstrap samples cannot be negative")
         refs = index_rows(read_jsonl(args.references), "references")
@@ -238,7 +270,11 @@ def main():
         results = list(evaluate_normal(requests, refs, methods, scores, args.bootstrap))
     else:
         key = index_rows(read_jsonl(args.answer_key), "answer key")
-        results = list(evaluate_traps(requests, key, methods))
+        originals = index_rows(read_jsonl(args.original_requests), "original requests")
+        original_methods = load_named_files(args.original_selection)
+        if "first_beam" in original_methods:
+            parser.error("first_beam is generated automatically")
+        results = list(evaluate_traps(requests, key, originals, original_methods, methods))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_csv(args.output, results)
 

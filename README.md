@@ -175,8 +175,9 @@ if time allows. Two models are enough for the comparison.
 re-ranking, V1, V2, V3, and the `opus-mt-tr-en` ceiling. BLEU, chrF and COMET are reported on the
 Tatoeba test set, with an oracle row showing the best of the 8 candidates. In the trap test, the
 reference and the trap are added to the seq2seq candidates for every trap source, and we measure how
-often each method picks the trap. CometKiwi is expected to look good on COMET, so the main decision
-rests on the trap rate.
+often each method picks the trap. Compare first-beam with re-rankers on
+their shared original lists, and compare augmented trap rates among
+methods that see the same augmented candidates.
 
 See the [E1 evaluation instructions](src/eval/README.md) for the first-beam
 results, the punctuation and case sensitivity check, and the distinction

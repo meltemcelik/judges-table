@@ -79,6 +79,7 @@ python3 -m src.eval.evaluate_e1 normal --selection kiwi=results/kiwi_normal.json
   --comet-scores first_beam=results/comet_first_beam.jsonl --comet-scores kiwi=results/comet_kiwi.jsonl \
   --bootstrap 1000 --output results/e1_normal_quality.csv
 python3 -m src.eval.evaluate_e1 traps --selection kiwi=results/kiwi_traps.jsonl \
+  --original-selection kiwi=results/kiwi_normal.jsonl \
   --output results/e1_trap_comparison.csv
 ```
 
@@ -98,10 +99,24 @@ the highest sentence-level chrF candidate using the references. It estimates
 potential gains under that criterion and uses information unavailable to a
 normal selector. `--bootstrap 1000` adds paired tests against first-beam.
 
-The trap report records exact McNemar tests on matched requests. Interpret
-this comparison in light of repeated source sentences and the exposure
-difference: first-beam is fixed to the original top candidate, while
-selectors on augmented lists see the added alternatives.
+The trap report uses two candidate conditions:
+
+- `original` evaluates first-beam and all methods supplied with
+  `--original-selection` on the same unmodified beam list. It reports how
+  often the exact trap was already present and the selection rate among
+  those eligible examples. Exact McNemar tests against first-beam are
+  computed only on these matched, eligible original requests. Interpret any
+  p-values cautiously because some trap records share a source sentence.
+- `augmented` reports methods supplied with `--selection` on the list with
+  missing alternatives added. It records how many chosen traps were added
+  and leaves the first-beam comparison blank. Compare augmented results only
+  among methods evaluated on the same augmented requests.
+
+The Colab run produced 2 exact trap selections for each of first-beam and
+CometKiwi among 28 original lists containing the trap. CometKiwi chose the
+trap on 49 of 1,800 augmented lists, including 47 in which the trap was
+added. These are counts under the dataset's original labels; see the
+label issue above.
 
 ## E2 pair and audit evaluation
 

@@ -17,17 +17,42 @@ def fixtures():
 
 def test_augmented_selection_keeps_original_first_candidate():
     requests, keys = fixtures()
+    originals = {"source": {"id": "source", "tr": "Gelme.", "candidates": ["Come.", "Stay away."]}}
     chosen = {ident: {"selected_index": 2} for ident in requests}
-    rows = list(evaluate_traps(requests, keys, {"first_beam": None, "reranker": chosen}))
+    original = {"source": {"selected_index": 1}}
+    rows = list(evaluate_traps(requests, keys, originals, {"reranker": original}, {"reranker": chosen}))
     first = rows[0]
-    reranked = next(row for row in rows if row["method"] == "reranker")
+    reranked = next(row for row in rows if row["candidate_set"] == "augmented")
+    original_reranked = next(row for row in rows
+                             if row["candidate_set"] == "original" and row["method"] == "reranker")
     assert first["trap_selected"] == 2
     assert reranked["trap_selected"] == 0
     assert reranked["reference_selected"] == 2
-    assert reranked["mcnemar_p_vs_first_beam"] == 0.5
+    assert reranked["mcnemar_p_vs_first_beam"] == ""
+    assert original_reranked["mcnemar_p_vs_first_beam"] == 0.5
     assert exact_mcnemar(0, 0) == 1
     with pytest.raises(ValueError, match="1 missing IDs"):
-        list(evaluate_traps(requests, keys, {"reranker": dict(list(chosen.items())[:1])}))
+        list(evaluate_traps(requests, keys, originals, {}, {"reranker": dict(list(chosen.items())[:1])}))
+
+
+def test_added_trap_does_not_count_against_original_selector():
+    original = {"id": "source", "tr": "Gelme.", "candidates": ["Don't come.", "Stay away."]}
+    trap = {"id": "trap", "group_id": "source", "tr": "Gelme.", "type": "negation",
+            "good": "Don't come.", "bad": "Come.", "fluent": True}
+    requests, keys = prepare_traps([original], [trap])
+    ident = requests[0]["id"]
+    rows = list(evaluate_traps(
+        {ident: requests[0]}, {ident: keys[0]}, {"source": original},
+        {"selector": {"source": {"selected_index": 1}}},
+        {"selector": {ident: {"selected_index": 2}}},
+    ))
+    overall = {(row["candidate_set"], row["method"]): row for row in rows
+               if row["subset"] == row["error_type"] == "all"}
+    raw = overall["original", "selector"]
+    augmented = overall["augmented", "selector"]
+    assert (raw["bad_available"], raw["trap_selected"], raw["mcnemar_p_vs_first_beam"]) == (0, 0, "")
+    assert (augmented["bad_available"], augmented["trap_selected"], augmented["added_trap_selected"]) == (1, 1, 1)
+    assert augmented["mcnemar_p_vs_first_beam"] == ""
 
 
 def test_normalization_collisions_do_not_change_candidate_identity():
