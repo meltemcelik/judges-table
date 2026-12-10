@@ -58,6 +58,8 @@ whether the target distinction is preserved, changed, or unclear. This
 can catch acceptable paraphrases and errors that differ from the exact trap
 text. See [COMET](https://aclanthology.org/2020.emnlp-main.213/) and
 [ACES](https://aclanthology.org/2025.cl-1.4/).
+The [first-beam examples](../../results/e1_first_beam_examples.md) illustrate
+this distinction with two records from each trap category.
 
 ## E1 method comparison
 
