@@ -175,14 +175,24 @@ if time allows. Two models are enough for the comparison.
 re-ranking, V1, V2, V3, and the `opus-mt-tr-en` ceiling. BLEU, chrF and COMET are reported on the
 Tatoeba test set, with an oracle row showing the best of the 8 candidates. In the trap test, the
 reference and the trap are added to the seq2seq candidates for every trap source, and we measure how
-often each method picks the trap. CometKiwi is expected to look good on COMET, so the main decision
-rests on the trap rate.
+often each method picks the trap. Compare first-beam with re-rankers on
+their shared original lists, and compare augmented trap rates among
+methods that see the same augmented candidates.
+
+See the [E1 evaluation instructions](src/eval/README.md) for the first-beam
+results, the punctuation and case sensitivity check, and the distinction
+between a trap selection and preserving the source meaning.
 
 **E2. Error detection (RQ2).** Every trap is asked in two ways: a `best` choice between the correct
 and the erroneous translation, and an audit of each translation with the yes/no and `error_type`
 questions. The same pairs are scored with CometKiwi (correct if it scores the good translation
 higher). Pairwise accuracy, precision, recall and F1 are reported per error type, on all traps and on
 fluent traps.
+
+The first-beam and CometKiwi E1 results and the CometKiwi E2 pair baseline are available in
+[results/](results/README.md). The team still needs to run Laya and Jev for E1 selection and
+E2 pair selection and error auditing, then regenerate the comparison tables.
+See the [team checklist](src/eval/README.md#team-checklist-for-laya-and-jev).
 
 **E3. Calibration and risk-aware publishing (RQ3).** ECE (10 bins), Brier score and reliability
 diagrams for the yes/no probabilities and the `best` confidences, before and after one-parameter
