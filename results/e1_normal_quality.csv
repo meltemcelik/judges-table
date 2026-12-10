@@ -1,3 +1,4 @@
 method,examples,bleu,chrf,comet,comet_model,bleu_signature,chrf_signature,bootstrap_samples,bleu_p_vs_first_beam,chrf_p_vs_first_beam,comet_p_vs_first_beam,comet_delta_ci_low,comet_delta_ci_high
-first_beam,31688,47.04,62.26,,,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0,,,,,,
+first_beam,31688,47.04,62.26,0.8550736672115413,Unbabel/wmt22-comet-da,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0,1000,,,,,
+kiwi,31688,48.5,64.5,0.8876186624541784,Unbabel/wmt22-comet-da,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0,1000,0.000999000999000999,0.000999000999000999,0.000999000999000999,0.03159614305544011,0.03344887757010342
 oracle_sentence_chrf,31688,62.72,74.47,,,nrefs:9|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:9|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0,,,,,,

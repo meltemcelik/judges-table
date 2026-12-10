@@ -25,8 +25,9 @@ Use `--output-dir` to write the files somewhere other than `results/`:
   Keep this file out of selection requests.
 - `e1_first_beam_trap_rate.csv` counts exact trap selections overall and by
   error type, using all examples and those marked fluent. It also reports how
-  often the trap text was already in the original beam. First-beam can
-  select an injected error only if that text was already the first candidate.
+  often the trap text was already in the original beam. First-beam always
+  selects the first original beam candidate, so appended traps are outside
+  its candidate choice.
 - `e1_first_beam_text_matches.csv` compares raw and normalized first-beam
   text with the good and bad labels. Normalization removes Unicode punctuation,
   applies NFC and case folding, and collapses whitespace. It does not modify
@@ -140,3 +141,24 @@ Audit results use `id`, a boolean `error_detected`, and optionally a
 and F1 using the pair labels, together with type accuracy where labels
 were supplied. Adapter-specific mappings should be documented with the
 predictions, particularly for trap types that have no dedicated audit question.
+
+## Team checklist for Laya and Jev
+
+The decision-model team owns these remaining runs and the combined reports.
+
+- [ ] **E1 normal test.** Run both selectors on the original candidate lists in
+  `data/tatoeba/candidates.jsonl` and save one `id` and zero-based `selected_index`
+  per test sentence. Score the selected outputs with reference COMET and rerun
+  the quality report on the same test set for every method.
+- [ ] **E1 trap test.** Run both selectors on `results/e1_trap_requests.jsonl` as
+  well. Pass their normal selections with `--original-selection` and their
+  augmented selections with `--selection`. Use the original condition to
+  compare with first-beam and the augmented condition to compare methods that
+  saw the same added alternatives.
+- [ ] **E2 pair selection and error audit.** Run both models on
+  `results/e2_pair_requests.jsonl` (1,800 pairs) and
+  `results/e2_audit_requests.jsonl` (3,600 translations). Use the JSONL fields
+  documented above and keep the answer key out of the model inputs. Run
+  `evaluate_e2 score` with the pair and audit outputs, then report pair accuracy
+  alongside the CometKiwi baseline and audit precision, recall, and F1 for the
+  decision models.

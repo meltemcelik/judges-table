@@ -189,6 +189,11 @@ questions. The same pairs are scored with CometKiwi (correct if it scores the go
 higher). Pairwise accuracy, precision, recall and F1 are reported per error type, on all traps and on
 fluent traps.
 
+The first-beam and CometKiwi E1 results and the CometKiwi E2 pair baseline are available in
+[results/](results/README.md). The team still needs to run Laya and Jev for E1 selection and
+E2 pair selection and error auditing, then regenerate the comparison tables.
+See the [team checklist](src/eval/README.md#team-checklist-for-laya-and-jev).
+
 **E3. Calibration and risk-aware publishing (RQ3).** ECE (10 bins), Brier score and reliability
 diagrams for the yes/no probabilities and the `best` confidences, before and after one-parameter
 temperature scaling fitted on the dev set. Each output is then routed to "publish automatically" or
