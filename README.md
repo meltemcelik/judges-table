@@ -178,6 +178,10 @@ reference and the trap are added to the seq2seq candidates for every trap source
 often each method picks the trap. CometKiwi is expected to look good on COMET, so the main decision
 rests on the trap rate.
 
+See the [E1 evaluation instructions](src/eval/README.md) for the first-beam
+results, the punctuation and case sensitivity check, and the distinction
+between a trap selection and preserving the source meaning.
+
 **E2. Error detection (RQ2).** Every trap is asked in two ways: a `best` choice between the correct
 and the erroneous translation, and an audit of each translation with the yes/no and `error_type`
 questions. The same pairs are scored with CometKiwi (correct if it scores the good translation
