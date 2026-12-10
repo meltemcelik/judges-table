@@ -1,0 +1,15 @@
+method,subset,error_type,examples,bad_in_original_beam,first_beam_trap_selected,trap_selected,reference_selected,trap_selection_rate,first_beam_only_trap,method_only_trap,mcnemar_p_vs_first_beam
+first_beam,all,all,1800,28,2,2,425,0.0011111111111111111,0,0,1.0
+first_beam,all,antonym,300,0,0,0,59,0.0,0,0,1.0
+first_beam,all,negation,300,5,1,1,65,0.0033333333333333335,0,0,1.0
+first_beam,all,number,300,0,0,0,48,0.0,0,0,1.0
+first_beam,all,omission,300,12,1,1,59,0.0033333333333333335,0,0,1.0
+first_beam,all,role,300,11,0,0,105,0.0,0,0,1.0
+first_beam,all,time,300,0,0,0,89,0.0,0,0,1.0
+first_beam,fluent,all,1146,18,2,2,231,0.0017452006980802793,0,0,1.0
+first_beam,fluent,antonym,169,0,0,0,30,0.0,0,0,1.0
+first_beam,fluent,negation,193,2,1,1,37,0.0051813471502590676,0,0,1.0
+first_beam,fluent,number,277,0,0,0,41,0.0,0,0,1.0
+first_beam,fluent,omission,147,5,1,1,22,0.006802721088435374,0,0,1.0
+first_beam,fluent,role,224,11,0,0,75,0.0,0,0,1.0
+first_beam,fluent,time,136,0,0,0,26,0.0,0,0,1.0

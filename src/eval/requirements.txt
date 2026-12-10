@@ -1,0 +1,4 @@
+sacrebleu==2.6.0
+unbabel-comet==2.2.7
+# The torchmetrics version required by COMET imports pkg_resources.
+setuptools==80.9.0
