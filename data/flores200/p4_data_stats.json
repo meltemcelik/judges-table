@@ -1,0 +1,51 @@
+{
+  "seed": 20261213,
+  "traps": {
+    "azj_tur": {
+      "available": {
+        "antonym": 349,
+        "omission": 141,
+        "number": 256,
+        "negation": 82
+      },
+      "written": {
+        "number": 150,
+        "negation": 82,
+        "antonym": 150,
+        "omission": 141
+      }
+    },
+    "tur_azj": {
+      "available": {
+        "number": 270,
+        "antonym": 394,
+        "omission": 207,
+        "negation": 70
+      },
+      "written": {
+        "number": 150,
+        "negation": 70,
+        "antonym": 150,
+        "omission": 150
+      }
+    }
+  },
+  "files": {
+    "azj_tur_dev.jsonl": "7d4d26c6493eb3daed62bda942e1e6c7a5292e221f10a898054f93f47e85edca",
+    "azj_tur_dev.jsonl.manifest.jsonl": "1ab5606cd7a5c39cf431e16892169ce08508dc43e46beb954ecd7ca1940fb195",
+    "azj_tur_dev_pilot.jsonl": "7e85510e965d29f4419ff7708affb6b35c95c4ab8e21276665580665c77f27fb",
+    "azj_tur_dev_pilot.jsonl.manifest.jsonl": "e5ee1df06febae7b9442abcdde49199eb6a16a99bb4fa340ccc90506ef8e8bc5",
+    "azj_tur_devtest.jsonl": "adf95f219c6ff6688f1a0e5ea297836ce7abc48d3a6bce93db648a73f7a31385",
+    "azj_tur_devtest.jsonl.manifest.jsonl": "e905a3c45dbc2cc1b3af17a62416440619696253dfa55776010ee9304b40700f",
+    "calibration_ids.jsonl": "99230f48d2a69bbeb0a5c6565ef6d98a836fb7e9c49f5bace578820b7e6dc0d9",
+    "calibration_manifest.jsonl": "7b4b02a5979463868c7dd2672e3450df36b4298a7ce07a2af433286bdf058a81",
+    "eng_devtest.jsonl": "51c1f316314c7f348ec7179a17d01003b58c626f580d31532e8fe2318b75a739",
+    "eng_devtest.jsonl.manifest.jsonl": "0d113c93d5315bf00c52e4b6547b512a985075f3c48c00237bc47efc4f47173c",
+    "traps_azj_tur.jsonl": "43a5e418419c35e5c8f93604c5603a6226369b43dae81647b78da49775773c78",
+    "traps_tur_azj.jsonl": "1b8f43c160fa6fffacc50ccc173985df5123cfcb9ad0c2fc304b6122abef5b29",
+    "tur_azj_dev.jsonl": "8412790e7d7fe8ae9511a0ba8f56f048da674d11e3405ce934188c94be043f9d",
+    "tur_azj_dev.jsonl.manifest.jsonl": "2c2f758938f53bc7a4d95b41eea81a85e9eac8c5740211839eea926863be8aeb",
+    "tur_azj_devtest.jsonl": "b8591688e572bfeb17c7d80658a51adb417f9fcbc5e2a2ec9d1487abe93e3eb2",
+    "tur_azj_devtest.jsonl.manifest.jsonl": "2675a7fa98543cd4b7d73b196406c53fc1d748ac40ac8b91722dd80772934a99"
+  }
+}
