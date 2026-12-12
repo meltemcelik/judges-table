@@ -75,6 +75,8 @@ proposal from the instructor's required baseline and optional extensions.
 - [ ] Run the three blinded judge rounds.
 - [ ] Arrange independent bilingual review and report Cohen's kappa.
 - [ ] Review disagreements and record examples for the presentation.
+- [x] Build the blind bilingual review sheet for the 100 calibration items and the kappa script ([guide](data/calibration/README.md)).
+- [ ] Freeze the reverse-direction test set, the dev sets and the target-side traps from the same archive ([guide](data/flores200/README.md)); check the traps manually.
 
 The [route evaluation guide](src/eval/ROUTES.md) gives the data contract and
 commands. The [three-example smoke check](results/p4/smoke/README.md) uses

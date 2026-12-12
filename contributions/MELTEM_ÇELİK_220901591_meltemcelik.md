@@ -76,6 +76,26 @@ and candidate generation (Member 2), the decision-model adapters (Member 3), the
 the E1 trap test (Member 4), and calibration, order-bias analysis, demo and presentation (Member 5).
 The final README and the presentation remain shared deliverables.
 
+## Project 4 update: Azerbaijani ↔ Turkish data additions (2026-12-13)
+
+The Project 4 announcement of 12 Dec required two non-English endpoints, so the team moved to
+North Azerbaijani → Turkish on FLORES-200. Beyza Eser froze the forward test set, the pilot and the
+100 calibration IDs and ran the NLLB baseline. I was away that weekend and asked Berk Ötün in the
+team group (12 Dec, 22:38) to update my data part; the additions below were therefore implemented by
+Berk, with AI assistance, on my behalf, following my version 1 design (one public data set, frozen
+splits with hashes, automatic traps with a manual check, documented counts).
+
+- `data/flores200/build_p4_data.py`: the reverse-direction test set (exact mirror of the frozen
+  forward set, same IDs), the full dev sets for both directions, the FLORES English of every test ID
+  for pivot step-1 diagnosis, and traps on the target side of the dev split for both directions; it
+  checks that the archive matches the frozen test set's hashes and never overwrites a file.
+- `data/flores200/traps.py`: number, negation, antonym and omission rules for Turkish and
+  Azerbaijani, with `traps_check.xlsx` for the team's manual check before any trap is used.
+- `data/calibration/`: the blind bilingual review sheet for the 100 calibration items (round-1 A/B
+  order, no system names, reference or judge answers) and `kappa.py` for Cohen's kappa between
+  reviewers and judge round 1, following the frozen tie/review policy.
+- Tests: `tests/test_p4_data.py`, `tests/test_calibration.py`.
+
 ## Attribution limitations
 
 The data preparation script, the data card and the README text were prepared with AI assistance, under
