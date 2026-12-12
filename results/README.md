@@ -1,6 +1,6 @@
 # results
 
-Tables (CSV) and figures for E1-E4.
+The tables below are from the Turkish → English Tatoeba pilot. The [North Azerbaijani → Turkish Project 4 experiment](../README.md) is planned and has no results yet.
 
 Owners: Member 4, Member 5
 

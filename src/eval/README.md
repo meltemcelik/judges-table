@@ -1,4 +1,6 @@
-# src/eval
+# Turkish → English pilot evaluation
+
+For the current North Azerbaijani → Turkish route comparison and judge protocol, see the [Project 4 plan](../../README.md). The commands below reproduce the pilot.
 
 BLEU / chrF / COMET (sacreBLEU), pairwise accuracy, trap rate, ECE and Brier,
 order-bias test, paired bootstrap and McNemar.
