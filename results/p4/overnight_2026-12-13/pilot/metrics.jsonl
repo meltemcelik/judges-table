@@ -1,0 +1,2 @@
+{"route": "direct", "examples": 3, "output_kind": "nllb", "bleu": 7.91184465502768, "chrf": 49.62801907963792, "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0", "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"}
+{"route": "pivot", "examples": 3, "output_kind": "nllb", "bleu": 7.627371139168553, "chrf": 45.23663841885725, "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0", "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"}

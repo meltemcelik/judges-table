@@ -1,0 +1,2 @@
+{"route": "direct", "examples": 3, "output_kind": "synthetic_fixture", "bleu": 100.00000000000004, "chrf": 100.0, "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0", "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"}
+{"route": "pivot", "examples": 3, "output_kind": "synthetic_fixture", "bleu": 36.05949401730785, "chrf": 53.66523978646538, "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0", "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"}

@@ -2,6 +2,9 @@
 
 For the current North Azerbaijani → Turkish route comparison and judge protocol, see the [Project 4 plan](../../README.md). The commands below reproduce the pilot.
 
+The separate [route evaluation guide](ROUTES.md) documents frozen FLORES
+inputs, direct/pivot inference, corpus metrics, and blinded judge packets.
+
 BLEU / chrF / COMET (sacreBLEU), pairwise accuracy, trap rate, ECE and Brier,
 order-bias test, paired bootstrap and McNemar.
 

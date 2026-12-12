@@ -1,0 +1,32 @@
+{
+  "failed_state": {
+    "started_at": "2026-12-12T21:44:48.887141+00:00",
+    "pid": 32185,
+    "device": "mps",
+    "stage": "failed",
+    "updated_at": "2026-12-12T22:50:21.104195+00:00",
+    "total": 1012,
+    "completed": 647,
+    "seconds_per_new_item": 2.633,
+    "error": "ValueError: generation reached length cap; refusing possible truncation",
+    "failed_at": "2026-12-12T22:50:21.104186+00:00"
+  },
+  "debug_generation": {
+    "id": "flores200-devtest-0648",
+    "input_tokens": 35,
+    "output_tokens": 257,
+    "translation": "Bir nükleer bombanın işleyiş prensibi, nükleer nükleerini bir araya getirmek için gereken enerjiye dayanır. Bu nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer",
+    "settings": {
+      "num_beams": 4,
+      "do_sample": false,
+      "max_new_tokens": 256,
+      "length_penalty": 1.0,
+      "early_stopping": false
+    }
+  },
+  "completed_prefix_sha256": "5fcc9f2ddcc041fde0d9c548e9bde068be50304c009e7d9b20e1fba8447dea9f",
+  "completed_prefix_bytes": 840530,
+  "completed_records": 647,
+  "fix": "retain actual capped model outputs with warnings; do not exclude test items or change checkpoint/decoding parameters",
+  "resume_offline": true
+}

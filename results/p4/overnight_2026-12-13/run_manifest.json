@@ -1,0 +1,23 @@
+{
+  "inputs_sha256": "adf95f219c6ff6688f1a0e5ea297836ce7abc48d3a6bce93db648a73f7a31385",
+  "pilot_sha256": "7e85510e965d29f4419ff7708affb6b35c95c4ab8e21276665580665c77f27fb",
+  "checkpoint": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "settings": {
+    "num_beams": 4,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "length_penalty": 1.0,
+    "early_stopping": false
+  },
+  "seed": 20261212,
+  "device": "mps",
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "sacrebleu": "2.6.0",
+    "huggingface-hub": "0.36.2"
+  }
+}

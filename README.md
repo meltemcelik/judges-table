@@ -3,7 +3,10 @@
 COE025 Natural Language Processing · Project 4: Machine Translation
 
 This project compares direct translation from **North Azerbaijani to Turkish**
-with translation through English. The use case is helping Turkish readers
+with translation through English, preserving the **Judges' Table** goal:
+choose between candidate translations and audit meaning-changing errors.
+The direct and pivot outputs form the two candidates in the required blinded
+comparison. The use case is helping Turkish readers
 understand Azerbaijani travel and informational texts. We will test whether
 the routes differ in translation quality and examine where they change facts
 such as place names and quantities.
@@ -53,14 +56,30 @@ without seeing the LLM's answers. Compare their decisions with the first
 reference-free judge round using Cohen's kappa and read the disagreements.
 Report the sample size and how `tie` and `review` were handled.
 An English pivot translation does not substitute for the bilingual review.
+A second AI judge is an optional council-of-judges experiment. Agreement
+between AI judges must be labelled separately and cannot satisfy the human
+calibration requirement. A human reference translation alone is not a human
+preference label for our newly generated candidates.
+
+The [adaptation record](P4_ADAPTATION.md) distinguishes the original project
+proposal from the instructor's required baseline and optional extensions.
 
 ## Status
 
 - [x] Select the language direction, benchmark and baseline checkpoint.
-- [ ] Freeze the test IDs and generate direct and pivot translations.
-- [ ] Score both routes and run the three blinded judge rounds.
+- [x] Freeze the 1,012 test IDs, sources and Turkish references before inference.
+- [x] Run metric and blinded A/B software smoke checks on labelled fixtures.
+- [x] Prepare and start a resumable overnight baseline job with progress logs.
+- [x] Generate real NLLB direct and pivot translations.
+- [x] Score both routes with corpus BLEU and chrF.
+- [ ] Run the three blinded judge rounds.
 - [ ] Arrange independent bilingual review and report Cohen's kappa.
 - [ ] Review disagreements and record examples for the presentation.
+
+The [route evaluation guide](src/eval/ROUTES.md) gives the data contract and
+commands. The [three-example smoke check](results/p4/smoke/README.md) uses
+real FLORES `dev` sources/references with **synthetic translation fixtures**;
+its scores are not NLLB quality results. The original test set is unchanged.
 
 The [Turkish → English Tatoeba pilot](TR_EN_PILOT.md) contains the original
 candidate re-ranking and trap experiments. Its [results](results/README.md)

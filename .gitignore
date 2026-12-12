@@ -15,3 +15,16 @@ __pycache__/
 # Training runs and checkpoints (kept on Google Drive)
 runs/
 *.pt
+
+# Local download and pilot scratch files
+/work/
+
+# Judge answer keys stay local until independent judgments are collected.
+**/PRIVATE_route_key.jsonl
+# Process-local overnight state is not a research result.
+/results/p4/**/launch.json
+/results/p4/**/status.json
+/results/p4/**/runner.lock
+/results/p4/**/runner.log
+/results/p4/**/publisher.log
+/results/p4/**/publication_status.json
