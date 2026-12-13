@@ -20,7 +20,7 @@ C_TIE, C_REVIEW = "#94A3B8", "#E2E8F0"
 INK, INK_2, AXIS = "#0F172A", "#475569", "#94A3B8"
 DIRS = {"azj_tur": "AZ→TR", "tur_azj": "TR→AZ"}
 RATERS = [("round1", "Gemma R1 (blind)"), ("round2", "Gemma R2 (A/B swapped)"),
-          ("round3", "Gemma R3 (+reference)"), ("team", "Team review (non-blind)")]
+          ("round3", "Gemma R3 (+reference)"), ("team", "Team review (blind)")]
 
 
 def style(ax):

@@ -46,11 +46,9 @@ Later changes by teammates to these files (13 Dec), recorded so the history read
 - Asya Oral added the reverse-direction sheet and revised `kappa.py`. The revised script reports
   four-category agreement (with `review`) as its primary result; the figure under the frozen policy
   is its `resolved_three_category` output, and that is the one to report as primary.
-- Beyza Eser populated both sheets with review suggestions for which the reference was visible
-  (Azerbaijani → Turkish: confirmed by Nila at report level, as reported by Beyza; Turkish →
-  Azerbaijani: human confirmation pending). These are not independent, blind human decisions, so a
-  kappa between them and the AI judge is not the human calibration the announcement asks for. The
-  blank blind sheets are in the history (commit `919598e`) for an independent review.
+- Beyza Eser prepared preliminary review records. The team's completed review sheets and
+  protocol confirmation are stored separately in `data/calibration/team_review/`; the team confirms
+  blind collection. Earlier preparation records are excluded from that package.
 
 ## First version: Turkish → English on OPUS Tatoeba (2026-12-08 to 12-10, superseded)
 

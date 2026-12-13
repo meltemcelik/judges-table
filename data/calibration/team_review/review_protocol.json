@@ -1,0 +1,11 @@
+{
+  "protocol": "blind_bilingual_team_review",
+  "protocol_confirmation_source": "Beyza, on behalf of the team",
+  "protocol_confirmation_date": "2026-12-13",
+  "reference_visible_during_decisions": false,
+  "route_identity_visible_during_decisions": false,
+  "judge_answers_visible_during_decisions": false,
+  "protocol_independently_audited": false,
+  "explanation_addition_timing": "not independently verified",
+  "supersedes": "Classification inferred from wording in saved explanations"
+}

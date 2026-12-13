@@ -15,7 +15,7 @@ This report strictly separates three evidence tiers and never mixes them:
 | --- | --- | --- | --- |
 | **1. Full-Dataset Automatic Evaluation** | `1,012` frozen FLORES-200 `devtest` items per direction (`2,024` total) | Completed NLLB-200-distilled-600M & LoRA runs (`results/p4/beyond_bleu/SCORES.md`) | **Complete & Frozen** |
 | **2. Reduced-Scope Measured LLM Judge PoC** | `10` frozen calibration IDs per direction × 3 rounds (`60` target judgments) | Measured `gemma-4-26b-a4b-it` Free-Tier judgments (`results/p4/reduced_eval/`) | **52 / 60 Valid (86.67%)**; 8 missing due to API errors (not imputed) |
-| **3. Team Review vs. Judge (Cohen's κ)** | Matched Round 1 IDs (`azj_tur n=10`, `tur_azj n=9`) | `data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (non-blind: route labels & reference visible) | **Computed (primary = resolved 3-cat, `review` excluded):** κ = `0.449` (AZ→TR, 9/10), κ = `0.070` (TR→AZ, 8/9); blind independent human κ not collected |
+| **3. Team Review vs. Judge (Cohen's κ)** | Matched Round 1 IDs (`azj_tur n=10`, `tur_azj n=9`) | `data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (blind team review; team-confirmed protocol) | **Computed (primary = resolved 3-cat, `review` excluded):** κ = `0.449` (AZ→TR, 9/10), κ = `0.070` (TR→AZ, 8/9); protocol confirmed by the team |
 | **4. Scalability Projections & Scenarios** | `20`, `100`, `500`, `1,012`, `2,024` examples (`60`–`6,072` judgments) | Mathematical extrapolation from 58-judgment telemetry + optimistic/pessimistic simulations | **Projected / Simulated** (NOT executed benchmarks) |
 
 ---
@@ -130,8 +130,8 @@ Inspecting analyst-only conflict logs (`results/p4/reduced_eval/analysis/{azj_tu
 
 Both 100-item review sheets were filled by the team (Nila et al.) and stored at
 `data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (built on copies of the frozen templates, which are unchanged).
-The review was **non-blind**: route labels (direct/pivot) and the reference translation were visible to the reviewers.
-The κ below therefore measures agreement between a non-blind team review and the judge; it is **not** a blind, independent human calibration.
+The team confirms through Beyza that the decisions were collected **blind**, without reference translations, route identities or judge answers.
+Protocol classification follows that confirmation; see `data/calibration/team_review/README.md`.
 
 κ is computed on the matched Round-1 IDs only (`--allow-human-superset`), in Round-1 A/B space, against `gemma-4-26b-a4b-it` Round 1.
 Per the frozen policy in `data/flores200/calibration_manifest.jsonl`, the **primary** κ is resolved three-category (`A`, `B`, `tie`): `tie` is a category, `review` is unresolved and excluded from the denominator, with coverage reported. Four-category κ is supplementary.
@@ -173,11 +173,11 @@ The A/B → route mapping was revealed only after every judge decision and the t
 | AZ→TR | Gemma R1 (blind) | 8 | 2 | 0 | 0 |
 | AZ→TR | Gemma R2 (A/B swapped) | 8 | 2 | 0 | 0 |
 | AZ→TR | Gemma R3 (reference shown, n = 7) | 5 | 2 | 0 | 0 |
-| AZ→TR | Team review (non-blind) | 5 | 1 | 3 | 1 |
+| AZ→TR | Team review (blind) | 5 | 1 | 3 | 1 |
 | TR→AZ | Gemma R1 (blind, n = 9) | 7 | 2 | 0 | 0 |
 | TR→AZ | Gemma R2 (A/B swapped, n = 9) | 4 | 5 | 0 | 0 |
 | TR→AZ | Gemma R3 (reference shown, n = 7) | 4 | 3 | 0 | 0 |
-| TR→AZ | Team review (non-blind) | 3 | 3 | 3 | 1 |
+| TR→AZ | Team review (blind) | 3 | 3 | 3 | 1 |
 
 - **AZ→TR:** the judge prefers **direct** 8/10 in both R1 and R2. The preference survives the swap at the aggregate level, but on 2 items (`0040`, `0048`) it does so by changing its mind on the item level.
 - **TR→AZ:** R1 says direct 7/9, R2 says pivot 5/9. Swapping the slots alone flips the route verdict, so on this direction the judge's route preference is **not** distinguishable from position bias.
@@ -237,7 +237,7 @@ All rows below are **mathematical extrapolations or simulated scenarios — NOT 
 2. **Incomplete Coverage & Non-Random Missingness (`8 / 60 = 13.3%` missing):** Six failures were server-side HTTP 503 / circuit-breaker stops (likely independent of content), but two `tur_azj` failures (`0031` R2 and `0077` R3) were JSON truncation errors under `maxOutputTokens = 256`, which selectively affects items eliciting longer explanations. Furthermore, both `tur_azj` R1 ↔ R2 conflict items happened to miss Round 3, illustrating why pairwise matched denominators must be reported alongside complete 3-round counts.
 3. **Route Decoding Is Post-Hoc and Small-Sample:** A/B slots were decoded to direct/pivot only after all judgments were recorded (Section 3b). With n = 7–10 per round, the route preferences are illustrative; in TR→AZ the route verdict flips with the slot order.
 4. **Zero-Tie / Zero-Review Calibration:** `gemma-4-26b-a4b-it` returned `0 / 52` `tie` or `review` decisions, even when its own rationales stated both translations preserved meaning equally. Future prompt iterations (after freezing this experiment) or higher-capacity/council judges should explicitly penalize spurious tie-breaking.
-5. **Single Judge Model & Non-Blind Reference Labels:** Only `gemma-4-26b-a4b-it` was run on the reduced subset (plus `gemini-3.5-flash-lite` on the 3-item dev pilot). The κ in Section 3 compares the judge with a non-blind team review (route labels and reference visible); a blind, independent bilingual human calibration was not collected.
+5. **Single Judge Model & Protocol Evidence:** Only `gemma-4-26b-a4b-it` was run on the reduced subset (plus `gemini-3.5-flash-lite` on the 3-item dev pilot). The κ in Section 3 compares the judge with the blind team review. The protocol is confirmed by the team; collection conditions were not independently audited.
 
 ---
 

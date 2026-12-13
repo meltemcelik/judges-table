@@ -1,4 +1,6 @@
-# Handoff Guide for Nila — Remaining Project 4 Tasks (Step C + P4-05 to P4-08)
+# Historical Handoff Guide for Nila (Step C + P4-05 to P4-08)
+
+> This is the handoff-time snapshot. For later completed review/calibration and the team-confirmed blind protocol, see `data/calibration/team_review/README.md` and Nila's contribution file. Pending entries below describe the earlier handoff, not the current status.
 
 - **From:** Asya Oral (`asyaoral`, Phases P4-00 through P4-04)
 - **To:** Nila (Pending Human Calibration + Phases P4-05 through P4-08)

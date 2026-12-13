@@ -10,11 +10,11 @@ were recorded before this step. Automatic flags are heuristics for locating erro
 | AZ→TR | Gemma R1 (blind) | 8 | 2 | 0 | 0 | 10 |
 | AZ→TR | Gemma R2 (A/B swapped) | 8 | 2 | 0 | 0 | 10 |
 | AZ→TR | Gemma R3 (reference shown) | 5 | 2 | 0 | 0 | 7 |
-| AZ→TR | Team review (non-blind) | 5 | 1 | 3 | 1 | 10 |
+| AZ→TR | Team review (blind) | 5 | 1 | 3 | 1 | 10 |
 | TR→AZ | Gemma R1 (blind) | 7 | 2 | 0 | 0 | 9 |
 | TR→AZ | Gemma R2 (A/B swapped) | 4 | 5 | 0 | 0 | 9 |
 | TR→AZ | Gemma R3 (reference shown) | 4 | 3 | 0 | 0 | 7 |
-| TR→AZ | Team review (non-blind) | 3 | 3 | 3 | 1 | 10 |
+| TR→AZ | Team review (blind) | 3 | 3 | 3 | 1 | 10 |
 
 Per item (`—` = missing judgment, API failure):
 

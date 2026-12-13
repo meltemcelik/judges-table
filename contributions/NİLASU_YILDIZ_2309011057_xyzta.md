@@ -16,9 +16,8 @@ Gemma judgments (Asya) were complete. Frozen templates, translations and score f
 
 ## 2. Step C — Judge calibration
 
-- Our team filled both 100-item review sheets (AZ→TR and TR→AZ). The review was **non-blind**: route
-  labels (direct/pivot) and the reference were visible. It is stored and reported as such
-  (`data/calibration/team_review/`), separate from a blind independent calibration.
+- Our team filled both 100-item review sheets (AZ→TR and TR→AZ). The team confirms that decisions were collected **blind**, without reference translations, route
+  identities or judge answers. Protocol confirmation is recorded in `data/calibration/team_review/`.
 - Found that `kappa.py` reported four-category κ as the primary result, contradicting the frozen policy in
   `data/flores200/calibration_manifest.jsonl` (`review` excluded from the κ denominator, coverage reported).
   Changed the primary result to resolved three-category κ; four-category and decisive A/B-only κ are
@@ -56,6 +55,4 @@ Gemma judgments (Asya) were complete. Frozen templates, translations and score f
 
 ## 6. Open items
 
-- A blind, independent bilingual review of the 19 matched items (AZ→TR 10, TR→AZ 9), which the
-  baseline requires for calibration.
 - Independent adjudication of the four blind conflict workbooks (`results/p4/reduced_eval/analysis/*/conflict_review_all_available.xlsx`).

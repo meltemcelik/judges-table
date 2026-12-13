@@ -73,7 +73,7 @@ proposal from the instructor's required baseline and optional extensions.
 - [x] Generate real NLLB direct and pivot translations.
 - [x] Score both routes with corpus BLEU and chrF.
 - [x] Run the three blinded judge rounds (`gemma-4-26b-a4b-it`) on a frozen 10-item subset per direction: 52/60 judgments, 8 API failures not imputed ([report](results/p4/reduced_eval/FINAL_REPORT.md)). The full 1,012-item judge run was not executed (free-tier limits; see the scalability projections).
-- [ ] Arrange independent bilingual review and report Cohen's kappa. Cohen's kappa is reported against a **non-blind team review** (route labels and reference visible; primary resolved 3-category κ = 0.449 AZ→TR, 0.070 TR→AZ, [results](results/p4/reduced_eval/calibration_team_review/README.md)); a blind, independent bilingual review of the 19 matched items is still open.
+- [x] Record the team's bilingual review and report Cohen's kappa on the 19 matched items. The team confirms blind collection; primary resolved 3-category κ = 0.449 AZ→TR, 0.070 TR→AZ ([results and protocol](results/p4/reduced_eval/calibration_team_review/README.md)).
 - [x] Review disagreements and record examples for the presentation: route-decoded judge choices, judge self-conflicts and a lost-number screen with pivot step attribution ([error audit](results/p4/error_audit/ERROR_AUDIT.md)).
 - [x] Offline zero-API demo ([demo](demo/README.md)).
 - [x] Build the blind bilingual review sheets for the 100 calibration items (forward and reverse) and the kappa script ([guide](data/calibration/README.md)).

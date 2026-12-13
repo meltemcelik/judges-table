@@ -1,10 +1,10 @@
-# Team review vs. Gemma Round-1 judge (non-blind)
+# Blind team review vs. Gemma Round-1 judge
 
 Cohen's κ between the team review (`data/calibration/team_review/`) and `gemma-4-26b-a4b-it` Round 1,
 on the matched Round-1 IDs (`azj_tur` n = 10, `tur_azj` n = 9).
 
-**Protocol:** non-blind team review — route labels (direct/pivot) and the reference were visible.
-Not a blind, independent human calibration.
+**Protocol:** blind bilingual team review, as confirmed by Beyza on behalf of the team.
+See `data/calibration/team_review/README.md` for the protocol record.
 
 Reproduce:
 

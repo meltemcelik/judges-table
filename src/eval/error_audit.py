@@ -203,7 +203,7 @@ def render_markdown(decoded: dict[str, Any], dossiers: dict[str, list], screens:
     ]
     for d, res in decoded.items():
         for key, name in (("round1", "Gemma R1 (blind)"), ("round2", "Gemma R2 (A/B swapped)"),
-                          ("round3", "Gemma R3 (reference shown)"), ("team", "Team review (non-blind)")):
+                          ("round3", "Gemma R3 (reference shown)"), ("team", "Team review (blind)")):
             c = res["counts"][key]
             L.append(f"| {DIRECTIONS[d]['label']} | {name} | {c.get('direct', 0)} | {c.get('pivot', 0)} "
                      f"| {c.get('tie', 0)} | {c.get('review', 0)} | {sum(c.values())} |")

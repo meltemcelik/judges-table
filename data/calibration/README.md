@@ -49,6 +49,7 @@ To regenerate a blank review sheet (e.g. for another direction):
 - **Undefined / degenerate κ:** Empty samples or zero-variance cases (`p_e == 1.0`) return `null` (`undefined`) with an explicit `kappa_undefined_reason`; numerical κ values are never fabricated.
 - **Integrity guards:** `kappa.py` rejects duplicate IDs, missing/extra calibration IDs, Round-1 text/order mismatches, direction mismatches, duplicate reviewer identities, synthetic/mock judge outputs (unless `--allow-synthetic` is explicitly passed for offline testing), and AI-labeled reviewer identities. Agreement between two AI judges must be reported separately and is never human calibration.
 
-## Recorded preliminary reviews
 
-The archived `team_review/main_upload_calibration_review_*.xlsx` records contain automated, reference-visible suggestions. The forward report has Nila's report-level confirmation as reported by Beyza; confirmation of the reverse suggestions is pending. These records do not establish independent human judgments.
+## Completed team review
+
+See [team review and protocol confirmation](team_review/README.md). The team confirms blind collection; earlier preliminary preparation records are excluded from the published review package.

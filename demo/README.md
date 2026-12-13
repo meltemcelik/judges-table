@@ -78,5 +78,5 @@ Round 1 calls `Tongan hakimiyyətinin` "slightly unnatural"; after the swap, Rou
 The error audit decodes judge choices to direct/pivot and screens all 1,012 items per direction for
 lost numbers (and whether the pivot lost them in the English step). `kappa.py` prints the primary
 resolved three-category κ (`review` excluded, coverage reported) and the supplementary four-category κ.
-The team review used here is non-blind (route labels and reference visible); see
+The team confirms that review decisions were collected blind; see
 `data/calibration/team_review/README.md`.

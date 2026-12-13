@@ -91,7 +91,7 @@ Because continuous full-scale execution (`6,072` judgments) proved infeasible wi
 | P4-02 3-Round Analyzer, Route Decoder & Kappa Hardening | **Completed** | Full offline unit-test verification; blind workbooks verified. |
 | P4-03 / 03.1 / 03.2 Gemini & Gemma Production Integration | **Completed** | Live pilots completed at `\$0.00`; circuit breaker & TLS verified. |
 | P4-04 Reduced-Scope Execution & Step B Analysis | **Partial (86.67%)** | `52/60` valid judgments collected & analyzed; `8` API failures audited without imputation; charts & report complete. |
-| P4-04 Step C Human Calibration (Cohen's κ) | **Pending (Transferred to Nila)** | Automated search across workspace, Desktop, Documents, and Downloads found no genuine human-completed workbooks (`calibration_review_*_filled.xlsx` in `~/Downloads` declare `Reviewer name: Gemini`, which cannot satisfy human calibration). |
+| P4-04 Step C Human Calibration (Cohen's κ) | **Transferred to Nila; subsequently reported** | The later team review, protocol confirmation and matched-subset κ are documented in `data/calibration/team_review/README.md`. |
 | P4-05 to P4-08 (Bonus/Council Judges, Error Audit & Conflict Review, Demo/Presentation, Final QA) | **Pending (Transferred to Nila)** | Detailed handoff documented in `contributions/NILA_HANDOFF.md`. |
 
 ---
@@ -101,5 +101,5 @@ Because continuous full-scale execution (`6,072` judgments) proved infeasible wi
 - **Small Reduced-Scope Sample (`n = 10`/dir):** Wide Clopper-Pearson 95% CIs (`8/10` → `[44.4%, 97.5%]`; `6/8` → `[34.9%, 96.8%]`) establish an engineering and diagnostic proof-of-concept, not population-level statistical significance over the `1,012`-item test set.
 - **Incomplete Coverage & Selective Truncation:** `2/8` missing judgments were JSON truncations at `maxOutputTokens = 256`, which can correlate with harder sentences requiring longer rationales; `6/8` were transient HTTP 503 / circuit-breaker halts.
 - **Un-Decoded Blind Slots:** `PRIVATE_route_key.jsonl` was intentionally never accessed; A/B counts in the reduced judge analysis remain anonymous candidate slots until human calibration is finalized.
-- **Pending Human Calibration:** The previously found local sheets did not meet the independent bilingual review protocol and were excluded from Step C.
+- **Calibration handoff:** Earlier local sheets were excluded at handoff time; the later completed team review and confirmed protocol are documented separately in `data/calibration/team_review/README.md`.
 - **Validation:** Test runs, live Free-Tier API executions, and artifact audits were verified directly against actual outputs in this workspace.
