@@ -1,7 +1,7 @@
-# Individual Contribution — Nila
+# Individual Contribution — Nilasu Yıldız
 
-- **Student name:** Nila `<SURNAME>`
-- **Student ID:** `<STUDENT_ID>`
+- **Student name:** Nilasu Yıldız
+- **Student ID:** 2309011057
 - **GitHub account:** `xyzta`
 - **Project role:** Calibration, Error Audit, Demo & Delivery (Step C, P4-06, P4-07, P4-08)
 
@@ -59,8 +59,3 @@ Gemma judgments (Asya) were complete. Frozen templates, translations and score f
 - A blind, independent bilingual review of the 19 matched items (AZ→TR 10, TR→AZ 9), which the
   baseline requires for calibration.
 - Independent adjudication of the four blind conflict workbooks (`results/p4/reduced_eval/analysis/*/conflict_review_all_available.xlsx`).
-
-## 7. Tools
-
-Implementation, analysis and documentation were done with AI coding assistance (Claude Code); all
-results come from the scripts and data in this repository.
