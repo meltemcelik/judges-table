@@ -36,3 +36,6 @@ runs/
 cache/**/*.json
 cache/**/*.jsonl
 
+
+# macOS
+.DS_Store

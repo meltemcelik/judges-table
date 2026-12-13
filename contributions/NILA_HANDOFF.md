@@ -66,7 +66,7 @@ An automated audit across the workspace, Desktop, Documents, and Downloads confi
 ### Acceptance Criteria (Step C)
 - [ ] Real bilingual human reviewer identity and date recorded in `Instructions!B3:B4` (no AI reviewer names).
 - [ ] `results/p4/reduced_eval/calibration/{azj_tur,tur_azj}/{kappa.json,confusion_matrix.csv,disagreements.jsonl,KAPPA.md}` generated cleanly.
-- [ ] Primary 4-category κ, observed agreement, sample coverage (`n = 10` AZ→TR, `n = 9` TR→AZ), and any degenerate/undefined κ reported verbatim in `FINAL_REPORT.md` and slides.
+- [ ] Primary resolved 3-category κ (`review` excluded, coverage reported; frozen manifest policy) plus supplementary 4-category κ, observed agreement, sample coverage (`n = 10` AZ→TR, `n = 9` TR→AZ), and any degenerate/undefined κ reported verbatim in `FINAL_REPORT.md` and slides.
 
 ---
 
