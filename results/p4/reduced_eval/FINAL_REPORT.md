@@ -207,6 +207,8 @@ The blind conflict workbooks (`analysis/*/conflict_review_all_available.xlsx`) r
 - Short outputs are a coarser omission signal; pivot produces more of them in both directions.
 - Examples with source, English pivot and output for each flag: `results/p4/error_audit/ERROR_AUDIT.md`.
 
+**Chart:** `results/p4/reduced_eval/charts/04_route_preference_and_number_loss.png`
+
 ---
 
 ## 4. Mathematical Scalability Projections & Simulated Scenarios
@@ -255,3 +257,4 @@ All rows below are **mathematical extrapolations or simulated scenarios — NOT 
   - `results/p4/reduced_eval/charts/01_full_dataset_automatic_metrics.png`
   - `results/p4/reduced_eval/charts/02_reduced_judge_coverage_and_consistency.png`
   - `results/p4/reduced_eval/charts/03_scalability_projections.png`
+  - `results/p4/reduced_eval/charts/04_route_preference_and_number_loss.png` (P4-06; regenerate with `generate_chart_04.py`, needs matplotlib)
