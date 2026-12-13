@@ -1,9 +1,10 @@
 """Direction-specific Cohen's kappa between bilingual human reviewers and round-1 LLM judge.
 
-Primary metric: four-category agreement and Cohen's kappa across ("A", "B", "tie", "review")
-in Round-1 A/B candidate space (no private route key required).
-Additional sensitivity metrics reported explicitly with sample coverage:
-  - resolved_three_category: excludes items where either rater answered "review" (A, B, tie)
+Primary metric (frozen policy, data/flores200/calibration_manifest.jsonl): resolved three-category
+agreement and Cohen's kappa over ("A", "B", "tie") in Round-1 A/B candidate space. `tie` is a category;
+`review` is unresolved and excluded from the kappa denominator, with coverage reported.
+Additional metrics reported explicitly with sample coverage:
+  - four_category_supplementary: all items over ("A", "B", "tie", "review")
   - decisive_ab_only: items where both raters chose "A" or "B"
 
 Degenerate/undefined kappa cases (empty sample or zero variance where p_e == 1.0) return None
@@ -333,19 +334,21 @@ def _scope_block(first: dict[str, tuple[str, str]], second: dict[str, tuple[str,
 
 
 def compare(first: dict[str, tuple[str, str]], second: dict[str, tuple[str, str]], ids: list[str]) -> dict[str, Any]:
-    """Compare two rating sets with 4-category primary result plus 3-cat resolved & decisive A/B analyses."""
+    """Compare two rating sets: resolved 3-cat primary result (review excluded) plus 4-cat & decisive A/B analyses."""
     total = len(ids)
-    primary = _scope_block(first, second, ids, total, CHOICES)
+    four_cat = _scope_block(first, second, ids, total, CHOICES)
 
     resolved_ids = [i for i in ids if "review" not in (first[i][0], second[i][0])]
     resolved_block = _scope_block(first, second, resolved_ids, total, LABELS)
     resolved_block["resolved"] = len(resolved_ids)
     resolved_block["unresolved_review"] = total - len(resolved_ids)
+    primary = resolved_block
 
     decisive_ids = [i for i in ids if first[i][0] in DECISIVE_LABELS and second[i][0] in DECISIVE_LABELS]
     decisive_block = _scope_block(first, second, decisive_ids, total, DECISIVE_LABELS)
 
     return {
+        "primary_scope": "resolved_three_category",
         "items": total,
         "coverage": primary["coverage"],
         "observed_agreement": primary["observed_agreement"],
@@ -357,14 +360,13 @@ def compare(first: dict[str, tuple[str, str]], second: dict[str, tuple[str, str]
             "first": primary["first_distribution"],
             "second": primary["second_distribution"],
         },
-        "all_disagreement_ids": primary["disagreement_ids"],
-        # Preserved top-level summary fields for resolved (non-review) compatibility:
+        "all_disagreement_ids": four_cat["disagreement_ids"],
         "resolved": len(resolved_ids),
         "unresolved_review": total - len(resolved_ids),
         "resolved_coverage": resolved_block["coverage"],
         "disagreement_ids": resolved_block["disagreement_ids"],
-        "primary_four_category": primary,
         "resolved_three_category": resolved_block,
+        "four_category_supplementary": four_cat,
         "decisive_ab_only": decisive_block,
     }
 
@@ -385,8 +387,8 @@ def write_confusion_csv(path: Path, report: dict[str, Any]) -> None:
         for group in ("human_vs_judge", "human_vs_human"):
             for comp_name, res in report[group].items():
                 for scope_key, labels in (
-                    ("primary_four_category", CHOICES),
                     ("resolved_three_category", LABELS),
+                    ("four_category_supplementary", CHOICES),
                     ("decisive_ab_only", DECISIVE_LABELS),
                 ):
                     cm = res[scope_key]["confusion_rows_first_cols_second"]
@@ -466,9 +468,10 @@ def main(argv: list[str] | None = None) -> None:
         "human_workbook_items": human_total_rows,
         "is_synthetic_judge": args.allow_synthetic,
         "policy": (
-            "Primary: 4-category (A, B, tie, review) in Round-1 A/B space. "
-            "Secondary sensitivity checks: resolved 3-category (excluding review) and decisive A/B-only, "
-            "each reported with explicit sample coverage. Undefined kappa (empty or p_e == 1) is null."
+            "Primary (frozen manifest policy): resolved 3-category (A, B, tie) in Round-1 A/B space; "
+            "tie is a category, review is unresolved and excluded from the kappa denominator with coverage reported. "
+            "Supplementary: 4-category (A, B, tie, review) over all items and decisive A/B-only, "
+            "each with explicit sample coverage. Undefined kappa (empty or p_e == 1) is null."
         ),
         "reviewers": [m for _, _, m in humans],
         "human_vs_judge": {},
@@ -522,33 +525,34 @@ def main(argv: list[str] | None = None) -> None:
         subset_note.strip(),
         f"{len(ids)} calibration items frozen before any model output. {report['policy']}",
         "",
-        "## Primary Result — Four-Category Agreement (`A`, `B`, `tie`, `review`)",
+        "## Primary Result — Resolved Three-Category Agreement (`A`, `B`, `tie`; `review` excluded)",
         "",
-        "| Comparison | Items (Coverage) | Observed Agreement | Cohen's Kappa |",
-        "| --- | ---: | ---: | --- |",
-    ]
-    for group in ("human_vs_judge", "human_vs_human"):
-        for name, r in report[group].items():
-            label = f"{name} vs judge" if group == "human_vs_judge" else name
-            p4 = r["primary_four_category"]
-            lines.append(
-                f"| {label} | {p4['items']} / {r['items']} ({p4['coverage']}) | {p4['observed_agreement']} | {_fmt_kappa(p4)} |"
-            )
-
-    lines += [
-        "",
-        "## Sensitivity Checks (Explicit Coverage — Do Not Replace Primary Result)",
-        "",
-        "| Comparison | Resolved 3-Cat (excl. `review`) | Resolved κ | Decisive A/B-Only | Decisive A/B κ |",
-        "| --- | ---: | --- | ---: | --- |",
+        "| Comparison | Resolved Items (Coverage) | Unresolved `review` | Observed Agreement | Cohen's Kappa |",
+        "| --- | ---: | ---: | ---: | --- |",
     ]
     for group in ("human_vs_judge", "human_vs_human"):
         for name, r in report[group].items():
             label = f"{name} vs judge" if group == "human_vs_judge" else name
             r3 = r["resolved_three_category"]
+            lines.append(
+                f"| {label} | {r3['resolved']} / {r['items']} ({r3['coverage']}) | {r3['unresolved_review']} "
+                f"| {r3['observed_agreement']} | {_fmt_kappa(r3)} |"
+            )
+
+    lines += [
+        "",
+        "## Supplementary Results (Explicit Coverage — Do Not Replace Primary Result)",
+        "",
+        "| Comparison | Four-Category (all items) | Four-Category κ | Decisive A/B-Only | Decisive A/B κ |",
+        "| --- | ---: | --- | ---: | --- |",
+    ]
+    for group in ("human_vs_judge", "human_vs_human"):
+        for name, r in report[group].items():
+            label = f"{name} vs judge" if group == "human_vs_judge" else name
+            p4 = r["four_category_supplementary"]
             d2 = r["decisive_ab_only"]
             lines.append(
-                f"| {label} | {r3['resolved']} / {r['items']} ({r3['coverage']}) | {_fmt_kappa(r3)} "
+                f"| {label} | {p4['items']} / {r['items']} ({p4['coverage']}) | {_fmt_kappa(p4)} "
                 f"| {d2['items']} / {r['items']} ({d2['coverage']}) | {_fmt_kappa(d2)} |"
             )
 

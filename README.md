@@ -72,16 +72,17 @@ proposal from the instructor's required baseline and optional extensions.
 - [x] Prepare and start a resumable overnight baseline job with progress logs.
 - [x] Generate real NLLB direct and pivot translations.
 - [x] Score both routes with corpus BLEU and chrF.
-- [ ] Run the three blinded judge rounds.
-- [ ] Arrange independent bilingual review and report Cohen's kappa.
-- [ ] Review disagreements and record examples for the presentation.
+- [x] Run the three blinded judge rounds (`gemma-4-26b-a4b-it`) on a frozen 10-item subset per direction: 52/60 judgments, 8 API failures not imputed ([report](results/p4/reduced_eval/FINAL_REPORT.md)). The full 1,012-item judge run was not executed (free-tier limits; see the scalability projections).
+- [ ] Arrange independent bilingual review and report Cohen's kappa. Cohen's kappa is reported against a **non-blind team review** (route labels and reference visible; primary resolved 3-category κ = 0.449 AZ→TR, 0.070 TR→AZ, [results](results/p4/reduced_eval/calibration_team_review/README.md)); a blind, independent bilingual review of the 19 matched items is still open.
+- [x] Review disagreements and record examples for the presentation: route-decoded judge choices, judge self-conflicts and a lost-number screen with pivot step attribution ([error audit](results/p4/error_audit/ERROR_AUDIT.md)).
+- [x] Offline zero-API demo ([demo](demo/README.md)).
 - [x] Build the blind bilingual review sheets for the 100 calibration items (forward and reverse) and the kappa script ([guide](data/calibration/README.md)).
 - [x] Implement the stateless, cached, resumable judge infrastructure and offline mock pilot check ([guide](src/deciders/README.md)).
 - [x] Freeze the reverse-direction test set, the dev sets and the target-side traps from the same archive ([guide](data/flores200/README.md)).
 - [x] Confirm the AI pre-check of 80 traps: meaning changed 80/80, grammatical 77/80 (`data/flores200/traps_check_ai_sample.xlsx`; a confirmation, not an independent annotation).
 - [x] Go beyond BLEU in both directions: spBLEU, chrF++, paired bootstrap, pivot step 1 and lost numbers ([Member 2 guide](src/translate/README.md)).
 - [x] Bonuses (Member 2): reverse direction Turkish → Azerbaijani with its own pivot and judge packets, own tagged LoRA adapter, cross-group test ([results](src/translate/README.md#results-frozen-flores-200-devtest-1012-items-per-direction)).
-- [ ] Run the three blinded judge rounds for the reverse direction (`results/p4/reverse_tur_azj/judge/`).
+- [x] Run the three blinded judge rounds for the reverse direction on the same 10-item subset (`results/p4/reduced_eval/tur_azj/`).
 
 The [route evaluation guide](src/eval/ROUTES.md) gives the data contract and
 commands. The [three-example smoke check](results/p4/smoke/README.md) uses

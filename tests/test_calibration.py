@@ -176,11 +176,20 @@ def test_kappa_hardening_four_category_degenerate_duplicate_direction_and_multi_
     rep = json.loads((cal_out / "kappa.json").read_text(encoding="utf-8"))
     assert rep["direction"] == "tur_azj"
     r1 = rep["human_vs_judge"]["ReviewerOne"]
-    assert r1["primary_four_category"]["cohen_kappa"] == 0.52
+    # Frozen manifest policy: `review` is excluded from the kappa denominator -> primary = resolved 3-category.
+    # Resolved items (no `review` on either side): a = [A, B, tie, A, B], b = [A, B, tie, A, A]
+    # po = 4/5; pe = (2*3 + 2*1 + 1*1) / 25 = 9/25; kappa = (20/25 - 9/25) / (16/25) = 11/16 = 0.6875
+    assert r1["primary_scope"] == "resolved_three_category"
+    assert r1["cohen_kappa"] == 0.6875 == r1["resolved_three_category"]["cohen_kappa"]
+    assert r1["items"] == 6 and r1["resolved"] == 5 and r1["coverage"] == round(5 / 6, 4)
+    assert r1["four_category_supplementary"]["cohen_kappa"] == 0.52
+    assert "primary_four_category" not in r1
     assert r1["decisive_ab_only"]["items"] == 4 and r1["decisive_ab_only"]["coverage"] == round(4 / 6, 4)
     assert "ReviewerOne vs ReviewerTwo" in rep["human_vs_human"]
     assert (cal_out / "confusion_matrix.csv").is_file()
-    assert "Primary Result — Four-Category Agreement" in (cal_out / "KAPPA.md").read_text(encoding="utf-8")
+    md = (cal_out / "KAPPA.md").read_text(encoding="utf-8")
+    assert "Primary Result — Resolved Three-Category" in md and "Four-Category" in md
+    assert "Primary Result — Four-Category" not in md
 
     # Direction mismatch (tur_azj workbook passed with --direction azj_tur) must fail.
     try:

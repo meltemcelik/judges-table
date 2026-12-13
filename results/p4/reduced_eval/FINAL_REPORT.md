@@ -15,7 +15,7 @@ This report strictly separates three evidence tiers and never mixes them:
 | --- | --- | --- | --- |
 | **1. Full-Dataset Automatic Evaluation** | `1,012` frozen FLORES-200 `devtest` items per direction (`2,024` total) | Completed NLLB-200-distilled-600M & LoRA runs (`results/p4/beyond_bleu/SCORES.md`) | **Complete & Frozen** |
 | **2. Reduced-Scope Measured LLM Judge PoC** | `10` frozen calibration IDs per direction × 3 rounds (`60` target judgments) | Measured `gemma-4-26b-a4b-it` Free-Tier judgments (`results/p4/reduced_eval/`) | **52 / 60 Valid (86.67%)**; 8 missing due to API errors (not imputed) |
-| **3. Human Calibration (Cohen's κ)** | Matched Round 1 IDs (`azj_tur n=10`, `tur_azj n=9`) | `data/calibration/review_{azj_tur,tur_azj}_completed.xlsx` | **Pending human files** (not present in workspace; zero fabricated κ) |
+| **3. Team Review vs. Judge (Cohen's κ)** | Matched Round 1 IDs (`azj_tur n=10`, `tur_azj n=9`) | `data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (non-blind: route labels & reference visible) | **Computed (primary = resolved 3-cat, `review` excluded):** κ = `0.449` (AZ→TR, 9/10), κ = `0.070` (TR→AZ, 8/9); blind independent human κ not collected |
 | **4. Scalability Projections & Scenarios** | `20`, `100`, `500`, `1,012`, `2,024` examples (`60`–`6,072` judgments) | Mathematical extrapolation from 58-judgment telemetry + optimistic/pessimistic simulations | **Projected / Simulated** (NOT executed benchmarks) |
 
 ---
@@ -124,47 +124,90 @@ Inspecting analyst-only conflict logs (`results/p4/reduced_eval/analysis/{azj_tu
 
 ---
 
-## 3. Step C: Human Calibration & Cohen's Kappa Status
+## 3. Step C: Team Review vs. LLM Judge (Cohen's κ)
 
-### Verification Result: **BLOCKED ON MISSING COMPLETED HUMAN WORKBOOKS**
+### Protocol
 
-Checked workspace files under `data/calibration/`:
-- `data/calibration/review_azj_tur_completed.xlsx` — **NOT FOUND**
-- `data/calibration/review_tur_azj_completed.xlsx` — **NOT FOUND**
-- `data/calibration/calibration_review_azj_tur.xlsx` — frozen blank template (`0 / 100` filled)
-- `data/calibration/calibration_review_tur_azj.xlsx` — frozen blank template (`0 / 100` filled)
-- `data/calibration/calibration_review_azj_tur copy.xlsx` — inspected all sheets/rows: **completely blank** (`0 / 100` filled, `Reviewer = None`, `Date = None`)
-- `data/calibration/calibration_review_tur_azj copy.xlsx` — inspected all sheets/rows: **completely blank** (`0 / 100` filled, `Reviewer = None`, `Date = None`)
+Both 100-item review sheets were filled by the team (Nila et al.) and stored at
+`data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (built on copies of the frozen templates, which are unchanged).
+The review was **non-blind**: route labels (direct/pivot) and the reference translation were visible to the reviewers.
+The κ below therefore measures agreement between a non-blind team review and the judge; it is **not** a blind, independent human calibration.
 
-In strict accordance with academic integrity rules, **no human annotations or Cohen's Kappa values were fabricated or estimated**.
+κ is computed on the matched Round-1 IDs only (`--allow-human-superset`), in Round-1 A/B space, against `gemma-4-26b-a4b-it` Round 1.
+Per the frozen policy in `data/flores200/calibration_manifest.jsonl`, the **primary** κ is resolved three-category (`A`, `B`, `tie`): `tie` is a category, `review` is unresolved and excluded from the denominator, with coverage reported. Four-category κ is supplementary.
 
-### Ready-to-Run Commands (Execute Immediately Once Completed Human Workbooks Are Placed)
+### Results (`results/p4/reduced_eval/calibration_team_review/{azj_tur,tur_azj}/`)
 
-Once the bilingual human reviewer places the two completed Excel files at the required paths, run these exact commands (takes `< 2 seconds`, zero API calls, automatically matches only the valid Round 1 IDs `n = 10` for `azj_tur` and `n = 9` for `tur_azj`):
+| Direction | Primary: resolved 3-cat κ (`review` excluded) | Resolved coverage | Observed agreement (resolved) | Supplementary: 4-cat κ (all items) | Supplementary: decisive A/B-only κ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AZ→TR (`azj_tur`) | **0.449** | 9 / 10 (1 `review`) | 0.667 (6/9) | 0.375 (n = 10, agreement 6/10) | 1.000 (n = 6) |
+| TR→AZ (`tur_azj`) | **0.070** | 8 / 9 (1 `review`) | 0.375 (3/8) | 0.053 (n = 9, agreement 3/9) | 0.167 (n = 5) |
 
-```bash
-# 1. Forward direction (AZ -> TR, matched Round 1 n = 10)
-.venv/bin/python data/calibration/kappa.py \
-  --direction azj_tur \
-  --human data/calibration/review_azj_tur_completed.xlsx \
-  --judge results/p4/reduced_eval/azj_tur/gemini__gemma-4-26b-a4b-it/round1/round1_answers.jsonl \
-  --judge-packet results/p4/overnight_2026-12-13/full/judge/round1.jsonl \
-  --expected-ids results/p4/reduced_eval/matched_ids/azj_tur_r1_10.jsonl \
-  --allow-human-superset \
-  --out-dir results/p4/reduced_eval/calibration/azj_tur
+### Reading the numbers
 
-# 2. Reverse direction (TR -> AZ, matched Round 1 n = 9)
-.venv/bin/python data/calibration/kappa.py \
-  --direction tur_azj \
-  --human data/calibration/review_tur_azj_completed.xlsx \
-  --judge results/p4/reduced_eval/tur_azj/gemini__gemma-4-26b-a4b-it/round1/round1_answers.jsonl \
-  --judge-packet results/p4/reverse_tur_azj/judge/round1.jsonl \
-  --expected-ids results/p4/reduced_eval/matched_ids/tur_azj_r1_9.jsonl \
-  --allow-human-superset \
-  --out-dir results/p4/reduced_eval/calibration/tur_azj
-```
+- **Team label distribution:** AZ→TR `A 4 / B 2 / tie 3 / review 1`; TR→AZ `A 3 / B 2 / tie 3 / review 1`.
+  **Judge:** AZ→TR `A 8 / B 2`; TR→AZ `A 6 / B 3` — no `tie` / `review` at all.
+- **AZ→TR (primary, n = 9):** 3 disagreements (`0002`, `0040`, `0048`), all team `tie` vs. judge `A`. `0008` (team `review`) is excluded from the primary κ.
+  Where both sides were decisive, they agree on all 6 items (κ = 1.0). The disagreement is about the judge's refusal to say `tie`, not about which candidate is better.
+- **TR→AZ (primary, n = 8):** 5 disagreements: 3 team `tie` vs. decisive judge (`0048`, `0073`, `0077`) and 2 genuine A↔B reversals (`0051`, `0055`; decisive agreement 3/5). `0031` (team `review`) is excluded from the primary κ.
+- `0048` (both directions) and `0040`, `0077` are also Round 1 ↔ Round 2 judge self-conflicts (Section 2), i.e. the items where the judge is unstable are the same items where it disagrees with the team.
+- Small samples: these κ values are proof-of-concept diagnostics with very wide uncertainty.
 
-Each command writes `kappa.json`, `confusion_matrix.csv`, `disagreements.jsonl`, and `KAPPA.md` with primary 4-category Cohen's κ, resolved 3-category / decisive A/B sensitivity checks, and explicit handling of degenerate/undefined κ cases.
+Item-level reasons for each disagreement (team and judge side by side) are in `disagreements.jsonl`.
+
+### Reproduce
+
+See `results/p4/reduced_eval/calibration_team_review/README.md` (note: the real `kappa.py` flags are `--round1 / --ids / --out`).
+
+---
+
+## 3b. P4-06 Error Audit (Routes Revealed)
+
+Generated by `src/eval/error_audit.py` → `results/p4/error_audit/ERROR_AUDIT.md` (+ `route_decoded_judgments.json`, `conflict_dossier.json`, `error_screen.json`).
+The A/B → route mapping was revealed only after every judge decision and the team review were recorded; routes are decoded by matching each slot's text against `translations.jsonl`.
+
+### Which route does the judge prefer?
+
+| Direction | Rater | direct | pivot | tie | review |
+| --- | --- | ---: | ---: | ---: | ---: |
+| AZ→TR | Gemma R1 (blind) | 8 | 2 | 0 | 0 |
+| AZ→TR | Gemma R2 (A/B swapped) | 8 | 2 | 0 | 0 |
+| AZ→TR | Gemma R3 (reference shown, n = 7) | 5 | 2 | 0 | 0 |
+| AZ→TR | Team review (non-blind) | 5 | 1 | 3 | 1 |
+| TR→AZ | Gemma R1 (blind, n = 9) | 7 | 2 | 0 | 0 |
+| TR→AZ | Gemma R2 (A/B swapped, n = 9) | 4 | 5 | 0 | 0 |
+| TR→AZ | Gemma R3 (reference shown, n = 7) | 4 | 3 | 0 | 0 |
+| TR→AZ | Team review (non-blind) | 3 | 3 | 3 | 1 |
+
+- **AZ→TR:** the judge prefers **direct** 8/10 in both R1 and R2. The preference survives the swap at the aggregate level, but on 2 items (`0040`, `0048`) it does so by changing its mind on the item level.
+- **TR→AZ:** R1 says direct 7/9, R2 says pivot 5/9. Swapping the slots alone flips the route verdict, so on this direction the judge's route preference is **not** distinguishable from position bias.
+- The team never sees a clear winner on these 20 items: 6 of 20 are `tie`. All 4 judge self-conflicts are items the team rated `tie`.
+
+### Judge conflicts (flagged for bilingual review)
+
+| Direction | Item | R1 | R2 | R3 | Team | What happened |
+| --- | --- | --- | --- | --- | --- | --- |
+| AZ→TR | `0040` | pivot | direct | pivot | tie | Both keep "unpleasant situations"; plural `Yolculukları` is "a minor discrepancy" in R1 but the deciding flaw in R2 |
+| AZ→TR | `0048` | direct | pivot | direct | tie | Subject pronoun `O` praised in R1, called "unnecessary" in R2 |
+| TR→AZ | `0048` | direct | pivot | — | tie | "Both preserve meaning perfectly" in both rounds, yet a decisive pick each time |
+| TR→AZ | `0077` | direct | pivot | — | tie | `Tongan hakimiyyətinin` "unnatural" in R1, "more idiomatic" in R2 |
+
+Full source / direct / English pivot / pivot / reference text and all judge reasons: `results/p4/error_audit/conflict_dossier.json`.
+The blind conflict workbooks (`analysis/*/conflict_review_all_available.xlsx`) remain available for an independent bilingual adjudication.
+
+### Automatic error screen (all 1,012 items per direction; heuristics, not human judgments)
+
+| Direction | Lost number: direct | Lost number: pivot | Pivot loss at step 1 (→ English) / step 2 (English →) | Short output (< 0.5 × source chars): direct / pivot |
+| --- | ---: | ---: | --- | --- |
+| AZ→TR | 9 | **18** | 11 / 7 | 4 / **13** |
+| TR→AZ | 16 | **22** | 10 / 12 | 15 / **23** |
+
+- Lost number uses the same definition as `SCORES.md` (digits or spelled-out numbers): AZ→TR pivot loses a number twice as often as direct, and 11 of 18 losses are already visible in the saved English string.
+- Omissions behind lost numbers: `0024` drops the second sentence with "26 nominations" (AZ→TR direct; TR→AZ both routes, pivot at step 2); `0008` AZ→TR pivot drops "2013" and the jury's funding refusal although the English step still has them (step-2 error).
+- Short outputs are a coarser omission signal; pivot produces more of them in both directions.
+- Examples with source, English pivot and output for each flag: `results/p4/error_audit/ERROR_AUDIT.md`.
+
+**Chart:** `results/p4/reduced_eval/charts/04_route_preference_and_number_loss.png`
 
 ---
 
@@ -192,9 +235,9 @@ All rows below are **mathematical extrapolations or simulated scenarios — NOT 
 
 1. **Small Reduced-Scope Sample Size (`n = 10` / direction):** Exact Clopper-Pearson 95% confidence intervals are wide (`8/10 = 80.0%` → `[44.4%, 97.5%]`; `6/8 = 75.0%` → `[34.9%, 96.8%]`). These figures validate the end-to-end judging/audit pipeline and demonstrate concrete failure modes (position bias, zero-tie overconfidence), **not** population-level statistical significance over the `1,012`-item FLORES-200 `devtest` set.
 2. **Incomplete Coverage & Non-Random Missingness (`8 / 60 = 13.3%` missing):** Six failures were server-side HTTP 503 / circuit-breaker stops (likely independent of content), but two `tur_azj` failures (`0031` R2 and `0077` R3) were JSON truncation errors under `maxOutputTokens = 256`, which selectively affects items eliciting longer explanations. Furthermore, both `tur_azj` R1 ↔ R2 conflict items happened to miss Round 3, illustrating why pairwise matched denominators must be reported alongside complete 3-round counts.
-3. **Blind A/B Slots Remain Un-Decoded:** Because `PRIVATE_route_key.jsonl` was intentionally never accessed and human calibration is not yet finalized, raw `A` vs. `B` counts cannot be interpreted as Direct vs. English-Pivot win rates.
+3. **Route Decoding Is Post-Hoc and Small-Sample:** A/B slots were decoded to direct/pivot only after all judgments were recorded (Section 3b). With n = 7–10 per round, the route preferences are illustrative; in TR→AZ the route verdict flips with the slot order.
 4. **Zero-Tie / Zero-Review Calibration:** `gemma-4-26b-a4b-it` returned `0 / 52` `tie` or `review` decisions, even when its own rationales stated both translations preserved meaning equally. Future prompt iterations (after freezing this experiment) or higher-capacity/council judges should explicitly penalize spurious tie-breaking.
-5. **Single Judge Model & Pending Human κ:** Only `gemma-4-26b-a4b-it` was run on the reduced subset (plus `gemini-3.5-flash-lite` on the 3-item dev pilot). Human-judge Cohen's κ remains pending external delivery of the completed bilingual Excel workbooks.
+5. **Single Judge Model & Non-Blind Reference Labels:** Only `gemma-4-26b-a4b-it` was run on the reduced subset (plus `gemini-3.5-flash-lite` on the 3-item dev pilot). The κ in Section 3 compares the judge with a non-blind team review (route labels and reference visible); a blind, independent bilingual human calibration was not collected.
 
 ---
 
@@ -209,7 +252,9 @@ All rows below are **mathematical extrapolations or simulated scenarios — NOT 
 - **Blind Bilingual Conflict Review Workbooks:**
   - `results/p4/reduced_eval/analysis/azj_tur/conflict_review_all_available.xlsx` (2 flagged items)
   - `results/p4/reduced_eval/analysis/tur_azj/conflict_review_all_available.xlsx` (2 flagged items)
+- **P4-06 Error Audit:** `results/p4/error_audit/ERROR_AUDIT.md` (route-decoded judgments, conflict dossier, automatic error screen)
 - **Presentation Charts (200 DPI PNG):**
   - `results/p4/reduced_eval/charts/01_full_dataset_automatic_metrics.png`
   - `results/p4/reduced_eval/charts/02_reduced_judge_coverage_and_consistency.png`
   - `results/p4/reduced_eval/charts/03_scalability_projections.png`
+  - `results/p4/reduced_eval/charts/04_route_preference_and_number_loss.png` (P4-06; regenerate with `generate_chart_04.py`, needs matplotlib)

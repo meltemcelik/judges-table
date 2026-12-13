@@ -1,0 +1,10 @@
+group,comparison,scope,row_label,col_A,col_B,col_tie,col_review
+human_vs_judge,Nila,resolved_three_category,A,2,1,0,
+human_vs_judge,Nila,resolved_three_category,B,1,1,0,
+human_vs_judge,Nila,resolved_three_category,tie,2,1,0,
+human_vs_judge,Nila,four_category_supplementary,A,2,1,0,0
+human_vs_judge,Nila,four_category_supplementary,B,1,1,0,0
+human_vs_judge,Nila,four_category_supplementary,tie,2,1,0,0
+human_vs_judge,Nila,four_category_supplementary,review,1,0,0,0
+human_vs_judge,Nila,decisive_ab_only,A,2,1,,
+human_vs_judge,Nila,decisive_ab_only,B,1,1,,

@@ -1,0 +1,744 @@
+{
+  "azj_tur": {
+    "direction": "azj_tur",
+    "items": 1012,
+    "counts": {
+      "lost_number_direct": 9,
+      "lost_number_pivot": 18,
+      "short_output_direct": 4,
+      "short_output_pivot": 13,
+      "long_output_direct": 3,
+      "long_output_pivot": 0
+    },
+    "pivot_number_loss_by_step": {
+      "step2_english_to_target": 7,
+      "step1_source_to_english": 11
+    },
+    "flags": {
+      "lost_number_direct": [
+        {
+          "id": "flores200-devtest-0024",
+          "lost": [
+            "26"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0153",
+          "lost": [
+            "1000"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0197",
+          "lost": [
+            "20"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0201",
+          "lost": [
+            "10",
+            "9"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0235",
+          "lost": [
+            "56"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0255",
+          "lost": [
+            "2"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0405",
+          "lost": [
+            "24",
+            "29"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0736",
+          "lost": [
+            "3"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0737",
+          "lost": [
+            "30000",
+            "400"
+          ]
+        }
+      ],
+      "lost_number_pivot": [
+        {
+          "id": "flores200-devtest-0008",
+          "lost": [
+            "2013"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0072",
+          "lost": [
+            "25"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0135",
+          "lost": [
+            "2200",
+            "2300"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0153",
+          "lost": [
+            "1000",
+            "7"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0154",
+          "lost": [
+            "5"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0182",
+          "lost": [
+            "2208"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0197",
+          "lost": [
+            "20"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0204",
+          "lost": [
+            "24"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0229",
+          "lost": [
+            "2"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0255",
+          "lost": [
+            "2"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0307",
+          "lost": [
+            "0719",
+            "2119"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0405",
+          "lost": [
+            "29"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0629",
+          "lost": [
+            "3980"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0717",
+          "lost": [
+            "500"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0769",
+          "lost": [
+            "40000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0817",
+          "lost": [
+            "130000"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0831",
+          "lost": [
+            "35",
+            "40",
+            "56",
+            "64"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0909",
+          "lost": [
+            "4892"
+          ],
+          "lost_at": "step2_english_to_target"
+        }
+      ],
+      "short_output_direct": [
+        {
+          "id": "flores200-devtest-0127",
+          "ratio": 0.48
+        },
+        {
+          "id": "flores200-devtest-0363",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0737",
+          "ratio": 0.34
+        },
+        {
+          "id": "flores200-devtest-0969",
+          "ratio": 0.47
+        }
+      ],
+      "short_output_pivot": [
+        {
+          "id": "flores200-devtest-0127",
+          "ratio": 0.43
+        },
+        {
+          "id": "flores200-devtest-0225",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0242",
+          "ratio": 0.44
+        },
+        {
+          "id": "flores200-devtest-0321",
+          "ratio": 0.2
+        },
+        {
+          "id": "flores200-devtest-0353",
+          "ratio": 0.29
+        },
+        {
+          "id": "flores200-devtest-0394",
+          "ratio": 0.48
+        },
+        {
+          "id": "flores200-devtest-0462",
+          "ratio": 0.41
+        },
+        {
+          "id": "flores200-devtest-0613",
+          "ratio": 0.44
+        },
+        {
+          "id": "flores200-devtest-0717",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0769",
+          "ratio": 0.25
+        },
+        {
+          "id": "flores200-devtest-0835",
+          "ratio": 0.44
+        },
+        {
+          "id": "flores200-devtest-0897",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0933",
+          "ratio": 0.46
+        }
+      ],
+      "long_output_direct": [
+        {
+          "id": "flores200-devtest-0646",
+          "ratio": 2.89
+        },
+        {
+          "id": "flores200-devtest-0648",
+          "ratio": 5.77
+        },
+        {
+          "id": "flores200-devtest-0649",
+          "ratio": 6.23
+        }
+      ],
+      "long_output_pivot": []
+    }
+  },
+  "tur_azj": {
+    "direction": "tur_azj",
+    "items": 1012,
+    "counts": {
+      "lost_number_direct": 16,
+      "lost_number_pivot": 22,
+      "short_output_direct": 15,
+      "short_output_pivot": 23,
+      "long_output_direct": 0,
+      "long_output_pivot": 1
+    },
+    "pivot_number_loss_by_step": {
+      "step2_english_to_target": 12,
+      "step1_source_to_english": 10
+    },
+    "flags": {
+      "lost_number_direct": [
+        {
+          "id": "flores200-devtest-0024",
+          "lost": [
+            "26"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0051",
+          "lost": [
+            "1200"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0121",
+          "lost": [
+            "1000"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0197",
+          "lost": [
+            "20"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0231",
+          "lost": [
+            "1500",
+            "2030"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0235",
+          "lost": [
+            "56"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0302",
+          "lost": [
+            "2011"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0324",
+          "lost": [
+            "2"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0405",
+          "lost": [
+            "24",
+            "29"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0452",
+          "lost": [
+            "60"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0545",
+          "lost": [
+            "2"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0555",
+          "lost": [
+            "10000"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0572",
+          "lost": [
+            "10"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0761",
+          "lost": [
+            "30"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0769",
+          "lost": [
+            "40000"
+          ]
+        },
+        {
+          "id": "flores200-devtest-0945",
+          "lost": [
+            "18"
+          ]
+        }
+      ],
+      "lost_number_pivot": [
+        {
+          "id": "flores200-devtest-0024",
+          "lost": [
+            "26"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0056",
+          "lost": [
+            "31"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0154",
+          "lost": [
+            "5"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0182",
+          "lost": [
+            "2208"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0197",
+          "lost": [
+            "20"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0203",
+          "lost": [
+            "9"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0231",
+          "lost": [
+            "1500",
+            "2030"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0251",
+          "lost": [
+            "2"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0324",
+          "lost": [
+            "2"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0405",
+          "lost": [
+            "24",
+            "29"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0422",
+          "lost": [
+            "7"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0480",
+          "lost": [
+            "1000",
+            "11",
+            "12",
+            "13",
+            "13000"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0545",
+          "lost": [
+            "2"
+          ],
+          "lost_at": "step1_source_to_english"
+        },
+        {
+          "id": "flores200-devtest-0555",
+          "lost": [
+            "10000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0572",
+          "lost": [
+            "9"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0586",
+          "lost": [
+            "400000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0690",
+          "lost": [
+            "2004"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0737",
+          "lost": [
+            "30000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0761",
+          "lost": [
+            "30"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0769",
+          "lost": [
+            "40000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0817",
+          "lost": [
+            "130000",
+            "7000"
+          ],
+          "lost_at": "step2_english_to_target"
+        },
+        {
+          "id": "flores200-devtest-0945",
+          "lost": [
+            "18"
+          ],
+          "lost_at": "step2_english_to_target"
+        }
+      ],
+      "short_output_direct": [
+        {
+          "id": "flores200-devtest-0242",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0442",
+          "ratio": 0.36
+        },
+        {
+          "id": "flores200-devtest-0452",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0463",
+          "ratio": 0.46
+        },
+        {
+          "id": "flores200-devtest-0539",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0552",
+          "ratio": 0.48
+        },
+        {
+          "id": "flores200-devtest-0734",
+          "ratio": 0.37
+        },
+        {
+          "id": "flores200-devtest-0736",
+          "ratio": 0.42
+        },
+        {
+          "id": "flores200-devtest-0761",
+          "ratio": 0.39
+        },
+        {
+          "id": "flores200-devtest-0813",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0866",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0867",
+          "ratio": 0.41
+        },
+        {
+          "id": "flores200-devtest-0901",
+          "ratio": 0.41
+        },
+        {
+          "id": "flores200-devtest-0905",
+          "ratio": 0.36
+        },
+        {
+          "id": "flores200-devtest-0938",
+          "ratio": 0.29
+        }
+      ],
+      "short_output_pivot": [
+        {
+          "id": "flores200-devtest-0167",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0233",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0368",
+          "ratio": 0.36
+        },
+        {
+          "id": "flores200-devtest-0422",
+          "ratio": 0.37
+        },
+        {
+          "id": "flores200-devtest-0424",
+          "ratio": 0.29
+        },
+        {
+          "id": "flores200-devtest-0442",
+          "ratio": 0.35
+        },
+        {
+          "id": "flores200-devtest-0459",
+          "ratio": 0.36
+        },
+        {
+          "id": "flores200-devtest-0557",
+          "ratio": 0.31
+        },
+        {
+          "id": "flores200-devtest-0639",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0690",
+          "ratio": 0.39
+        },
+        {
+          "id": "flores200-devtest-0736",
+          "ratio": 0.45
+        },
+        {
+          "id": "flores200-devtest-0747",
+          "ratio": 0.49
+        },
+        {
+          "id": "flores200-devtest-0761",
+          "ratio": 0.44
+        },
+        {
+          "id": "flores200-devtest-0799",
+          "ratio": 0.47
+        },
+        {
+          "id": "flores200-devtest-0800",
+          "ratio": 0.47
+        },
+        {
+          "id": "flores200-devtest-0813",
+          "ratio": 0.5
+        },
+        {
+          "id": "flores200-devtest-0835",
+          "ratio": 0.39
+        },
+        {
+          "id": "flores200-devtest-0858",
+          "ratio": 0.33
+        },
+        {
+          "id": "flores200-devtest-0862",
+          "ratio": 0.46
+        },
+        {
+          "id": "flores200-devtest-0866",
+          "ratio": 0.41
+        },
+        {
+          "id": "flores200-devtest-0867",
+          "ratio": 0.41
+        },
+        {
+          "id": "flores200-devtest-0906",
+          "ratio": 0.34
+        },
+        {
+          "id": "flores200-devtest-0989",
+          "ratio": 0.41
+        }
+      ],
+      "long_output_direct": [],
+      "long_output_pivot": [
+        {
+          "id": "flores200-devtest-0251",
+          "ratio": 3.24
+        }
+      ]
+    }
+  }
+}

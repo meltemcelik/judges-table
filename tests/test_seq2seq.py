@@ -1,7 +1,9 @@
 """Unit tests for the seq2seq baseline (CPU, a few seconds; no data files needed)."""
 import numpy as np
-import torch
-import torch.nn as nn
+import pytest
+
+torch = pytest.importorskip("torch", reason="seq2seq tests need torch (not in the lightweight judge .venv)")
+import torch.nn as nn  # noqa: E402
 
 from src.seq2seq.data import BOS, EOS, PAD, collate, make_batches
 from src.seq2seq.model import Seq2Seq

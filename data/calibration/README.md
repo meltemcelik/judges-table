@@ -42,9 +42,9 @@ To regenerate a blank review sheet (e.g. for another direction):
 
 ### Metric Policy & Validation
 
-- **Primary result:** Four-category agreement and Cohen's κ over `("A", "B", "tie", "review")` in Round-1 A/B candidate space (no private route key required).
-- **Secondary sensitivity checks (reported explicitly with sample coverage; never replace primary result):**
-  - `resolved_three_category`: items where neither rater chose `review` (`A`, `B`, `tie`).
+- **Primary result (frozen policy in `data/flores200/calibration_manifest.jsonl`):** resolved three-category agreement and Cohen's κ over `("A", "B", "tie")` in Round-1 A/B candidate space (no private route key required). `tie` is a category; `review` is unresolved and excluded from the κ denominator, with coverage (`resolved / items`) reported.
+- **Supplementary results (reported explicitly with sample coverage; never replace primary result):**
+  - `four_category_supplementary`: all items over `("A", "B", "tie", "review")`.
   - `decisive_ab_only`: items where both raters chose `A` or `B`.
 - **Undefined / degenerate κ:** Empty samples or zero-variance cases (`p_e == 1.0`) return `null` (`undefined`) with an explicit `kappa_undefined_reason`; numerical κ values are never fabricated.
 - **Integrity guards:** `kappa.py` rejects duplicate IDs, missing/extra calibration IDs, Round-1 text/order mismatches, direction mismatches, duplicate reviewer identities, synthetic/mock judge outputs (unless `--allow-synthetic` is explicitly passed for offline testing), and AI-labeled reviewer identities. Agreement between two AI judges must be reported separately and is never human calibration.

@@ -1,0 +1,194 @@
+{
+  "direction": "azj_tur",
+  "items": 10,
+  "is_subset": true,
+  "human_workbook_items": {
+    "Nila": 100
+  },
+  "is_synthetic_judge": false,
+  "policy": "Primary (frozen manifest policy): resolved 3-category (A, B, tie) in Round-1 A/B space; tie is a category, review is unresolved and excluded from the kappa denominator with coverage reported. Supplementary: 4-category (A, B, tie, review) over all items and decisive A/B-only, each with explicit sample coverage. Undefined kappa (empty or p_e == 1) is null.",
+  "reviewers": [
+    {
+      "reviewer_name": "Nila",
+      "review_date": "2026-12-13",
+      "file": "data/calibration/team_review/review_azj_tur_team.xlsx"
+    }
+  ],
+  "human_vs_judge": {
+    "Nila": {
+      "primary_scope": "resolved_three_category",
+      "items": 10,
+      "coverage": 0.9,
+      "observed_agreement": 0.6667,
+      "expected_agreement_pe": 0.3951,
+      "cohen_kappa": 0.449,
+      "kappa_undefined_reason": null,
+      "confusion_rows_first_cols_second": {
+        "A": {
+          "A": 4,
+          "B": 0,
+          "tie": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 2,
+          "tie": 0
+        },
+        "tie": {
+          "A": 3,
+          "B": 0,
+          "tie": 0
+        }
+      },
+      "distributions": {
+        "first": {
+          "A": 4,
+          "B": 2,
+          "tie": 3
+        },
+        "second": {
+          "A": 7,
+          "B": 2,
+          "tie": 0
+        }
+      },
+      "all_disagreement_ids": [
+        "flores200-devtest-0002",
+        "flores200-devtest-0008",
+        "flores200-devtest-0040",
+        "flores200-devtest-0048"
+      ],
+      "resolved": 9,
+      "unresolved_review": 1,
+      "resolved_coverage": 0.9,
+      "disagreement_ids": [
+        "flores200-devtest-0002",
+        "flores200-devtest-0040",
+        "flores200-devtest-0048"
+      ],
+      "resolved_three_category": {
+        "items": 9,
+        "observed_agreement": 0.6667,
+        "expected_agreement_pe": 0.3951,
+        "cohen_kappa": 0.449,
+        "kappa_undefined_reason": null,
+        "coverage": 0.9,
+        "confusion_rows_first_cols_second": {
+          "A": {
+            "A": 4,
+            "B": 0,
+            "tie": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 2,
+            "tie": 0
+          },
+          "tie": {
+            "A": 3,
+            "B": 0,
+            "tie": 0
+          }
+        },
+        "first_distribution": {
+          "A": 4,
+          "B": 2,
+          "tie": 3
+        },
+        "second_distribution": {
+          "A": 7,
+          "B": 2,
+          "tie": 0
+        },
+        "disagreement_ids": [
+          "flores200-devtest-0002",
+          "flores200-devtest-0040",
+          "flores200-devtest-0048"
+        ],
+        "resolved": 9,
+        "unresolved_review": 1
+      },
+      "four_category_supplementary": {
+        "items": 10,
+        "observed_agreement": 0.6,
+        "expected_agreement_pe": 0.36,
+        "cohen_kappa": 0.375,
+        "kappa_undefined_reason": null,
+        "coverage": 1.0,
+        "confusion_rows_first_cols_second": {
+          "A": {
+            "A": 4,
+            "B": 0,
+            "tie": 0,
+            "review": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 2,
+            "tie": 0,
+            "review": 0
+          },
+          "tie": {
+            "A": 3,
+            "B": 0,
+            "tie": 0,
+            "review": 0
+          },
+          "review": {
+            "A": 1,
+            "B": 0,
+            "tie": 0,
+            "review": 0
+          }
+        },
+        "first_distribution": {
+          "A": 4,
+          "B": 2,
+          "tie": 3,
+          "review": 1
+        },
+        "second_distribution": {
+          "A": 8,
+          "B": 2,
+          "tie": 0,
+          "review": 0
+        },
+        "disagreement_ids": [
+          "flores200-devtest-0002",
+          "flores200-devtest-0008",
+          "flores200-devtest-0040",
+          "flores200-devtest-0048"
+        ]
+      },
+      "decisive_ab_only": {
+        "items": 6,
+        "observed_agreement": 1.0,
+        "expected_agreement_pe": 0.5556,
+        "cohen_kappa": 1.0,
+        "kappa_undefined_reason": null,
+        "coverage": 0.6,
+        "confusion_rows_first_cols_second": {
+          "A": {
+            "A": 4,
+            "B": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 2
+          }
+        },
+        "first_distribution": {
+          "A": 4,
+          "B": 2
+        },
+        "second_distribution": {
+          "A": 4,
+          "B": 2
+        },
+        "disagreement_ids": []
+      }
+    }
+  },
+  "human_vs_human": {},
+  "generated_at": "2026-12-13T19:08:23.633742+00:00"
+}
