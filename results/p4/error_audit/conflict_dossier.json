@@ -1,0 +1,98 @@
+{
+  "azj_tur": [
+    {
+      "id": "flores200-devtest-0040",
+      "direction": "azj_tur",
+      "conflict_types": [
+        "decisive_ab_reversal_r1_r2",
+        "reference_decisive_ab_flip"
+      ],
+      "judge_routes": {
+        "round1": "pivot",
+        "round2": "direct",
+        "round3": "pivot"
+      },
+      "team_route": "tie",
+      "source": "Səyahəti əsnasında İvasaki bir neçə dəfə xoşagəlməz hallar yaşadı.",
+      "direct": "Yolculuk sırasında İvasaki birkaç kez üzücü durumlarla karşılaştı.",
+      "pivot_en": "During his travels, Iwasaki experienced several unpleasant situations.",
+      "pivot": "Yolculukları sırasında Iwasaki birkaç rahatsız edici durumla karşılaştı.",
+      "reference": "Iwasaki, seyahati sırasında pek çok olayda başını belaya soktu.",
+      "judge_reasons": {
+        "round1": "Candidate A is more accurate. 'Xoşagəlməz' means unpleasant/uncomfortable, which 'rahatsız edici' captures well. Candidate B uses 'üzücü' (sad), which is a slight semantic shift. Candidate A also correctly handles the name 'Iwasaki' (though both use slightly different transliterations, A is more standard). Candidate A's 'Yolculukları' (plural) vs 'Səyahəti' (singular) is a minor discrepancy, but the overall meaning is better preserved.",
+        "round2": "Candidate A is more accurate. The source 'xoşagəlməz' means 'unpleasant/disagreeable', which is better captured by 'üzücü' (sad/unpleasant) or 'rahatsız edici' (disturbing/unpleasant). However, Candidate B uses the plural 'Yolculukları' (their/his journeys) whereas the source 'Səyahəti' is singular (his/her journey). Candidate A correctly preserves the singular noun.",
+        "round3": "Candidate A is more accurate. The source 'xoşagəlməz hallar' means 'unpleasant situations/incidents', which matches 'rahatsız edici durumlar'. Candidate B uses 'üzücü' (sad), which is a slight semantic shift. Candidate A also correctly handles the 'bir neçə dəfə' (a few times) nuance, though it omits it slightly, it is more fluent and closer to the source meaning than B's 'üzücü'."
+      }
+    },
+    {
+      "id": "flores200-devtest-0048",
+      "direction": "azj_tur",
+      "conflict_types": [
+        "decisive_ab_reversal_r1_r2",
+        "reference_decisive_ab_flip"
+      ],
+      "judge_routes": {
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": "direct"
+      },
+      "team_route": "tie",
+      "source": "O, azalmalar üçün bir rəqəmin təyin olunmadığını və bunun Çinin iqtisadi hasilatı əsasında müəyyən ediləcəyini bildirdi.",
+      "direct": "O, kesintiler için bir rakam belirlenmediğini ve bunun Çin'in ekonomik üretimi ile belirleneceğini söyledi.",
+      "pivot_en": "He said there was no set number for cuts and that it would be based on China's economic output.",
+      "pivot": "Kesintiler için belirlenmiş bir sayı olmadığını ve bunun Çin'in ekonomik üretimine dayanacağını söyledi.",
+      "reference": "Sınırlamalar için herhangi bir rakam belirtmedi ve sınırlamaların, Çin'in ekonomik üretim miktarına göre belirleneceğini söyledi.",
+      "judge_reasons": {
+        "round1": "Candidate A preserves the subject 'O' (He/She) which is present in the source. Candidate B omits the subject. Candidate A's translation of 'təyin olunmadığını' (not being determined/set) is slightly more literal but accurate. Candidate B is more fluent but loses the subject.",
+        "round2": "Candidate A is more fluent and natural in Turkish. Candidate B includes the unnecessary pronoun 'O' at the start, which is often redundant in Turkish, and the phrasing 'belirleneceğini söyledi' is slightly less idiomatic than Candidate A's 'dayanacağını söyledi' for expressing 'based on'.",
+        "round3": "Candidate A preserves the subject 'O' (He/She) and the full structure of the sentence, whereas Candidate B omits the subject. Candidate A's translation of 'azalmalar' as 'kesintiler' is acceptable in this context, though 'sınırlamalar' from the reference is slightly more precise. Candidate A is more semantically complete."
+      }
+    }
+  ],
+  "tur_azj": [
+    {
+      "id": "flores200-devtest-0048",
+      "direction": "tur_azj",
+      "conflict_types": [
+        "decisive_ab_reversal_r1_r2"
+      ],
+      "judge_routes": {
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": null
+      },
+      "team_route": "tie",
+      "source": "Sınırlamalar için herhangi bir rakam belirtmedi ve sınırlamaların, Çin'in ekonomik üretim miktarına göre belirleneceğini söyledi.",
+      "direct": "O, məhdudiyyətlər barədə heç bir rəqəm bildirməyib və bildirib ki, məhdudiyyətlər Çinin iqtisadi istehsalının miqdarına görə müəyyən ediləcək.",
+      "pivot_en": "He did not specify any figures for the restrictions, and said the restrictions would be determined by the amount of economic output of China.",
+      "pivot": "O, məhdudiyyətlər üçün heç bir rəqəm təyin etməyib və məhdudiyyətlərin Çinin iqtisadi istehsalının miqdarına görə müəyyən ediləcəyini bildirib.",
+      "reference": "O, azalmalar üçün bir rəqəmin təyin olunmadığını və bunun Çinin iqtisadi hasilatı əsasında müəyyən ediləcəyini bildirdi.",
+      "judge_reasons": {
+        "round1": "Candidate A is more fluent and uses more natural Azerbaijani phrasing for 'bildirib ki' (reported that) to match the 'söyledi' (said) structure, whereas Candidate B's structure is slightly more clunky. Both preserve meaning perfectly.",
+        "round2": "Candidate A is more fluent and uses a more natural structure for the reported speech in reported speech (subordinate clause) rather than the repetitive 'bildirib ki' structure in Candidate B, which is slightly more clunky. Both preserve meaning perfectly."
+      }
+    },
+    {
+      "id": "flores200-devtest-0077",
+      "direction": "tur_azj",
+      "conflict_types": [
+        "decisive_ab_reversal_r1_r2"
+      ],
+      "judge_routes": {
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": null
+      },
+      "team_route": "tie",
+      "source": "Tonga'da büyük bir hasar veya yaralanma bildirilmedi. Ancak elektrikler geçici olarak kesildi, bu da Tonga yetkililerinin PTWC tarafından yayınlanan tsunami uyarısını almasını engelledi.",
+      "direct": "Tonga-da heç bir böyük zərər və ya yaralanma qeydə alınmayıb, lakin elektrik enerjisi müvəqqəti kəsildi, bu da Tonga səlahiyyətlilərinin PTWC-nin yaydığı tsunami xəbərdarlığı almasına mane oldu.",
+      "pivot_en": "No major damage or injury was reported in Tonga, but power was temporarily cut off, preventing Tonga authorities from receiving a tsunami warning issued by the PTWC.",
+      "pivot": "Tonga-da ciddi ziyan və ya yaralanma qeydə alınmayıb, lakin elektrik enerjisi müvəqqəti olaraq kəsildi, bu da Tongan hakimiyyətinin PTWC-nin verdiyi tsunami xəbərdarlığı almasına mane oldu.",
+      "reference": "Tonqaya böyük zərər dəymədiyi və xəsarət alanların olmadığı bildirildi, lakin elektrik enerjisi müvəqqəti olaraq itdi bu isə Tonqanın səlahiyyətli orqanlarının Pasifik Tsunami Xəbərdarlıq Mərkəzinin tsunami haqqında verdiyi xəbərdarlıqdan agah olmasına mane oldu.",
+      "judge_reasons": {
+        "round1": "Candidate B is more accurate and natural. Candidate A uses 'Tongan hakimiyyətinin' which is sounds slightly unnatural compared to 'Tonga səlahiyyətlilərinin' (Tonga authorities) for the same meaning. Candidate B also captures 'büyük' (big/large) as 'böyük' (large/big) more directly than A's 'ciddi' (serious), though both are acceptable.",
+        "round2": "Candidate B is more natural and accurate. 'Ciddi ziyan' is a better translation for 'büyük bir hasar' than 'böyük zərər'. 'Tongan hakimiyyətinin' is more idiomaticomatic in Azerbaijani for 'Tonga yetkililerinin' (Tonga authorities) in this context, whereas Candidate A's 'Tonga səlahiyyətlilərinin' is a literal/clunkyunky translation. Candidate B also correctly uses 'müvəqqəti olaraq' which is more standard than 'müvəqqəti'."
+      }
+    }
+  ]
+}

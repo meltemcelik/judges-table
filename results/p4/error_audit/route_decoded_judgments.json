@@ -1,0 +1,192 @@
+{
+  "azj_tur": {
+    "direction": "azj_tur",
+    "items": [
+      {
+        "id": "flores200-devtest-0002",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "tie"
+      },
+      {
+        "id": "flores200-devtest-0008",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "review"
+      },
+      {
+        "id": "flores200-devtest-0031",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0039",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0040",
+        "round1": "pivot",
+        "round2": "direct",
+        "round3": "pivot",
+        "team": "tie"
+      },
+      {
+        "id": "flores200-devtest-0048",
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": "direct",
+        "team": "tie"
+      },
+      {
+        "id": "flores200-devtest-0051",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": null,
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0055",
+        "round1": "pivot",
+        "round2": "pivot",
+        "round3": "pivot",
+        "team": "pivot"
+      },
+      {
+        "id": "flores200-devtest-0073",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": null,
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0077",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": null,
+        "team": "direct"
+      }
+    ],
+    "counts": {
+      "round1": {
+        "direct": 8,
+        "pivot": 2
+      },
+      "round2": {
+        "direct": 8,
+        "pivot": 2
+      },
+      "round3": {
+        "direct": 5,
+        "pivot": 2
+      },
+      "team": {
+        "tie": 3,
+        "review": 1,
+        "direct": 5,
+        "pivot": 1
+      }
+    }
+  },
+  "tur_azj": {
+    "direction": "tur_azj",
+    "items": [
+      {
+        "id": "flores200-devtest-0002",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0008",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0031",
+        "round1": "direct",
+        "round2": null,
+        "round3": "direct",
+        "team": "review"
+      },
+      {
+        "id": "flores200-devtest-0039",
+        "round1": "pivot",
+        "round2": "pivot",
+        "round3": "pivot",
+        "team": "pivot"
+      },
+      {
+        "id": "flores200-devtest-0040",
+        "round1": null,
+        "round2": "pivot",
+        "round3": "pivot",
+        "team": "pivot"
+      },
+      {
+        "id": "flores200-devtest-0048",
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": null,
+        "team": "tie"
+      },
+      {
+        "id": "flores200-devtest-0051",
+        "round1": "pivot",
+        "round2": "pivot",
+        "round3": "pivot",
+        "team": "direct"
+      },
+      {
+        "id": "flores200-devtest-0055",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": null,
+        "team": "pivot"
+      },
+      {
+        "id": "flores200-devtest-0073",
+        "round1": "direct",
+        "round2": "direct",
+        "round3": "direct",
+        "team": "tie"
+      },
+      {
+        "id": "flores200-devtest-0077",
+        "round1": "direct",
+        "round2": "pivot",
+        "round3": null,
+        "team": "tie"
+      }
+    ],
+    "counts": {
+      "round1": {
+        "direct": 7,
+        "pivot": 2
+      },
+      "round2": {
+        "direct": 4,
+        "pivot": 5
+      },
+      "round3": {
+        "direct": 4,
+        "pivot": 3
+      },
+      "team": {
+        "direct": 3,
+        "review": 1,
+        "pivot": 3,
+        "tie": 3
+      }
+    }
+  }
+}
