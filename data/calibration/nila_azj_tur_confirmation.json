@@ -1,0 +1,15 @@
+{
+  "reviewer": "Nila",
+  "reported_by": "Beyza",
+  "recorded_at_utc": "2026-12-13T17:56:48.509520+00:00",
+  "direction": "azj_tur",
+  "confirmation_status": "confirmed",
+  "confirmation_scope": "Nila read the Azerbaijani portions of the AI-prepared review report and approved the report, as reported by Beyza.",
+  "approval_level": "report",
+  "review_protocol": "ai_assisted_reference_visible",
+  "source_report_items": 100,
+  "source_report_sha256": "100bc0c3ad93841800af82ba9f8426b805ea5562d8247a99c4d3dce014220d5f",
+  "source_annotations_sha256": "a669fc17c8358b276ec6e1c8a8aa60cda833510f07e0abe150cdb61ab632e829",
+  "individual_human_choices_recorded": 0,
+  "kappa_computed": false
+}
