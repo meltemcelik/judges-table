@@ -1,0 +1,2 @@
+{"id": "flores200-dev-0009", "round": 3, "choice": "A", "reason": "Candidate A correctly preserves the time '11.00' from the source text, whereas Candidate B incorrectly changes it to '13:00'."}
+{"id": "flores200-dev-0025", "round": 3, "choice": "B", "reason": "Candidate A introduces a negation ('yox' meaning 'no/none'), which completely reverses the meaning of the source text. Candidate B correctly preserves the meaning."}

@@ -1,0 +1,295 @@
+{
+  "direction": "azj_tur",
+  "examples": 7,
+  "full_population_size": 1012,
+  "is_subset": true,
+  "subset_coverage_of_population": 0.0069,
+  "is_dev_pilot": false,
+  "split_scope": "calibration_subset_fallback",
+  "is_synthetic": false,
+  "output_kind": "llm_judge",
+  "model_identity": {},
+  "round3_alignment": "same",
+  "normalization_policy": "Round 1 preserved; Round 2 A<->B swapped back to Round 1 order; Round 3 aligned per verified packet text; tie and review preserved.",
+  "methodological_note": "Order consistency measures sensitivity to A/B slot order only. High consistency does not prove a judge is unbiased or semantically correct; independent bilingual human calibration (Cohen's kappa) and conflict review remain required.",
+  "decision_distributions_raw": {
+    "round1": {
+      "counts": {
+        "A": 6,
+        "B": 1,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.8571,
+        "B": 0.1429,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    },
+    "round2": {
+      "counts": {
+        "A": 3,
+        "B": 4,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.4286,
+        "B": 0.5714,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    },
+    "round3": {
+      "counts": {
+        "A": 6,
+        "B": 1,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.8571,
+        "B": 0.1429,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    }
+  },
+  "decision_distributions_normalized": {
+    "round1": {
+      "counts": {
+        "A": 6,
+        "B": 1,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.8571,
+        "B": 0.1429,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    },
+    "round2": {
+      "counts": {
+        "A": 4,
+        "B": 3,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.5714,
+        "B": 0.4286,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    },
+    "round3": {
+      "counts": {
+        "A": 6,
+        "B": 1,
+        "tie": 0,
+        "review": 0
+      },
+      "rates": {
+        "A": 0.8571,
+        "B": 0.1429,
+        "tie": 0.0,
+        "review": 0.0
+      }
+    }
+  },
+  "r1_vs_r2_order_consistency": {
+    "examples": 7,
+    "all_four_category": {
+      "agree": 5,
+      "rate": 0.7143
+    },
+    "resolved_excluding_review": {
+      "resolved": 7,
+      "coverage": 1.0,
+      "agree": 5,
+      "rate": 0.7143
+    },
+    "decisive_ab_only": {
+      "decisive_items": 7,
+      "coverage": 1.0,
+      "agree": 5,
+      "rate": 0.7143,
+      "decisive_ab_reversals": 2,
+      "decisive_ab_reversal_rate_of_all": 0.2857,
+      "decisive_ab_reversal_rate_of_decisive": 0.2857
+    },
+    "transitions": {
+      "agree": 5,
+      "decisive_ab_reversal": 2,
+      "tie_transition": 0,
+      "review_transition": 0
+    }
+  },
+  "position_bias_indicators": {
+    "raw_first_slot_A_count_r1": 6,
+    "raw_second_slot_B_count_r1": 1,
+    "raw_first_slot_A_count_r2": 3,
+    "raw_second_slot_B_count_r2": 4,
+    "raw_first_slot_A_rate_r1": 0.8571,
+    "raw_second_slot_B_count_diff_r1_minus_r2": -3,
+    "mean_first_slot_A_rate_blind": 0.6429,
+    "mean_second_slot_B_rate_blind": 0.3571,
+    "always_first_slot_A_reversals": 2,
+    "always_first_slot_A_rate": 0.2857,
+    "always_second_slot_B_reversals": 0,
+    "always_second_slot_B_rate": 0.0
+  },
+  "reference_induced_changes": {
+    "r1_to_r3": {
+      "agree": 7,
+      "decisive_ab_reversal": 0,
+      "tie_transition": 0,
+      "review_transition": 0
+    },
+    "r2_to_r3": {
+      "agree": 5,
+      "decisive_ab_reversal": 2,
+      "tie_transition": 0,
+      "review_transition": 0
+    },
+    "r1_to_r3_change_count": 0,
+    "r1_to_r3_change_rate": 0.0,
+    "r2_to_r3_change_count": 2,
+    "r2_to_r3_change_rate": 0.2857,
+    "r3_changes_after_blind_consensus": 0,
+    "r3_changes_after_blind_consensus_rate": 0.0,
+    "r3_resolves_blind_conflict_or_review": 2
+  },
+  "three_round_agreement": {
+    "unanimous_all_three": 5,
+    "unanimous_all_three_rate": 0.7143,
+    "unanimous_non_review": 5,
+    "unanimous_non_review_rate": 0.7143,
+    "unanimous_review": 0,
+    "unanimous_review_rate": 0.0
+  },
+  "pairwise_agreement": {
+    "r1_r2": {
+      "examples": 7,
+      "all_four_category": {
+        "agree": 5,
+        "rate": 0.7143
+      },
+      "resolved_excluding_review": {
+        "resolved": 7,
+        "coverage": 1.0,
+        "agree": 5,
+        "rate": 0.7143
+      },
+      "decisive_ab_only": {
+        "decisive_items": 7,
+        "coverage": 1.0,
+        "agree": 5,
+        "rate": 0.7143,
+        "decisive_ab_reversals": 2,
+        "decisive_ab_reversal_rate_of_all": 0.2857,
+        "decisive_ab_reversal_rate_of_decisive": 0.2857
+      },
+      "transitions": {
+        "agree": 5,
+        "decisive_ab_reversal": 2,
+        "tie_transition": 0,
+        "review_transition": 0
+      }
+    },
+    "r1_r3": {
+      "examples": 7,
+      "all_four_category": {
+        "agree": 7,
+        "rate": 1.0
+      },
+      "resolved_excluding_review": {
+        "resolved": 7,
+        "coverage": 1.0,
+        "agree": 7,
+        "rate": 1.0
+      },
+      "decisive_ab_only": {
+        "decisive_items": 7,
+        "coverage": 1.0,
+        "agree": 7,
+        "rate": 1.0,
+        "decisive_ab_reversals": 0,
+        "decisive_ab_reversal_rate_of_all": 0.0,
+        "decisive_ab_reversal_rate_of_decisive": 0.0
+      },
+      "transitions": {
+        "agree": 7,
+        "decisive_ab_reversal": 0,
+        "tie_transition": 0,
+        "review_transition": 0
+      }
+    },
+    "r2_r3": {
+      "examples": 7,
+      "all_four_category": {
+        "agree": 5,
+        "rate": 0.7143
+      },
+      "resolved_excluding_review": {
+        "resolved": 7,
+        "coverage": 1.0,
+        "agree": 5,
+        "rate": 0.7143
+      },
+      "decisive_ab_only": {
+        "decisive_items": 7,
+        "coverage": 1.0,
+        "agree": 5,
+        "rate": 0.7143,
+        "decisive_ab_reversals": 2,
+        "decisive_ab_reversal_rate_of_all": 0.2857,
+        "decisive_ab_reversal_rate_of_decisive": 0.2857
+      },
+      "transitions": {
+        "agree": 5,
+        "decisive_ab_reversal": 2,
+        "tie_transition": 0,
+        "review_transition": 0
+      }
+    }
+  },
+  "tie_and_review_rates": {
+    "per_round": {
+      "round1": {
+        "tie_count": 0,
+        "tie_rate": 0.0,
+        "review_count": 0,
+        "review_rate": 0.0
+      },
+      "round2": {
+        "tie_count": 0,
+        "tie_rate": 0.0,
+        "review_count": 0,
+        "review_rate": 0.0
+      },
+      "round3": {
+        "tie_count": 0,
+        "tie_rate": 0.0,
+        "review_count": 0,
+        "review_rate": 0.0
+      }
+    },
+    "any_round_tie_count": 0,
+    "any_round_review_count": 0,
+    "all_three_review_count": 0
+  },
+  "conflicts": {
+    "flagged_count": 2,
+    "flagged_rate": 0.2857,
+    "unflagged_unanimous_non_review_count": 5,
+    "by_type": {
+      "decisive_ab_reversal_r1_r2": 2,
+      "reference_decisive_ab_flip": 2
+    }
+  },
+  "analyzed_at": "2026-12-13T14:20:40.629985+00:00"
+}

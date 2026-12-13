@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-13T13:17:30.068590+00:00",
+  "direction": "tur_azj_pilot",
+  "input_path": "results/p4/dev_pilots/tur_azj_dev_traps/judge/round3.jsonl",
+  "input_sha256": "94c7d3c4fc62374c5a882b94f7d83c13124976c01c798843ed696e6efbcd04aa",
+  "is_mock": false,
+  "model": "gemma-4-26b-a4b-it",
+  "output_kind": "llm_judge",
+  "prompt_version": "p4-judge-v1",
+  "provider": "gemini",
+  "round": 3,
+  "settings": {
+    "extra": {
+      "thinking_level": "minimal"
+    },
+    "max_tokens": 256,
+    "seed": null,
+    "temperature": 0.0
+  }
+}

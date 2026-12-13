@@ -1,0 +1,22 @@
+{
+  "direction": "azj_tur",
+  "examples": 3,
+  "is_synthetic": true,
+  "flagged_for_bilingual_review": 3,
+  "flagged_rate": 1.0,
+  "cross_round_disagreements": 3,
+  "explicit_review_items": 2,
+  "unanimous_non_review_items": 0,
+  "by_conflict_type": {
+    "explicit_review_flag": 2,
+    "reference_decisive_ab_flip": 1,
+    "review_transition": 2,
+    "tie_transition": 2
+  },
+  "flagged_ids": [
+    "flores200-dev-0001",
+    "flores200-dev-0002",
+    "flores200-dev-0003"
+  ],
+  "generated_at": "2026-12-13T11:59:57.262020+00:00"
+}

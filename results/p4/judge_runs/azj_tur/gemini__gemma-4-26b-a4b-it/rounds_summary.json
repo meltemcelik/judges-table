@@ -1,0 +1,77 @@
+{
+  "direction": "azj_tur",
+  "is_mock": false,
+  "judge_dir": "results/p4/overnight_2026-12-13/full/judge",
+  "model": "gemma-4-26b-a4b-it",
+  "output_kind": "llm_judge",
+  "prompt_version": "p4-judge-v1",
+  "provider": "gemini",
+  "recorded_at": "2026-12-13T13:42:31.189324+00:00",
+  "rounds": [
+    {
+      "already_completed": 32,
+      "answers_path": "results/p4/judge_runs/azj_tur/gemini__gemma-4-26b-a4b-it/round1/round1_answers.jsonl",
+      "cache_hits": 0,
+      "choice_counts": {
+        "A": 36,
+        "B": 21,
+        "tie": 1
+      },
+      "direction": "azj_tur",
+      "elapsed_seconds": 461.1671,
+      "failed_this_run": 8,
+      "finished_at": "2026-12-13T13:42:31.187661+00:00",
+      "http_503_errors": 22,
+      "input_path": "results/p4/overnight_2026-12-13/full/judge/round1.jsonl",
+      "input_sha256": "40c4dbb38b13b27522cd54e5fda695784b3844cc6d8e61f9ca3cf78ad39543e8",
+      "is_mock": false,
+      "max_api_requests": 600,
+      "max_consecutive_503": 5,
+      "max_consecutive_503_observed": 5,
+      "model": "gemma-4-26b-a4b-it",
+      "out_dir": "results/p4/judge_runs/azj_tur/gemini__gemma-4-26b-a4b-it/round1",
+      "output_kind": "llm_judge",
+      "priority_ids_count": 100,
+      "prompt_version": "p4-judge-v1",
+      "provider": "gemini",
+      "provider_calls": 52,
+      "recovered_truncated_bytes": 0,
+      "requests_per_minute": 8.0,
+      "retries_used": 18,
+      "round": 1,
+      "selected_items": 100,
+      "started_at": "2026-12-13T13:34:50.020224+00:00",
+      "stopped_reason": "circuit_breaker_503",
+      "succeeded_this_run": 26,
+      "tokens_per_minute": 14000,
+      "total_completed": 58,
+      "total_input_items": 1012,
+      "usage_totals": {
+        "calls_with_usage": 26,
+        "estimated_cost_usd": 0.0,
+        "input_tokens": 21429,
+        "output_tokens": 3070,
+        "total_tokens": 24499
+      },
+      "workers": 1
+    }
+  ],
+  "stopped_reason": "circuit_breaker_503",
+  "totals": {
+    "already_completed": 32,
+    "cache_hits": 0,
+    "failed_this_run": 8,
+    "provider_calls": 52,
+    "retries_used": 18,
+    "selected_items": 100,
+    "succeeded_this_run": 26,
+    "total_completed": 58
+  },
+  "usage_totals": {
+    "calls_with_usage": 26,
+    "estimated_cost_usd": 0.0,
+    "input_tokens": 21429,
+    "output_tokens": 3070,
+    "total_tokens": 24499
+  }
+}

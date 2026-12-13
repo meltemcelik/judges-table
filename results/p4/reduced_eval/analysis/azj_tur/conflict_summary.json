@@ -1,0 +1,23 @@
+{
+  "direction": "azj_tur",
+  "examples": 7,
+  "full_population_size": 1012,
+  "is_subset": true,
+  "is_dev_pilot": false,
+  "split_scope": "calibration_subset_fallback",
+  "is_synthetic": false,
+  "flagged_for_bilingual_review": 2,
+  "flagged_rate": 0.2857,
+  "cross_round_disagreements": 2,
+  "explicit_review_items": 0,
+  "unanimous_non_review_items": 5,
+  "by_conflict_type": {
+    "decisive_ab_reversal_r1_r2": 2,
+    "reference_decisive_ab_flip": 2
+  },
+  "flagged_ids": [
+    "flores200-devtest-0040",
+    "flores200-devtest-0048"
+  ],
+  "generated_at": "2026-12-13T14:20:40.630209+00:00"
+}
