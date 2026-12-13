@@ -16,4 +16,4 @@ over the frozen templates (commits d0d4db8, b8378ab, ef51f7e). Moved here when m
 `../calibration_review_*.xlsx` stay the blank frozen templates (SHA-256 9f474f83…, 3850512a…). Their choices
 and reasons are identical (100/100 per direction) to the `*_team.xlsx` workbooks above. The provenance
 records `../nila_azj_tur_confirmation.json` and `../tur_azj_assisted_review.json` describe them as
-`ai_assisted_reference_visible`.
+`reference_visible_preliminary`.

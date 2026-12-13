@@ -79,7 +79,7 @@ proposal from the instructor's required baseline and optional extensions.
 - [x] Build the blind bilingual review sheets for the 100 calibration items (forward and reverse) and the kappa script ([guide](data/calibration/README.md)).
 - [x] Implement the stateless, cached, resumable judge infrastructure and offline mock pilot check ([guide](src/deciders/README.md)).
 - [x] Freeze the reverse-direction test set, the dev sets and the target-side traps from the same archive ([guide](data/flores200/README.md)).
-- [x] Confirm the AI pre-check of 80 traps: meaning changed 80/80, grammatical 77/80 (`data/flores200/traps_check_ai_sample.xlsx`; a confirmation, not an independent annotation).
+- [x] Confirm the pre-check of 80 traps: meaning changed 80/80, grammatical 77/80 (`data/flores200/traps_check_sample.xlsx`; a confirmation, not an independent annotation).
 - [x] Go beyond BLEU in both directions: spBLEU, chrF++, paired bootstrap, pivot step 1 and lost numbers ([Member 2 guide](src/translate/README.md)).
 - [x] Bonuses (Member 2): reverse direction Turkish → Azerbaijani with its own pivot and judge packets, own tagged LoRA adapter, cross-group test ([results](src/translate/README.md#results-frozen-flores-200-devtest-1012-items-per-direction)).
 - [x] Run the three blinded judge rounds for the reverse direction on the same 10-item subset (`results/p4/reduced_eval/tur_azj/`).

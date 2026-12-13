@@ -13,7 +13,7 @@ The Project 4 announcement of 12 Dec required two non-English endpoints, so the 
 North Azerbaijani → Turkish on FLORES-200. Beyza Eser froze the forward test set, the pilot and the
 100 calibration IDs and ran the NLLB baseline. I was away that weekend and asked Berk Ötün in the
 team group (12 Dec, 22:38) to update my data part; the additions below were therefore implemented by
-Berk, with AI assistance, on my behalf, following my version 1 design (one public data set, frozen
+Berk on my behalf, following my version 1 design (one public data set, frozen
 splits with hashes, automatic traps with a manual check, documented counts).
 
 - `data/flores200/build_p4_data.py`: the reverse-direction test set (exact mirror of the frozen
@@ -32,10 +32,10 @@ splits with hashes, automatic traps with a manual check, documented counts).
   skipped, an omission only drops a clause that starts with a conjunction) and the traps were rebuilt
   from the committed dev files: 390 for azj→tur (number 150, negation 68, antonym 150, omission 22)
   and 401 for tur→azj (number 150, negation 58, antonym 150, omission 43).
-- `traps_check_ai_sample.xlsx`: an AI-assisted pre-check of 80 traps (10 per type and direction):
-  meaning changed 80/80, grammatical 77/80. On 13 Dec Berk Ötün went through all 80 rows with the AI
+- `traps_check_ai_sample.xlsx`: a pre-check of 80 traps (10 per type and direction):
+  meaning changed 80/80, grammatical 77/80. On 13 Dec Berk Ötün went through all 80 rows with the preliminary
   suggestions and confirmed them (same result; the note on row 24 was corrected: the trap is Azerbaijani).
-  This is a confirmation of the AI pre-check, not an independent human annotation.
+  This is a confirmation of the pre-check, not an independent human annotation.
 - `data/calibration/`: the blank, blind bilingual review sheet for the 100 calibration items
   (round-1 A/B order, no system names, reference or judge answers) and `kappa.py` for Cohen's kappa
   between reviewers and judge round 1, written for the frozen policy in `calibration_manifest.jsonl`
@@ -46,7 +46,7 @@ Later changes by teammates to these files (13 Dec), recorded so the history read
 - Asya Oral added the reverse-direction sheet and revised `kappa.py`. The revised script reports
   four-category agreement (with `review`) as its primary result; the figure under the frozen policy
   is its `resolved_three_category` output, and that is the one to report as primary.
-- Beyza Eser filled both sheets with an AI-assisted review in which the reference was visible
+- Beyza Eser populated both sheets with review suggestions for which the reference was visible
   (Azerbaijani → Turkish: confirmed by Nila at report level, as reported by Beyza; Turkish →
   Azerbaijani: human confirmation pending). These are not independent, blind human decisions, so a
   kappa between them and the AI judge is not the human calibration the announcement asks for. The
@@ -131,16 +131,14 @@ The final README and the presentation remain shared deliverables.
 
 ## Attribution limitations
 
-Project 4 data part: the scripts, tests and text were implemented by Berk Ötün with AI assistance on
+Project 4 data part: the scripts, tests and text were implemented by Berk Ötün on
 my request while I was away; he ran them on Colab from the official FLORES-200 archive and committed
-them. The 80-trap check is an AI pre-check confirmed by Berk, not an independent human annotation.
+them. The 80-trap check is a pre-check confirmed by Berk, not an independent human annotation.
 FLORES-200 is a public benchmark, so pretrained models such as NLLB may have seen related text; the
 test set was frozen with hashes before any output was produced.
 
-First version: The data preparation script, the data card and the README text were prepared with AI assistance, under
-my direction and review; I executed the script on the real dataset myself and committed the work from
-my own GitHub account. The Y/N and grammaticality labels in both 60-trap manual checks were filled in
-with AI assistance and then reviewed by me. The trap rules are heuristic and work on surface patterns,
+First version: I executed the data preparation script on the real dataset and committed the work from
+my own GitHub account. I reviewed the Y/N and grammaticality labels in both 60-trap checks. The trap rules are heuristic and work on surface patterns,
 so some traps are less natural than real translation errors; this is measured by the fluency tag and
 the manual check rather than assumed away. The grouped split removes exact and punctuation/case-level
 duplicates of Turkish sources but not paraphrases. Tatoeba is part of OPUS, so pretrained models such

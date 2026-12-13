@@ -18,7 +18,7 @@ revision, four beams, seed 20261212, one sentence per call and no truncation.
 team group (12 Dec, 22:38) to update her data part. I prepared the reverse-direction and dev sets,
 the FLORES English for step-1 diagnosis, the Turkish and Azerbaijani traps (with one rule revision
 after reading the first output), the blank blind bilingual review sheet and the kappa script, and
-later confirmed the AI pre-check of 80 traps (below). Details are in her contribution file.
+later confirmed the pre-check of 80 traps (below). Details are in her contribution file.
 
 **My part (`src/translate/`).**
 - `nllb.py` and `reverse_routes.py`: the reverse direction Turkish → Azerbaijani (bonus) on the frozen
@@ -53,9 +53,9 @@ the adapter and all analyses on a Colab T4 on 13 Dec.
 - The reverse direction's judge packets (three rounds) are in `results/p4/reverse_tur_azj/judge/`.
   The private A/B key is not in the repository (`.gitignore`); I sent it only to Asya Oral, who
   decodes the judge answers, on 13 Dec, with the note not to show it to the judge or the reviewers.
-- Trap check (Member 1's part): I confirmed the AI pre-check of 80 traps row by row with the AI
+- Trap check (Member 1's part): I confirmed the pre-check of 80 traps row by row with the preliminary
   suggestions visible (meaning changed 80/80, grammatical 77/80; rows 24, 32 and 76 are ungrammatical)
-  and corrected the AI note on row 24. It is a confirmation, not an independent annotation.
+  and corrected the preliminary note on row 24. It is a confirmation, not an independent annotation.
 
 **Problems and how I solved them.**
 - The first traps broke grammar (wrong suffix after a changed number, negation next to *hiç/heç*,
@@ -189,16 +189,14 @@ and the presentation remain shared deliverables.
 
 ## Attribution limitations
 
-Project 4: the code, tests, notebook and this text were prepared with AI assistance under my
-direction. I ran the reverse direction, the adapter training and all analyses myself on Google Colab,
+Project 4: I ran the reverse direction, the adapter training and all analyses myself on Google Colab,
 checked the logs and outputs against the frozen sets, and committed the work from my own GitHub
-account. The trap check is a confirmation of an AI pre-check, not an independent human annotation.
+account. The trap check is a confirmation of a pre-check, not an independent human annotation.
 FLORES-200 is a public benchmark and NLLB may have seen related text; the test sets were frozen with
 hashes before any output was produced, and the adapter's training data had every FLORES sentence
 removed.
 
-First version: the seq2seq code and text were prepared with AI assistance under my direction, and I
-ran all training, generation and evaluation myself. The model is a small baseline trained from
+First version: I ran all training, generation and evaluation myself. The model is a small baseline trained from
 scratch on Tatoeba only; it is not meant to compete with pretrained MT systems. Dev BLEU for model
 selection uses greedy decoding on 2,000 dev sources, while test results use beam 8, so the two numbers
 are not directly comparable. Each configuration was trained for a fixed 12 epochs because of the

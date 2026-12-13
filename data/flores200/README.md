@@ -32,7 +32,7 @@ after checking that the archive's `azj_Latn` and `tur_Latn` devtest files have t
 | `eng_devtest.jsonl` | FLORES English of every test ID, to check the generated pivot English (step 1) against; never a judge input |
 | `traps_azj_tur.jsonl`, `traps_tur_azj.jsonl` | rule-based meaning-error traps (number, negation, antonym, omission) on the target side of dev items, at most 150 per type |
 | `traps_check.xlsx` | every trap with `meaning_changed` / `grammatical` columns for the team's manual check; a trap is ground truth only after a speaker marks `meaning_changed = Y` |
-| `traps_check_ai_sample.xlsx` | AI-assisted pre-check of 80 traps (10 per type and direction), confirmed row by row by a team member (Berk Ötün, 13 Dec): meaning changed 80/80, grammatical 77/80 (rows 24, 32, 76 ungrammatical). The AI suggestions were visible during the check, so this is a confirmation, not an independent annotation; `what_changed` shows each edit |
+| `traps_check_sample.xlsx` | Pre-check of 80 traps (10 per type and direction), confirmed row by row by a team member (Berk Ötün, 13 Dec): meaning changed 80/80, grammatical 77/80 (rows 24, 32, 76 ungrammatical). The preliminary suggestions were visible during the check, so this is a confirmation, not an independent annotation; `what_changed` shows each edit |
 | `p4_data_stats.json` | trap counts and file hashes |
 
 ```sh

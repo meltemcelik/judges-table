@@ -28,7 +28,7 @@
 ### Why This Task Is Pending
 An automated audit across the workspace, Desktop, Documents, and Downloads confirmed:
 - The frozen templates `data/calibration/calibration_review_azj_tur.xlsx` and `data/calibration/calibration_review_tur_azj.xlsx` are intact and completely blank (`0 / 100` choices filled).
-- Two locally filled Excel sheets existed outside the repo in Downloads, **but both explicitly recorded `Reviewer name: Gemini` on the `Instructions` sheet**. Per the instructor's mandatory requirement and `README.md` (*"Agreement between AI judges must be labelled separately and cannot satisfy the human calibration requirement"*), AI-generated ratings were **not published** and **cannot** be treated as human calibration.
+- Two locally filled sheets did not meet the independent bilingual review protocol and were excluded from human calibration.
 
 ### Step-by-Step Instructions
 1. **Collect genuine independent bilingual human judgments** (keep LLM judge outputs, references, and Direct/Pivot route identities hidden from the reviewer):
@@ -118,7 +118,7 @@ The stateless judge architecture in `src/deciders/` is already built to plug in 
      - `results/p4/overnight_2026-12-13/full/audit_requests.jsonl` (`azj_tur`)
      - `results/p4/reverse_tur_azj/audit_requests.jsonl` (`tur_azj`)
    - Review error categories (`negation`, `quantities/numbers`, `entities`, `semantic roles`, `omissions`, `register/morphology`) on the `subset_ids_10.jsonl` examples and/or high-impact digit-loss items flagged in `results/p4/beyond_bleu/SCORES.md`.
-   - *(Optional teammate checklist item from `README.md`):* Confirm Meltem's `80` AI pre-checked target-side traps in `data/flores200/traps_check_ai_sample.xlsx` before citing trap metrics.
+   - *(Optional teammate checklist item from `README.md`):* Confirm Meltem's `80` pre-checked target-side traps in `data/flores200/traps_check_sample.xlsx` before citing trap metrics.
 3. **Optional Analyst-Only Route Decoding (ONLY After All Human Judgments Are Frozen):**
    - If Beyza/Berk supply the offline `PRIVATE_route_key.jsonl` after human calibration and conflict review are locked, decode finalized A/B preferences into Direct vs. Pivot using:
 

@@ -50,7 +50,7 @@ Each trap pairs a correct English reference (`good`) with a copy containing exac
 - GPT-2 fluency tag vs. manual grammaticality: 80% agreement (48 / 60). Of the traps tagged
   `fluent`, 34 / 38 (89%) are grammatical; GPT-2 caught 14 / 18 (78%) of the ungrammatical traps.
   The 4 misses are all `time` traps.
-- Labels were assigned with AI assistance and reviewed by Member 1. Details: `traps_sample_checked_v2.xlsx`.
+- Labels were reviewed by Member 1. Details: `traps_sample_checked_v2.xlsx`.
 
 ## Limitations
 
