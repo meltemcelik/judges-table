@@ -3,7 +3,7 @@
 - **Student name:** Berk Ötün
 - **Student ID:** 220901605
 - **GitHub account:** berkotun
-- **Project role:** Seq2seq Baseline, Candidate Generation and Attention Analysis (Member 2)
+- **Project role:** Translation routes (Member 2): seq2seq baseline in the first version; reverse direction, beyond-BLEU analysis and translation bonuses in Project 4
 
 ## Scope of my work (2026-12-09)
 
@@ -122,10 +122,44 @@ trap set (Member 1), the decision-model adapters (Member 3), the evaluation incl
 (Member 4), and calibration, order-bias analysis, demo and presentation (Member 5). The final README
 and the presentation remain shared deliverables.
 
+## Project 4: Azerbaijani ↔ Turkish (2026-12-13)
+
+The Project 4 announcement of 12 Dec required a direction with two non-English endpoints, a direct
+vs English-pivot comparison with `facebook/nllb-200-distilled-600M` and BLEU as a floor. Beyza Eser
+froze the FLORES-200 test set and ran the forward baseline (North Azerbaijani → Turkish). My TR→EN
+seq2seq work above stays as the first version of the project.
+
+**Member 1's data part, on Meltem's request.** Meltem Çelik was away that weekend and asked me in the
+team group (12 Dec, 22:38) to update her data part. I prepared the reverse-direction and dev sets,
+the FLORES English for step-1 diagnosis, the Turkish and Azerbaijani traps (with one rule revision
+after reading the first output and an AI-assisted pre-check of 80 traps), and the blind bilingual
+review sheet with the kappa script. Details are in her contribution file.
+
+**My part (`src/translate/`).**
+- `nllb.py` and `reverse_routes.py`: the reverse direction Turkish → Azerbaijani (bonus) under the
+  same procedure as the forward baseline (revision, four beams, seed, one sentence per call, no
+  truncation), resumable, with metrics, blinded judge packets for three rounds and audit requests.
+- `beyond_bleu.py`: BLEU with the forward signature, spBLEU, chrF, chrF++, optional COMET, paired
+  bootstrap, length buckets, the calibration items, pivot step 1 against the FLORES English, and a
+  lost-number check (a digit number of the source missing from the output, also when spelled out).
+- `finetune_tagged.py` (bonus): a LoRA adapter on the frozen checkpoint, trained with NLLB's tags in
+  both directions on OPUS Azerbaijani–Turkish data with every FLORES sentence removed, selected on
+  FLORES dev only, and run as a third route.
+- `cross_group_test.py` (bonus): language-independent checks any group can run on its pair.
+- `colab_p4_member2.ipynb` and `tests/test_translate_p4.py` (fake translator, no download).
+
+**First results, forward direction (1,012 frozen items).** Direct vs pivot: BLEU 12.87 vs 12.63
+(paired bootstrap p = 0.24, not significant), chrF++ 42.38 vs 41.93 (p = 0.046). The pivot loses a
+digit number of the source on 18 items, the direct route on 9; 11 of the pivot's 18 losses already
+happen in the English step. Outputs shorter than half the reference: 3 direct, 11 pivot; the direct
+route has 3 repetition loops (the length-capped items). On the items where the pivot loses by more
+than 5 chrF++, the generated English is worse than average (step-1 chrF++ 47.5 vs 50.4).
+[TBD after the Colab run: reverse direction, adapter and COMET.]
+
 ## Attribution limitations
 
-The seq2seq code, unit tests, notebook and this text were prepared with AI assistance under my
-direction. I ran all training, generation, evaluation and plotting myself on Google Colab, checked the
+The seq2seq code, the Project 4 code and data additions, unit tests, notebooks and this text were
+prepared with AI assistance under my direction. I ran all training, generation, evaluation and plotting myself on Google Colab, checked the
 logs and results, and committed the work from my own GitHub account. The model is a small baseline
 trained from scratch on Tatoeba only; it is not meant to compete with pretrained MT systems. Dev BLEU
 for model selection uses greedy decoding on 2,000 dev sources, while test results use beam 8, so the

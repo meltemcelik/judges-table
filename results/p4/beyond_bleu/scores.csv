@@ -1,0 +1,14 @@
+direction,subset,route,n,BLEU,spBLEU,chrF,chrF++,COMET,lost_number_%,p_first_not_better
+azj_tur,test,direct,1012,12.87,,46.74,42.38,,0.89,
+azj_tur,test,pivot,1012,12.63,,46.29,41.93,,1.78,
+azj_tur,calibration,direct,100,14.55,,48.14,44.0,,0.0,
+azj_tur,calibration,pivot,100,13.77,,47.67,43.39,,4.0,
+azj_tur,source 1-15 words,direct,341,11.68,,46.21,41.71,,0.59,
+azj_tur,source 1-15 words,pivot,341,12.55,,46.61,42.18,,1.47,
+azj_tur,source 16-25 words,direct,506,13.36,,46.56,42.34,,0.79,
+azj_tur,source 16-25 words,pivot,506,12.86,,46.16,41.92,,1.78,
+azj_tur,source 26+ words,direct,165,12.47,,47.62,43.09,,1.82,
+azj_tur,source 26+ words,pivot,165,12.25,,46.28,41.73,,2.42,
+azj_tur,test,pivot step 1 (English vs FLORES English),1012,23.1,,52.95,50.55,,1.19,
+azj_tur,test,"direct - pivot (BLEU, paired bootstrap)",1012,0.24,,,,,,0.24
+azj_tur,test,"direct - pivot (chrF++, paired bootstrap)",1012,,,,0.45,,,0.046

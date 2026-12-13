@@ -1,0 +1,25 @@
+{
+  "n_items": 1012,
+  "n_items_with_numbers": 218,
+  "routes": {
+    "direct": {
+      "number_errors": 9,
+      "too_short": 3,
+      "too_long": 3,
+      "loops": 3,
+      "copies": 0,
+      "any_failure": 14,
+      "number_error_rate": 0.0413
+    },
+    "pivot": {
+      "number_errors": 18,
+      "too_short": 11,
+      "too_long": 1,
+      "loops": 0,
+      "copies": 0,
+      "any_failure": 29,
+      "number_error_rate": 0.0826
+    }
+  },
+  "pivot_number_errors_from_english_step": 11
+}

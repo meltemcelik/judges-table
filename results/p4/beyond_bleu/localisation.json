@@ -1,0 +1,10 @@
+{
+  "azj_tur": {
+    "direction": "azj_tur",
+    "items": 1012,
+    "pivot_loses_by_5_chrF++": 251,
+    "direct_loses_by_5_chrF++": 216,
+    "mean_step1_chrF++_all": 50.42,
+    "mean_step1_chrF++_where_pivot_loses": 47.54
+  }
+}
