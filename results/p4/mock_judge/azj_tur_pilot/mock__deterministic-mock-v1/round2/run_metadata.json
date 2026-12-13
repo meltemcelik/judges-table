@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-13T11:51:16.268089+00:00",
+  "direction": "azj_tur_pilot",
+  "input_path": "results/p4/overnight_2026-12-13/pilot/judge/round2.jsonl",
+  "input_sha256": "dfb2d29127ff9a6351871aa0a7677cfcff1c9ee01f19963aba9e3b081d237636",
+  "is_mock": true,
+  "model": "deterministic-mock-v1",
+  "output_kind": "synthetic_mock",
+  "prompt_version": "p4-judge-v1",
+  "provider": "mock",
+  "round": 2,
+  "settings": {
+    "max_tokens": 256,
+    "seed": null,
+    "temperature": 0.0
+  }
+}

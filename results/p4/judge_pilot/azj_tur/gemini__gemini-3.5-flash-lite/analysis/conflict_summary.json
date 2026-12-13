@@ -1,0 +1,20 @@
+{
+  "direction": "azj_tur_pilot",
+  "examples": 3,
+  "is_dev_pilot": true,
+  "split_scope": "development_pilot",
+  "is_synthetic": false,
+  "flagged_for_bilingual_review": 1,
+  "flagged_rate": 0.3333,
+  "cross_round_disagreements": 1,
+  "explicit_review_items": 0,
+  "unanimous_non_review_items": 2,
+  "by_conflict_type": {
+    "decisive_ab_reversal_r1_r2": 1,
+    "reference_decisive_ab_flip": 1
+  },
+  "flagged_ids": [
+    "flores200-dev-0001"
+  ],
+  "generated_at": "2026-12-13T12:36:31.574259+00:00"
+}

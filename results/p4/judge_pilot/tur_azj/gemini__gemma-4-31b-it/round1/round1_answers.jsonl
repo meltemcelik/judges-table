@@ -1,0 +1,3 @@
+{"id": "flores200-dev-0009", "round": 1, "choice": "A", "reason": "Candidate A correctly preserves the time '11.00' from the source text, whereas Candidate B changes it to '13:00'."}
+{"id": "flores200-dev-0025", "round": 1, "choice": "B", "reason": "Candidate A introduces a negation ('yox' meaning 'no/not') which completely reverses the meaning of the source text, whereas Candidate B correctly preserves the positive meaning."}
+{"id": "flores200-dev-0006", "round": 1, "choice": "A", "reason": "Candidate A correctly translates 'üç sezon önce' as '3 il əvvəl' (3 years/seasons ago). Candidate B incorrectly translates it as '3 il sonra' (3 years later), which completely changes the meaning of the sentence."}

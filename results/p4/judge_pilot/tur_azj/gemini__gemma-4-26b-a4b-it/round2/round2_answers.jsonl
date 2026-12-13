@@ -1,0 +1,3 @@
+{"id": "flores200-dev-0025", "round": 2, "choice": "A", "reason": "Candidate A preserves the meaning (he had 2 goals and 2 assists). Candidate B uses 'yox' (no/not/none), which incorrectly negates the achievement, completely changing the meaning of the source."}
+{"id": "flores200-dev-0006", "round": 2, "choice": "B", "reason": "The source text states 'üç sezon önce' (three seasons ago), which translates to '3 il əvvəl' in Candidate B. Candidate A uses '3 il sonra' (three years later), which incorrectly changes the meaning to the opposite temporal direction."}
+{"id": "flores200-dev-0009", "round": 2, "choice": "B", "reason": "Candidate B correctly preserves the time (11:00), whereas Candidate A incorrectly changes the time to 13:00, which is a factual error."}

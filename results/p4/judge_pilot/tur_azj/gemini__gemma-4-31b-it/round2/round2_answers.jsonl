@@ -1,0 +1,3 @@
+{"id": "flores200-dev-0009", "round": 2, "choice": "B", "reason": "Candidate B correctly preserves the time '11.00' from the source text, whereas Candidate A changes it to '13:00', which is a factual error."}
+{"id": "flores200-dev-0025", "round": 2, "choice": "A", "reason": "Candidate A correctly translates the meaning of the source text, whereas Candidate B introduces a negation ('yox'), which completely reverses the meaning of the source."}
+{"id": "flores200-dev-0006", "round": 2, "choice": "B", "reason": "Candidate B correctly translates 'üç sezon önce' (three seasons ago) as '3 il əvvəl', whereas Candidate A uses '3 il sonra' (3 years later), which completely inverts the meaning."}

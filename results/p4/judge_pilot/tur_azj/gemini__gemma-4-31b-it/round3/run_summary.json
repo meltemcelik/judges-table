@@ -1,0 +1,43 @@
+{
+  "already_completed": 0,
+  "answers_path": "results/p4/judge_pilot/tur_azj/gemini__gemma-4-31b-it/round3/round3_answers.jsonl",
+  "cache_hits": 0,
+  "choice_counts": {
+    "A": 1,
+    "B": 1
+  },
+  "direction": "tur_azj_pilot",
+  "elapsed_seconds": 96.767,
+  "failed_this_run": 1,
+  "finished_at": "2026-12-13T12:53:15.279853+00:00",
+  "input_path": "results/p4/dev_pilots/tur_azj_dev_traps/judge/round3.jsonl",
+  "input_sha256": "94c7d3c4fc62374c5a882b94f7d83c13124976c01c798843ed696e6efbcd04aa",
+  "is_mock": false,
+  "max_api_requests": 6,
+  "model": "gemma-4-31b-it",
+  "out_dir": "results/p4/judge_pilot/tur_azj/gemini__gemma-4-31b-it/round3",
+  "output_kind": "llm_judge",
+  "priority_ids_count": 0,
+  "prompt_version": "p4-judge-v1",
+  "provider": "gemini",
+  "provider_calls": 6,
+  "recovered_truncated_bytes": 0,
+  "requests_per_minute": 12.0,
+  "retries_used": 3,
+  "round": 3,
+  "selected_items": 3,
+  "started_at": "2026-12-13T12:51:38.512871+00:00",
+  "stopped_reason": "max_api_requests_reached",
+  "succeeded_this_run": 2,
+  "tokens_per_minute": 14000,
+  "total_completed": 2,
+  "total_input_items": 3,
+  "usage_totals": {
+    "calls_with_usage": 2,
+    "estimated_cost_usd": 0.0,
+    "input_tokens": 1740,
+    "output_tokens": 142,
+    "total_tokens": 1882
+  },
+  "workers": 1
+}

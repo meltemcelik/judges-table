@@ -148,3 +148,76 @@ labelled simulated and cannot establish judge consistency.
 Independent Azerbaijani–Turkish judgments on a held-out sample are still
 required before any κ result. Save reviewer/session provenance and freeze
 the sample and tie/review policy before collecting those answers.
+
+## Three-round conflict analysis & analyst-only route decoding (P4-02)
+
+### Methodology and candidate normalization
+
+`src/eval/analyze_judge_rounds.py` evaluates completed Round 1–3 judge answers
+for either `azj_tur` or `tur_azj` **without needing `PRIVATE_route_key.jsonl`**.
+Before computing metrics, decisions are normalized into original Round 1 A/B
+candidate order:
+
+- **Round 1:** `A` → `A`, `B` → `B`, `tie` → `tie`, `review` → `review`.
+- **Round 2:** `A` → `B`, `B` → `A` (reversing the verified Round 1↔2 swap), preserving `tie` and `review`.
+- **Round 3:** verified against actual Round 1 candidate text (`same` or `swapped`) and normalized accordingly.
+
+Raw A/B letters are never compared across swapped rounds. Order consistency
+metrics report three explicit denominators: (1) all 4 categories (`A`, `B`,
+`tie`, `review`, denominator = `N`), (2) resolved pairs excluding `review`
+(with coverage), and (3) decisive `A`/`B`-only pairs (with coverage), separating
+decisive `A↔B` reversals from `tie` and `review` transitions. High order
+consistency alone does **not** establish that a judge is unbiased or correct.
+
+### Conflict definitions and bilingual review artifacts
+
+An item is flagged for independent bilingual review if:
+1. Normalized decisions differ between any two rounds (`len({r1, r2, r3}) > 1`), including transitions involving `tie` or `review`, **or**
+2. Any round records an explicit `review` decision (even when all three rounds agree on `review`).
+
+Outputs written to `--out-dir`:
+- `conflicts.jsonl` *(analyst-only)*: per-flagged-item raw/normalized choices, conflict types, judge reasons, source, candidates A/B (Round 1 order), and reference.
+- `conflict_summary.json`: flagged counts, percentages, and breakdown by conflict type.
+- `conflict_review.xlsx` *(blind independent reviewer workbook)*: Sample ID, Direction, Source, Candidate A/B (Round 1 order), Reference, and blank `Reviewer Decision` (`A,B,tie,review` validation) + `Reviewer Explanation`. Contains **no** judge decisions, conflict tags, route identities, or private keys.
+- `consistency_metrics.json` & `ANALYSIS.md`: distributions, order consistency, position-bias indicators, reference-induced changes, three-round agreement, and caveats.
+
+Direction-specific commands:
+
+```sh
+# Forward (azj_tur)
+.venv/bin/python -m src.eval.analyze_judge_rounds analyze \
+  --direction azj_tur \
+  --answers-root results/p4/judge_runs/azj_tur/<provider>__<model> \
+  --out-dir results/p4/judge_analysis/azj_tur/<provider>__<model>
+
+# Reverse (tur_azj)
+.venv/bin/python -m src.eval.analyze_judge_rounds analyze \
+  --direction tur_azj \
+  --answers-root results/p4/judge_runs/tur_azj/<provider>__<model> \
+  --out-dir results/p4/judge_analysis/tur_azj/<provider>__<model>
+
+# Import and validate a completed human conflict_review.xlsx
+.venv/bin/python -m src.eval.analyze_judge_rounds import-review \
+  --workbook PATH/conflict_review_filled.xlsx \
+  --conflicts PATH/conflicts.jsonl \
+  --direction azj_tur \
+  --out PATH/human_conflict_adjudication.json
+```
+
+Synthetic/mock outputs are rejected by default; `--allow-synthetic` permits offline pipeline verification only into isolated `mock`/`smoke` directories.
+
+### Isolated analyst-only route decoding
+
+Only **after** all independent judge rounds and bilingual human reviews are finalized, the analyst may map A/B choices to `direct`/`pivot` using an explicitly supplied local `PRIVATE_route_key.jsonl`:
+
+```sh
+.venv/bin/python -m src.eval.decode_routes \
+  --direction azj_tur \
+  --key PATH/PRIVATE_route_key.jsonl \
+  --answers-root results/p4/judge_runs/azj_tur/<provider>__<model> \
+  --translations results/p4/overnight_2026-12-13/full/translations.jsonl \
+  --out-dir results/p4/judge_analysis/azj_tur/<provider>__<model>/decoded_routes
+```
+
+Writes `route_preferences.json` and `decoded_decisions.jsonl` after validating coverage, round symmetry, direction consistency, and (when `--translations` is supplied) exact candidate-text agreement. Never infer route identities from translation quality and never expose `PRIVATE_route_key.jsonl` to judges or human reviewers.
+

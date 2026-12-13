@@ -75,7 +75,8 @@ proposal from the instructor's required baseline and optional extensions.
 - [ ] Run the three blinded judge rounds.
 - [ ] Arrange independent bilingual review and report Cohen's kappa.
 - [ ] Review disagreements and record examples for the presentation.
-- [x] Build the blind bilingual review sheet for the 100 calibration items and the kappa script ([guide](data/calibration/README.md)).
+- [x] Build the blind bilingual review sheets for the 100 calibration items (forward and reverse) and the kappa script ([guide](data/calibration/README.md)).
+- [x] Implement the stateless, cached, resumable judge infrastructure and offline mock pilot check ([guide](src/deciders/README.md)).
 - [x] Freeze the reverse-direction test set, the dev sets and the target-side traps from the same archive ([guide](data/flores200/README.md)).
 - [ ] Confirm the AI pre-check of 80 traps (`data/flores200/traps_check_ai_sample.xlsx`).
 - [x] Go beyond BLEU on the forward direction: spBLEU, chrF++, paired bootstrap, pivot step 1 and lost numbers ([Member 2 guide](src/translate/README.md)).

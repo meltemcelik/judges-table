@@ -1,0 +1,8 @@
+# Lightweight judge infrastructure and test dependencies.
+# Preserves historical NLLB/COMET specs in src/eval/requirements*.txt.
+# Create locally with: python3 -m venv --system-site-packages .venv
+# (keeps local torch/numpy for tests/test_seq2seq.py without upgrading torch).
+sacrebleu==2.6.0
+openpyxl==3.1.5
+pytest==9.1.1
+certifi==2026.6.17

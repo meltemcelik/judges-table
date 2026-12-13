@@ -28,3 +28,11 @@ runs/
 /results/p4/**/runner.log
 /results/p4/**/publisher.log
 /results/p4/**/publication_status.json
+
+# Virtual environment, test caches, and judge runtime cache/temp artifacts
+.venv/
+.pytest_cache/
+*.tmp
+cache/**/*.json
+cache/**/*.jsonl
+

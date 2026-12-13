@@ -1,0 +1,215 @@
+# P4-04 Final Analysis & Presentation-Ready Findings
+
+**Project:** Judges' Table — Direct vs. English-Pivot Machine Translation (`azj_Latn ↔ tur_Latn`)  
+**Scope:** Reduced-Scope Academic Proof-of-Concept + Preserved Full-Dataset Automatic Baselines + Mathematical Scalability Projections  
+**Date:** 2026-12-13  
+**Live API Execution Status:** **STOPPED** (no further API calls; total recorded API spend = **\$0.00 Free Tier**)
+
+---
+
+## Epistemic Boundary (Read First)
+
+This report strictly separates three evidence tiers and never mixes them:
+
+| Evidence Tier | Population | Data Source | Status |
+| --- | --- | --- | --- |
+| **1. Full-Dataset Automatic Evaluation** | `1,012` frozen FLORES-200 `devtest` items per direction (`2,024` total) | Completed NLLB-200-distilled-600M & LoRA runs (`results/p4/beyond_bleu/SCORES.md`) | **Complete & Frozen** |
+| **2. Reduced-Scope Measured LLM Judge PoC** | `10` frozen calibration IDs per direction × 3 rounds (`60` target judgments) | Measured `gemma-4-26b-a4b-it` Free-Tier judgments (`results/p4/reduced_eval/`) | **52 / 60 Valid (86.67%)**; 8 missing due to API errors (not imputed) |
+| **3. Human Calibration (Cohen's κ)** | Matched Round 1 IDs (`azj_tur n=10`, `tur_azj n=9`) | `data/calibration/review_{azj_tur,tur_azj}_completed.xlsx` | **Pending human files** (not present in workspace; zero fabricated κ) |
+| **4. Scalability Projections & Scenarios** | `20`, `100`, `500`, `1,012`, `2,024` examples (`60`–`6,072` judgments) | Mathematical extrapolation from 58-judgment telemetry + optimistic/pessimistic simulations | **Projected / Simulated** (NOT executed benchmarks) |
+
+---
+
+## 1. Full-Dataset Automatic Evaluation (Preserved Separately)
+
+Frozen FLORES-200 `devtest` (`n = 1,012` per direction), `facebook/nllb-200-distilled-600M`, deterministic beam search (`num_beams = 4`), identical source inputs across routes. Source: `results/p4/beyond_bleu/SCORES.md`.
+
+| Direction | Route | `n` | BLEU | spBLEU | chrF | chrF++ | `lost_number_%` | Paired Bootstrap vs. Baseline |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **AZ → TR** | Direct | 1,012 | **12.87** | **21.12** | 46.74 | 42.38 | **0.89%** (9) | Baseline for Direct vs. Pivot |
+| **AZ → TR** | English-Pivot | 1,012 | 12.63 | 20.93 | 46.29 | 41.93 | 1.78% (18) | Direct − Pivot: BLEU Δ `+0.24` (`p=0.24`), chrF++ Δ `+0.45` (`p=0.046`) |
+| **AZ → TR** | Direct + LoRA Adapter | 1,012 | 12.12 | 20.64 | **47.02** | **42.45** | **0.89%** (9) | Adapter − Direct: BLEU Δ `-0.75` (`p=0.995`), chrF++ Δ `+0.08` (`p=0.328`) |
+| **AZ → TR** | Pivot Step 1 (AZ → EN vs. FLORES EN) | 1,012 | 23.10 | 27.01 | 52.95 | 50.55 | 1.19% (12) | Step-1 bottleneck drops to `47.54` chrF++ where pivot loses |
+| **TR → AZ** | Direct | 1,012 | 11.05 | 19.04 | 42.83 | 38.63 | 1.58% (16) | Baseline for Direct vs. Pivot |
+| **TR → AZ** | English-Pivot | 1,012 | 10.61 | 18.75 | 42.30 | 38.15 | 2.17% (22) | Direct − Pivot: BLEU Δ `+0.44` (`p=0.038`), chrF++ Δ `+0.49` (`p=0.015`) |
+| **TR → AZ** | Direct + LoRA Adapter | 1,012 | **11.61** | **19.92** | **44.29** | **40.01** | **0.89%** (9) | Adapter − Direct: BLEU Δ `+0.56` (`p=0.013`), chrF++ Δ `+1.38` (`p<0.001`) |
+| **TR → AZ** | Pivot Step 1 (TR → EN vs. FLORES EN) | 1,012 | 36.37 | 40.10 | 62.25 | 60.28 | 1.48% (15) | Step-1 drops from `60.21` overall to `57.89` where pivot loses |
+
+**Key Full-Dataset Takeaways:**
+1. **Direct consistently beats English-Pivot** across both directions on chrF++ (`p = 0.046` for AZ → TR; `p = 0.015` for TR → AZ) and on TR → AZ BLEU (`p = 0.038`), with English pivoting doubling source-digit loss in AZ → TR (`1.78%` vs. `0.89%`) and increasing it in TR → AZ (`2.17%` vs. `1.58%`).
+2. **LoRA adaptation gives a large, statistically significant boost in the lower-resource TR → AZ direction** (`+1.38` chrF++, `p < 0.001`, cutting digit loss from `1.58%` to `0.89%`), while remaining neutral on AZ → TR chrF++ (`+0.08`, `p = 0.328`).
+3. **Why an LLM judge is still necessary:** Corpus BLEU gaps (`+0.24` to `+0.44`) are small and noisy for agglutinative Turkic morphology; semantic shifts, omissions, and entity distortions require sentence-level evaluation.
+
+**Chart:** `results/p4/reduced_eval/charts/01_full_dataset_automatic_metrics.png`
+
+---
+
+## 2. Reduced-Scope Measured LLM Judge Results (`gemma-4-26b-a4b-it`)
+
+### 2.1 Experimental Protocol & Subset Integrity
+- **Judge Model:** `gemma-4-26b-a4b-it` via Google Gemini Developer API (Free Tier, `temperature = 0.0`, `maxOutputTokens = 256`, `thinkingLevel = minimal`, prompt `p4-judge-v1`).
+- **Frozen Subset (`results/p4/reduced_eval/subset_ids_10.jsonl`):** Deterministic first 10 IDs of `data/flores200/calibration_ids.jsonl` (`0002, 0008, 0031, 0039, 0040, 0048, 0051, 0055, 0073, 0077`), selected **independently of judge outcomes** and **without accessing human labels or private route keys**.
+- **Blind Isolation:** Every item and round ran in a fresh stateless request with an allowlisted payload. Round 1 and Round 2 received no reference; Round 2 swapped candidates A and B; Round 3 restored Round 1 ordering and added the target reference. Private route keys (`PRIVATE_route_key.jsonl`) were **never accessed**.
+
+### 2.2 Measured Coverage, Telemetry & Missing-Judgment Audit
+
+| Direction | Round | Target | Valid | Cache Hits | Live Valid | Missing | Live Input Tok | Live Output Tok | Mean Latency (s) | Raw Choices (`A / B / tie / review`) | R1-Normalized (`A / B / tie / review`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **AZ → TR** | Round 1 (Blind) | 10 | **10** | 10 | 0 | 0 | 0 *(cached)* | 0 *(cached)* | 7.68 | `8 / 2 / 0 / 0` | `8 / 2 / 0 / 0` |
+| **AZ → TR** | Round 2 (Swapped) | 10 | **10** | 0 | 10 | 0 | 8,335 | 1,227 | 7.28 | `4 / 6 / 0 / 0` | `6 / 4 / 0 / 0` |
+| **AZ → TR** | Round 3 (Ref-Assisted) | 10 | **7** | 0 | 7 | 3 | 6,341 | 826 | 11.94 | `6 / 1 / 0 / 0` | `6 / 1 / 0 / 0` |
+| **AZ → TR Subtotal** | **All 3 Rounds** | **30** | **27 (90.0%)** | **10** | **17** | **3** | **14,676** | **2,053** | — | — | — |
+| **TR → AZ** | Round 1 (Blind) | 10 | **9** | 0 | 9 | 1 | 7,686 | 1,088 | 6.72 | `6 / 3 / 0 / 0` | `6 / 3 / 0 / 0` |
+| **TR → AZ** | Round 2 (Swapped) | 10 | **9** | 0 | 9 | 1 | 7,499 | 1,056 | 9.73 | `3 / 6 / 0 / 0` | `6 / 3 / 0 / 0` |
+| **TR → AZ** | Round 3 (Ref-Assisted) | 10 | **7** | 0 | 7 | 3 | 6,517 | 940 | 8.19 | `5 / 2 / 0 / 0` | `5 / 2 / 0 / 0` |
+| **TR → AZ Subtotal** | **All 3 Rounds** | **30** | **25 (83.3%)** | **0** | **25** | **5** | **21,702** | **3,084** | — | — | — |
+| **Combined Total** | **60 Target Judgments** | **60** | **52 (86.67%)** | **10** | **42** | **8** | **36,378** | **5,137** | — | **`0` ties, `0` reviews** | **Cost = \$0.00** |
+
+#### Explicit Missing-Judgment Audit (All 8 Missing Judgments — Zero Imputation)
+
+| # | Direction | Round | Sample ID | Failure Type | Attempts | Root Cause |
+| ---: | --- | :---: | --- | --- | ---: | --- |
+| 1 | `azj_tur` | R3 | `flores200-devtest-0051` | `ServiceUnavailableError` | 3 | HTTP 503 UNAVAILABLE (server demand spike) |
+| 2 | `azj_tur` | R3 | `flores200-devtest-0073` | `CircuitBreakerOpenError` | 2 | 5 consecutive HTTP 503s tripped circuit breaker |
+| 3 | `azj_tur` | R3 | `flores200-devtest-0077` | Not dispatched | 0 | Halted cleanly after circuit breaker tripped on `0073` |
+| 4 | `tur_azj` | R1 | `flores200-devtest-0040` | `ServiceUnavailableError` | 3 | HTTP 503 UNAVAILABLE (exhausted 3 attempts) |
+| 5 | `tur_azj` | R2 | `flores200-devtest-0031` | `ResponseValidationError` | 1 | Unterminated JSON string (truncated at `maxOutputTokens = 256`) |
+| 6 | `tur_azj` | R3 | `flores200-devtest-0048` | `ServiceUnavailableError` | 3 | HTTP 503 UNAVAILABLE (exhausted 3 attempts) |
+| 7 | `tur_azj` | R3 | `flores200-devtest-0055` | `ServiceUnavailableError` | 3 | HTTP 503 UNAVAILABLE (exhausted 3 attempts) |
+| 8 | `tur_azj` | R3 | `flores200-devtest-0077` | `ResponseValidationError` | 1 | Unterminated JSON string (truncated at `maxOutputTokens = 256`) |
+
+### 2.3 Cross-Round Consistency, Position Bias & Reference Influence (Matched IDs Only)
+
+All metrics below are computed **strictly on matched valid IDs** after normalizing Round 2 choices back into Round 1 candidate ordering (`A ↔ B`). Missing judgments are never imputed.
+
+| Metric (R1-Normalized) | AZ → TR (Matched Denominator) | TR → AZ (Matched Denominator) |
+| --- | --- | --- |
+| **R1 ↔ R2 Order Consistency (4-cat & decisive A/B)** | **80.0%** (`8 / 10`; 95% CI `44.4%–97.5%`) | **75.0%** (`6 / 8`; 95% CI `34.9%–96.8%`) |
+| **R1 ↔ R2 Decisive A/B Reversals** | **20.0%** (`2 / 10`: `0040`, `0048`) | **25.0%** (`2 / 8`: `0048`, `0077`) |
+| **Position Bias: Always-First-Slot (raw A, A)** | `2 / 10` (`0040`, `0048`) | `1 / 8` (`0048`) |
+| **Position Bias: Always-Second-Slot (raw B, B)** | `0 / 10` | `1 / 8` (`0077`) |
+| **Position Bias: Mean Raw First-Slot (A) Rate** | `60.0%` (R1 raw `8/10`, R2 raw `4/10`) | `50.0%` (R1 raw `5/8`, R2 raw `3/8`) |
+| **R1 ↔ R3 Agreement (Reference Added)** | **100.0%** (`7 / 7`) | **100.0%** (`6 / 6`) |
+| **R2 ↔ R3 Agreement (Swap + Reference)** | **71.4%** (`5 / 7`; 2 reversals: `0040`, `0048`) | **100.0%** (`6 / 6`) |
+| **Complete 3-Round Unanimous Agreement** | **71.4%** (`5 / 7`) | **100.0%** (`5 / 5`)* |
+| **R3 Flips After Blind R1=R2 Consensus** | `0 / 5` (`0.0%`) | `0 / 5` (`0.0%`) |
+| **R3 Resolves Blind R1≠R2 Conflict** | `2 / 2` (both sided with R1: `0040`, `0048`) | `0 / 0` *(both R1≠R2 conflicts lacked R3)* |
+| **Tie Rate / Review Rate (all valid judgments)** | `0 / 27` (`0.0%`) / `0 / 27` (`0.0%`) | `0 / 25` (`0.0%`) / `0 / 25` (`0.0%`) |
+| **Total Flagged Conflicts (All Available Rounds)** | **2 items** (`0040`, `0048`) | **2 items** (`0048`, `0077`) |
+
+*\*Note on TR → AZ 3-Round Unanimity (`5/5 = 100%`):* This reflects survivorship of complete 3-round items only — both TR → AZ items that experienced R1 ↔ R2 order reversals (`0048` and `0077`) independently failed in Round 3 (HTTP 503 and JSON truncation). Reporting only complete 3-round items would have hidden both conflicts; therefore, this report explicitly audits **all available pairs (`n = 8` for R1 ↔ R2)** and exports both `conflict_review.xlsx` (complete 3-round) and `conflict_review_all_available.xlsx` (all pairwise conflicts).
+
+### 2.4 Qualitative Discovery: Textbook Post-Hoc Rationalization Under Slot Swapping
+
+Inspecting analyst-only conflict logs (`results/p4/reduced_eval/analysis/{azj_tur,tur_azj}/conflicts_all_available.jsonl`) reveals **clear empirical evidence of why blind A/B swapping is essential**:
+
+1. **`azj_tur` / `flores200-devtest-0048` (raw `R1=A, R2=A, R3=A` → normalized `A, B, A`):**
+   - **Round 1:** Praised Slot A for preserving the explicit subject pronoun `'O'` ("Candidate B omits the subject").
+   - **Round 2 (swapped):** Praised Slot A (the exact candidate it just penalized!) and criticized Slot B for *"including the unnecessary pronoun 'O' at the start, which is often redundant in Turkish."*
+2. **`tur_azj` / `flores200-devtest-0048` (raw `R1=A, R2=A` → normalized `A, B`):**
+   - **Round 1:** Praised `'bildirib ki'` as *"more natural Azerbaijani phrasing"* while stating *"Both preserve meaning perfectly."*
+   - **Round 2 (swapped):** Criticized the exact same `'bildirib ki'` construction as *"repetitive ... slightly more clunky"* — again while stating *"Both preserve meaning perfectly."*
+3. **`tur_azj` / `flores200-devtest-0077` (raw `R1=B, R2=B` → normalized `B, A`):**
+   - **Round 1:** Called `'Tongan hakimiyyətinin'` *"slightly unnatural compared to 'Tonga səlahiyyətlilərinin'"*.
+   - **Round 2 (swapped):** Reversed completely, calling `'Tongan hakimiyyətinin'` *"more idiomatic in Azerbaijani"* and `'Tonga səlahiyyətlilərinin'` *"literal/clunky"*.
+4. **Zero-Tie Overconfidence (`0 / 52` ties or reviews):** Even when the judge's own explanation explicitly wrote *"Both preserve meaning perfectly"*, it still forced a decisive `A` or `B` label instead of returning `tie`.
+
+**Blind Bilingual Review Artifacts Generated (Zero Judge Leakage Verified):**
+- `results/p4/reduced_eval/analysis/azj_tur/conflict_review.xlsx` (2 items: `0040`, `0048`)
+- `results/p4/reduced_eval/analysis/azj_tur/conflict_review_all_available.xlsx` (2 items: `0040`, `0048`)
+- `results/p4/reduced_eval/analysis/tur_azj/conflict_review.xlsx` (0 items among complete 3-round subset)
+- `results/p4/reduced_eval/analysis/tur_azj/conflict_review_all_available.xlsx` (2 items: `0048`, `0077`)
+
+**Chart:** `results/p4/reduced_eval/charts/02_reduced_judge_coverage_and_consistency.png`
+
+---
+
+## 3. Step C: Human Calibration & Cohen's Kappa Status
+
+### Verification Result: **BLOCKED ON MISSING COMPLETED HUMAN WORKBOOKS**
+
+Checked workspace files under `data/calibration/`:
+- `data/calibration/review_azj_tur_completed.xlsx` — **NOT FOUND**
+- `data/calibration/review_tur_azj_completed.xlsx` — **NOT FOUND**
+- `data/calibration/calibration_review_azj_tur.xlsx` — frozen blank template (`0 / 100` filled)
+- `data/calibration/calibration_review_tur_azj.xlsx` — frozen blank template (`0 / 100` filled)
+- `data/calibration/calibration_review_azj_tur copy.xlsx` — inspected all sheets/rows: **completely blank** (`0 / 100` filled, `Reviewer = None`, `Date = None`)
+- `data/calibration/calibration_review_tur_azj copy.xlsx` — inspected all sheets/rows: **completely blank** (`0 / 100` filled, `Reviewer = None`, `Date = None`)
+
+In strict accordance with academic integrity rules, **no human annotations or Cohen's Kappa values were fabricated or estimated**.
+
+### Ready-to-Run Commands (Execute Immediately Once Completed Human Workbooks Are Placed)
+
+Once the bilingual human reviewer places the two completed Excel files at the required paths, run these exact commands (takes `< 2 seconds`, zero API calls, automatically matches only the valid Round 1 IDs `n = 10` for `azj_tur` and `n = 9` for `tur_azj`):
+
+```bash
+# 1. Forward direction (AZ -> TR, matched Round 1 n = 10)
+.venv/bin/python data/calibration/kappa.py \
+  --direction azj_tur \
+  --human data/calibration/review_azj_tur_completed.xlsx \
+  --judge results/p4/reduced_eval/azj_tur/gemini__gemma-4-26b-a4b-it/round1/round1_answers.jsonl \
+  --judge-packet results/p4/overnight_2026-12-13/full/judge/round1.jsonl \
+  --expected-ids results/p4/reduced_eval/matched_ids/azj_tur_r1_10.jsonl \
+  --allow-human-superset \
+  --out-dir results/p4/reduced_eval/calibration/azj_tur
+
+# 2. Reverse direction (TR -> AZ, matched Round 1 n = 9)
+.venv/bin/python data/calibration/kappa.py \
+  --direction tur_azj \
+  --human data/calibration/review_tur_azj_completed.xlsx \
+  --judge results/p4/reduced_eval/tur_azj/gemini__gemma-4-26b-a4b-it/round1/round1_answers.jsonl \
+  --judge-packet results/p4/reverse_tur_azj/judge/round1.jsonl \
+  --expected-ids results/p4/reduced_eval/matched_ids/tur_azj_r1_9.jsonl \
+  --allow-human-superset \
+  --out-dir results/p4/reduced_eval/calibration/tur_azj
+```
+
+Each command writes `kappa.json`, `confusion_matrix.csv`, `disagreements.jsonl`, and `KAPPA.md` with primary 4-category Cohen's κ, resolved 3-category / decisive A/B sensitivity checks, and explicit handling of degenerate/undefined κ cases.
+
+---
+
+## 4. Mathematical Scalability Projections & Simulated Scenarios
+
+**Measured Telemetry Anchor (NOT simulated):** Prior continuous production run on `gemma-4-26b-a4b-it` (Free Tier) completed `58` valid Round 1 judgments across `113` API attempts (`49` HTTP 503 errors = `43.36%` attempt error rate; `1.9483` attempts/judgment) in `827.24` seconds (`4.207` judgments/min; `14.26` s/judgment; median successful call latency `5.59s`, mean `7.73s`, p90 `15.09s`; mean `822.1` input / `120.9` output tokens in R1; weighted 3-round mean `851.4` input / `120.9` output tokens; **\$0.00 cost**).
+
+All rows below are **mathematical extrapolations or simulated scenarios — NOT executed benchmarks** (full details in `results/p4/reduced_eval/SCALABILITY_PROJECTIONS.md`):
+
+| Scale (Examples → 3-Round Judgments) | Projected Valid Tokens (In / Out) | Optimistic *(Simulated: 5% 503, 11.5 j/m)* | Observed *(Projected: 43.4% 503, 4.21 j/m)* | Pessimistic *(Simulated: 60% 503, 2.0 j/m)* | Gemma Free Cost | Counterfactual Paid `gemini-3.5-flash-lite` (Std / Batch) |
+| --- | --- | --- | --- | --- | ---: | --- |
+| **20 ex. → 60 j.** *(Reduced PoC)* | 51.1K / 7.3K | 0.09 h (64 att.) | **0.24 h (117 att.)** | 0.50 h (150 att.) | \$0.00 | \$0.034 / \$0.017 |
+| **100 ex. → 300 j.** *(1-dir Calib.)* | 255.4K / 36.3K | 0.43 h (316 att.) | **1.19 h (585 att.)** | 2.50 h (750 att.) | \$0.00 | \$0.167 / \$0.084 |
+| **500 ex. → 1,500 j.** *(Half Dir.)* | 1.28M / 181.3K | 2.17 h (1,579 att.) | **5.94 h (2,923 att.)** | 12.50 h (3,750 att.) | \$0.00 | \$0.836 / \$0.418 |
+| **1,012 ex. → 3,036 j.** *(1 Full Dir.)* | 2.58M / 367.0K | 4.40 h (3,196 att.) | **12.03 h (5,916 att.)** | 25.30 h (7,590 att.) | \$0.00 | \$1.693 / \$0.847 |
+| **2,024 ex. → 6,072 j.** *(Both Full Dirs.)* | 5.17M / 734.0K | 8.80 h (6,392 att.) | **24.05 h (11,831 att.)** | 50.60 h (15,180 att., **2 days**) | \$0.00 | \$3.386 / \$1.693 |
+
+**Engineering Implication:** While Free-Tier Gemma (`14,400 RPD`) has zero dollar cost, sustained HTTP 503 contention (`43.36%`) makes a full `6,072`-judgment run take **~24.05 continuous hours** at observed throughput (and `50.6` hours / `2` quota days under peak congestion), justifying both our resumable content-addressed cache + 503 circuit breaker and the reduced-scope PoC decision. In contrast, the same full `6,072`-judgment workload on paid `gemini-3.5-flash-lite` Batch API would cost approximately **\$1.69** (counterfactual estimate only; billing not activated).
+
+**Chart:** `results/p4/reduced_eval/charts/03_scalability_projections.png`
+
+---
+
+## 5. Statistical & Methodological Limitations
+
+1. **Small Reduced-Scope Sample Size (`n = 10` / direction):** Exact Clopper-Pearson 95% confidence intervals are wide (`8/10 = 80.0%` → `[44.4%, 97.5%]`; `6/8 = 75.0%` → `[34.9%, 96.8%]`). These figures validate the end-to-end judging/audit pipeline and demonstrate concrete failure modes (position bias, zero-tie overconfidence), **not** population-level statistical significance over the `1,012`-item FLORES-200 `devtest` set.
+2. **Incomplete Coverage & Non-Random Missingness (`8 / 60 = 13.3%` missing):** Six failures were server-side HTTP 503 / circuit-breaker stops (likely independent of content), but two `tur_azj` failures (`0031` R2 and `0077` R3) were JSON truncation errors under `maxOutputTokens = 256`, which selectively affects items eliciting longer explanations. Furthermore, both `tur_azj` R1 ↔ R2 conflict items happened to miss Round 3, illustrating why pairwise matched denominators must be reported alongside complete 3-round counts.
+3. **Blind A/B Slots Remain Un-Decoded:** Because `PRIVATE_route_key.jsonl` was intentionally never accessed and human calibration is not yet finalized, raw `A` vs. `B` counts cannot be interpreted as Direct vs. English-Pivot win rates.
+4. **Zero-Tie / Zero-Review Calibration:** `gemma-4-26b-a4b-it` returned `0 / 52` `tie` or `review` decisions, even when its own rationales stated both translations preserved meaning equally. Future prompt iterations (after freezing this experiment) or higher-capacity/council judges should explicitly penalize spurious tie-breaking.
+5. **Single Judge Model & Pending Human κ:** Only `gemma-4-26b-a4b-it` was run on the reduced subset (plus `gemini-3.5-flash-lite` on the 3-item dev pilot). Human-judge Cohen's κ remains pending external delivery of the completed bilingual Excel workbooks.
+
+---
+
+## 6. Presentation Asset Index (Ready for P4-05)
+
+- **Main Summary Report:** `results/p4/reduced_eval/FINAL_REPORT.md`
+- **Scalability Analysis:** `results/p4/reduced_eval/SCALABILITY_PROJECTIONS.md` & `scalability_projections.json`
+- **Matched Metrics JSON:** `results/p4/reduced_eval/analysis/matched_summary.json`
+- **Per-Direction 3-Round Analyses:**
+  - `results/p4/reduced_eval/analysis/azj_tur/ANALYSIS.md`
+  - `results/p4/reduced_eval/analysis/tur_azj/ANALYSIS.md`
+- **Blind Bilingual Conflict Review Workbooks:**
+  - `results/p4/reduced_eval/analysis/azj_tur/conflict_review_all_available.xlsx` (2 flagged items)
+  - `results/p4/reduced_eval/analysis/tur_azj/conflict_review_all_available.xlsx` (2 flagged items)
+- **Presentation Charts (200 DPI PNG):**
+  - `results/p4/reduced_eval/charts/01_full_dataset_automatic_metrics.png`
+  - `results/p4/reduced_eval/charts/02_reduced_judge_coverage_and_consistency.png`
+  - `results/p4/reduced_eval/charts/03_scalability_projections.png`

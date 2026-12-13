@@ -1,0 +1,23 @@
+{
+  "examples_per_direction": 10,
+  "directions": [
+    "azj_tur",
+    "tur_azj"
+  ],
+  "rounds": [
+    1,
+    2,
+    3
+  ],
+  "total_target_judgments": 60,
+  "selection_rule": "First 10 IDs of data/flores200/calibration_ids.jsonl (itself frozen pre-output by lowest SHA256(calibration-20261213:ID), sorted ID order). Selected strictly without inspecting any judge decisions or human ratings.",
+  "source_calibration_file": "data/flores200/calibration_ids.jsonl",
+  "source_calibration_sha256": "99230f48d2a69bbeb0a5c6565ef6d98a836fb7e9c49f5bace578820b7e6dc0d9",
+  "subset_sha256": "e75caedd2cee6097ede0e9463bc46e6c97192c2a500f2079a9c121b6b0858d72",
+  "existing_reusable_judgments_in_cache": {
+    "azj_tur_round1": 10,
+    "remaining_new_judgments_needed": 50
+  },
+  "frozen_at": "2026-12-13T13:45:58.052412+00:00",
+  "statistical_limitation": "Academic proof-of-concept reduced sample (10/1,012 = 0.99% of devtest per direction; 10/100 = 10% of frozen calibration set). Wide confidence intervals; not generalizable as a full-population benchmark."
+}
