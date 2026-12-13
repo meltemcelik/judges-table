@@ -1,32 +1,33 @@
 {
   "seed": 20261213,
+  "rules": "data/flores200/traps.py",
   "traps": {
     "azj_tur": {
       "available": {
         "antonym": 349,
-        "omission": 141,
-        "number": 256,
-        "negation": 82
+        "number": 254,
+        "negation": 68,
+        "omission": 22
       },
       "written": {
         "number": 150,
-        "negation": 82,
+        "negation": 68,
         "antonym": 150,
-        "omission": 141
+        "omission": 22
       }
     },
     "tur_azj": {
       "available": {
-        "number": 270,
-        "antonym": 394,
-        "omission": 207,
-        "negation": 70
+        "number": 268,
+        "antonym": 304,
+        "negation": 58,
+        "omission": 43
       },
       "written": {
         "number": 150,
-        "negation": 70,
+        "negation": 58,
         "antonym": 150,
-        "omission": 150
+        "omission": 43
       }
     }
   },
@@ -41,8 +42,8 @@
     "calibration_manifest.jsonl": "7b4b02a5979463868c7dd2672e3450df36b4298a7ce07a2af433286bdf058a81",
     "eng_devtest.jsonl": "51c1f316314c7f348ec7179a17d01003b58c626f580d31532e8fe2318b75a739",
     "eng_devtest.jsonl.manifest.jsonl": "0d113c93d5315bf00c52e4b6547b512a985075f3c48c00237bc47efc4f47173c",
-    "traps_azj_tur.jsonl": "43a5e418419c35e5c8f93604c5603a6226369b43dae81647b78da49775773c78",
-    "traps_tur_azj.jsonl": "1b8f43c160fa6fffacc50ccc173985df5123cfcb9ad0c2fc304b6122abef5b29",
+    "traps_azj_tur.jsonl": "97272572ae4ebd1a2bec0d0042b7dee3af74d21bb7adacd31dd5649c31d8b4a3",
+    "traps_tur_azj.jsonl": "a175cb5e575b15e504b30f48996108e0428a7b457b34d6510f5577068a841ec3",
     "tur_azj_dev.jsonl": "8412790e7d7fe8ae9511a0ba8f56f048da674d11e3405ce934188c94be043f9d",
     "tur_azj_dev.jsonl.manifest.jsonl": "2c2f758938f53bc7a4d95b41eea81a85e9eac8c5740211839eea926863be8aeb",
     "tur_azj_devtest.jsonl": "b8591688e572bfeb17c7d80658a51adb417f9fcbc5e2a2ec9d1487abe93e3eb2",

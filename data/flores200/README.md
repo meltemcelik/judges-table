@@ -32,13 +32,20 @@ after checking that the archive's `azj_Latn` and `tur_Latn` devtest files have t
 | `eng_devtest.jsonl` | FLORES English of every test ID, to check the generated pivot English (step 1) against; never a judge input |
 | `traps_azj_tur.jsonl`, `traps_tur_azj.jsonl` | rule-based meaning-error traps (number, negation, antonym, omission) on the target side of dev items, at most 150 per type |
 | `traps_check.xlsx` | every trap with `meaning_changed` / `grammatical` columns for the team's manual check; a trap is ground truth only after a speaker marks `meaning_changed = Y` |
+| `traps_check_ai_sample.xlsx` | AI-assisted pre-check of 80 traps (10 per type and direction): meaning changed 80/80, grammatical 77/80; **AI labels, to be confirmed by a team member** in the human columns |
 | `p4_data_stats.json` | trap counts and file hashes |
 
 ```sh
 python -m data.flores200.build_p4_data --flores-dir PATH/flores200_dataset
 # or let it download the official archive:
 python -m data.flores200.build_p4_data --download-to ../flores-cache
+# rebuild only the traps from the committed dev files after a rule change:
+python -m data.flores200.build_p4_data --traps-only
 ```
+
+The trap rules were revised once after a look at the first output (suffix after a changed number,
+negation next to *hiç/heç*, *yok etmek*, contrastive *X yox, Y*, omissions that cut a sentence);
+the current files come from the revised rules in `traps.py`.
 
 The calibration IDs are direction-independent and were frozen before any output, so the same 100
 IDs serve the reverse direction. The bilingual review sheet is in `data/calibration/`.

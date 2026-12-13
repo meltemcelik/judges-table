@@ -21,6 +21,8 @@ was frozen from (same source and reference SHA-256).
 Usage (from the repository root; downloads the official archive if --flores-dir is not given):
     python -m data.flores200.build_p4_data --flores-dir PATH/flores200_dataset
     python -m data.flores200.build_p4_data --download-to ../flores-cache
+    # rebuild only the traps from the committed dev files (no archive needed; replaces the trap files)
+    python -m data.flores200.build_p4_data --traps-only
 """
 import argparse
 import json
@@ -155,10 +157,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--flores-dir", help="unpacked flores200_dataset folder")
     ap.add_argument("--download-to", help="download and unpack the official archive here")
+    ap.add_argument("--traps-only", action="store_true",
+                    help="rebuild traps, the check sheet and the stats from the committed dev files")
     ap.add_argument("--out", default=str(HERE))
     args, _ = ap.parse_known_args(argv)
+    if args.traps_only:
+        build_traps(Path(args.out), overwrite=True)
+        return
     if not (args.flores_dir or args.download_to):
-        raise SystemExit("give --flores-dir or --download-to")
+        raise SystemExit("give --flores-dir, --download-to or --traps-only")
     root = Path(args.flores_dir) if args.flores_dir else download(args.download_to)
     out = Path(args.out)
 
@@ -179,19 +186,27 @@ def main(argv=None):
         save(str(eng_path) + ".manifest.jsonl", [{"examples": len(eng), "english_sha256": digest(lang_file(root, "eng_Latn", "devtest")),
                                                   "inputs_sha256": digest(eng_path), "use": "pivot step-1 diagnosis only, never a judge input"}])
 
-    stats = {"seed": SEED, "traps": {}}
+    build_traps(out, overwrite=False)
+
+
+def build_traps(out, overwrite):
+    forward_dev, reverse_dev = read_jsonl(out / "azj_tur_dev.jsonl"), read_jsonl(out / "tur_azj_dev.jsonl")
+    stats = {"seed": SEED, "rules": "data/flores200/traps.py", "traps": {}}
     traps_by_dir = {}
     for direction, rows, lang in (("azj_tur", forward_dev, "tur_Latn"), ("tur_azj", reverse_dev, "azj_Latn")):
         path = out / f"traps_{direction}.jsonl"
         traps, available = make_traps(rows, direction, lang)
+        if overwrite and path.exists():
+            path.unlink()
         if not path.exists():
             save(path, traps)
         traps_by_dir[direction] = read_jsonl(path)
         stats["traps"][direction] = {"available": available, "written": dict(Counter(t["type"] for t in traps_by_dir[direction]))}
     check_path = out / "traps_check.xlsx"
+    if overwrite and check_path.exists():
+        check_path.unlink()
     if not check_path.exists():
         write_trap_check(traps_by_dir, check_path)
-
     stats["files"] = {p.name: digest(p) for p in sorted(out.glob("*.jsonl"))}
     (out / "p4_data_stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(stats["traps"], indent=1))
