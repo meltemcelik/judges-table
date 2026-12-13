@@ -17,7 +17,7 @@ The forward baseline (North Azerbaijani → Turkish, direct and English pivot) i
 ## Results (frozen FLORES-200 devtest, 1,012 items per direction)
 
 Full tables: `results/p4/beyond_bleu/SCORES.md`; checks: `results/p4/cross_group/*/report.md`;
-adapter training record: `results/p4/adapter/TRAIN_RECORD.json`.
+adapter training record: `results/p4/adapter/TRAIN_RECORD.json`; adapter weights: `results/p4/adapter/weights/`.
 
 | | AZ → TR direct | AZ → TR pivot | AZ → TR adapter | TR → AZ direct | TR → AZ pivot | TR → AZ adapter |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
