@@ -14,23 +14,44 @@ The forward baseline (North Azerbaijani → Turkish, direct and English pivot) i
 | `colab_p4_member2.ipynb` | the whole run on a Colab T4 |
 | `../../tests/test_translate_p4.py` | routes, resume, blind packets, number matching, analysis, cross-group report, training-data decontamination (fake translator, no download) |
 
-## First results on the forward direction
+## Results (frozen FLORES-200 devtest, 1,012 items per direction)
 
-`beyond_bleu.py` and `cross_group_test.py` were run on `results/p4/overnight_2026-12-13/full/translations.jsonl` (outputs in `results/p4/beyond_bleu/` and `results/p4/cross_group/azj_tur/`; the Colab run replaces them with both directions). spBLEU needs one download and is added by the Colab run:
+Full tables: `results/p4/beyond_bleu/SCORES.md`; checks: `results/p4/cross_group/*/report.md`;
+adapter training record: `results/p4/adapter/TRAIN_RECORD.json`.
 
-| | Direct | Pivot |
-| --- | ---: | ---: |
-| BLEU / chrF++ | 12.87 / 42.38 | 12.63 / 41.93 |
-| Paired bootstrap, direct − pivot | BLEU +0.24 (p = 0.24), chrF++ +0.45 (p = 0.046) | |
-| Items losing a digit number of the source (1,012) | 9 | 18 |
-| Outputs shorter than half the reference | 3 | 11 |
-| Repetition loops | 3 | 0 |
+| | AZ → TR direct | AZ → TR pivot | AZ → TR adapter | TR → AZ direct | TR → AZ pivot | TR → AZ adapter |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BLEU | 12.87 | 12.63 | 12.12 | 11.05 | 10.61 | 11.61 |
+| spBLEU | 21.12 | 20.93 | 20.64 | 19.04 | 18.75 | 19.92 |
+| chrF++ | 42.38 | 41.93 | 42.45 | 38.63 | 38.15 | 40.01 |
+| Items losing a digit number of the source | 9 | 18 | 9 | 16 | 22 | 9 |
 
-The pivot drops a source number twice as often, and 11 of its 18 losses already happen in the
-English step (for example the year 2013 and a "25-minute" meeting disappear in English). The direct
-route's 3 loops are the length-capped items listed in `generation_warnings.jsonl`. Number matching
-is a heuristic: a clock time rewritten as "10 p.m." counts as lost, and spelled-out ordinals are not
-matched.
+Paired bootstrap (1,000 resamples), *p* = share of resamples where the first system is not better:
+
+| Comparison | AZ → TR | TR → AZ |
+| --- | --- | --- |
+| direct − pivot, BLEU | +0.24 (p = 0.24) | +0.44 (p = 0.038) |
+| direct − pivot, chrF++ | +0.45 (p = 0.046) | +0.49 (p = 0.015) |
+| adapter − direct, BLEU | −0.75 (p = 0.995, worse) | +0.56 (p = 0.013) |
+| adapter − direct, chrF++ | +0.08 (p = 0.33) | +1.38 (p < 0.001) |
+
+**Findings.**
+- The direct route is at least as good as the pivot in both directions and significantly better into
+  Azerbaijani; into Turkish, BLEU cannot separate the routes (the reason the judge is needed).
+- The pivot loses facts: a digit number of the source disappears more often through English
+  (18 vs 9 items into Turkish, 22 vs 16 into Azerbaijani). Where the pivot loses by more than 5
+  chrF++, its English step is below average (chrF++ 47.5 vs 50.4 and 57.9 vs 60.2 against the FLORES
+  English), so many pivot errors start in step 1. Turkish → English is much easier for NLLB than
+  Azerbaijani → English (step-1 BLEU 36.4 vs 23.1).
+- The tagged adapter (LoRA r = 16, 1.39% of the parameters, 10,755 OPUS TED2020 pairs, 15 minutes on
+  a T4, best step 1,000 of 1,345 on FLORES dev) helps where the base model is weaker: into
+  Azerbaijani chrF++ +1.38 and fewer lost numbers (9 vs 16); into Turkish it gives no gain and a lower
+  BLEU. Dev scores fell after step 1,000, a sign of over-fitting on the small, out-of-domain data.
+- Cross-group test on the announcement's example pair (Arabic → Indonesian, first 100 devtest items):
+  6 lost numbers on both routes, 4 of the pivot's already in the English step.
+
+Number matching is a heuristic: a clock time rewritten as "10 p.m." counts as lost, and spelled-out
+ordinals are not matched. Length-capped outputs stay in all scores (`generation_warnings.jsonl`).
 
 ## Run
 

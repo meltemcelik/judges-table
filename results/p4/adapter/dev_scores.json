@@ -1,0 +1,22 @@
+{
+  "before": {
+    "tur_Latn-azj_Latn": {
+      "BLEU": 10.52,
+      "chrF++": 38.2
+    },
+    "azj_Latn-tur_Latn": {
+      "BLEU": 12.04,
+      "chrF++": 42.4
+    }
+  },
+  "best": {
+    "tur_Latn-azj_Latn": {
+      "BLEU": 10.54,
+      "chrF++": 39.17
+    },
+    "azj_Latn-tur_Latn": {
+      "BLEU": 12.21,
+      "chrF++": 43.2
+    }
+  }
+}

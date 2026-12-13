@@ -148,13 +148,21 @@ review sheet with the kappa script. Details are in her contribution file.
 - `cross_group_test.py` (bonus): language-independent checks any group can run on its pair.
 - `colab_p4_member2.ipynb` and `tests/test_translate_p4.py` (fake translator, no download).
 
-**First results, forward direction (1,012 frozen items).** Direct vs pivot: BLEU 12.87 vs 12.63
-(paired bootstrap p = 0.24, not significant), chrF++ 42.38 vs 41.93 (p = 0.046). The pivot loses a
-digit number of the source on 18 items, the direct route on 9; 11 of the pivot's 18 losses already
-happen in the English step. Outputs shorter than half the reference: 3 direct, 11 pivot; the direct
-route has 3 repetition loops (the length-capped items). On the items where the pivot loses by more
-than 5 chrF++, the generated English is worse than average (step-1 chrF++ 47.5 vs 50.4).
-[TBD after the Colab run: reverse direction, adapter and COMET.]
+**Results (frozen FLORES-200 devtest, 1,012 items per direction).** I ran the reverse direction,
+the adapter and all analyses on a Colab T4 on 13 Dec.
+- Direct vs pivot: Azerbaijani → Turkish BLEU 12.87 vs 12.63 (paired bootstrap p = 0.24), chrF++
+  42.38 vs 41.93 (p = 0.046); Turkish → Azerbaijani BLEU 11.05 vs 10.61 (p = 0.038), chrF++ 38.63 vs
+  38.15 (p = 0.015). The direct route is never worse and is significantly better into Azerbaijani.
+- Facts: a digit number of the source is lost on 9 direct vs 18 pivot outputs into Turkish and 16 vs
+  22 into Azerbaijani. Where the pivot loses by more than 5 chrF++, its English step is below average,
+  so many pivot errors start in step 1.
+- Bonus adapter (LoRA, 1.39% of the parameters, 10,755 OPUS TED2020 pairs, 15 minutes): into
+  Azerbaijani chrF++ +1.38 (p < 0.001), BLEU +0.56 (p = 0.013) and 9 instead of 16 lost numbers; into
+  Turkish no gain (chrF++ +0.08, BLEU −0.75). Dev scores fell after step 1,000 of 1,345 (over-fitting
+  on small out-of-domain data), so step 1,000 was kept.
+- Bonus cross-group test: run on both of our directions and on Arabic → Indonesian (100 items).
+- The reverse direction's judge packets (three rounds) are ready in `results/p4/reverse_tur_azj/judge/`;
+  the private A/B key is kept outside the repository for the analyst.
 
 ## Attribution limitations
 

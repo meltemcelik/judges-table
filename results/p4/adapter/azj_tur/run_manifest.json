@@ -1,0 +1,10 @@
+{
+  "inputs": "data/flores200/azj_tur_devtest.jsonl",
+  "inputs_sha256": "adf95f219c6ff6688f1a0e5ea297836ce7abc48d3a6bce93db648a73f7a31385",
+  "source_lang": "azj_Latn",
+  "target_lang": "tur_Latn",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": "/content/runs/lora_az_tr/adapter",
+  "limit": null,
+  "translations_sha256": "1d5a2f4ac4055618430135c498625501b120705371638190f1aa8f684611baf3"
+}
