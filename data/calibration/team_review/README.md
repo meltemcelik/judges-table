@@ -1,8 +1,10 @@
-# Blind bilingual team review
+# Blind independent bilingual team review
 
 `review_azj_tur_team.xlsx` and `review_tur_azj_team.xlsx` contain 100 choices and reasons per direction.
 The team confirms through Beyza that the decisions were collected blind, using the source and A/B
 candidates without reference translations, route identities or judge answers.
+Beyza also confirms on behalf of the reviewers that their choices were made independently, without
+consulting prior suggestions or judge responses. This protocol statement is based on the team's confirmation.
 
 Protocol classification follows the team's confirmation. References to direct/pivot or reference
 translations in the saved explanations alone do not establish what was visible when choices were made.

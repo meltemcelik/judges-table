@@ -130,7 +130,7 @@ Inspecting analyst-only conflict logs (`results/p4/reduced_eval/analysis/{azj_tu
 
 Both 100-item review sheets were filled by the team (Nila et al.) and stored at
 `data/calibration/team_review/review_{azj_tur,tur_azj}_team.xlsx` (built on copies of the frozen templates, which are unchanged).
-The team confirms through Beyza that the decisions were collected **blind**, without reference translations, route identities or judge answers.
+The team confirms through Beyza that the decisions were collected **blind and independently**, without reference translations, route identities, prior suggestions or judge answers.
 Protocol classification follows that confirmation; see `data/calibration/team_review/README.md`.
 
 κ is computed on the matched Round-1 IDs only (`--allow-human-superset`), in Round-1 A/B space, against `gemma-4-26b-a4b-it` Round 1.

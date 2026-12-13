@@ -1,5 +1,5 @@
 {
-  "protocol": "blind_bilingual_team_review",
+  "protocol": "blind_independent_bilingual_team_review",
   "protocol_confirmation_source": "Beyza, on behalf of the team",
   "protocol_confirmation_date": "2026-12-13",
   "reference_visible_during_decisions": false,
@@ -7,5 +7,7 @@
   "judge_answers_visible_during_decisions": false,
   "protocol_independently_audited": false,
   "explanation_addition_timing": "not independently verified",
-  "supersedes": "Classification inferred from wording in saved explanations"
+  "supersedes": "Classification inferred from wording in saved explanations",
+  "independent_decisions_confirmed_by_team": true,
+  "prior_suggestions_visible_during_decisions": false
 }
