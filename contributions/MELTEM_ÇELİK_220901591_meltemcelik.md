@@ -102,8 +102,9 @@ splits with hashes, automatic traps with a manual check, documented counts).
   from the committed dev files: 390 for azj→tur (number 150, negation 68, antonym 150, omission 22)
   and 401 for tur→azj (number 150, negation 58, antonym 150, omission 43).
 - `traps_check_ai_sample.xlsx`: an AI-assisted pre-check of 80 traps (10 per type and direction):
-  meaning changed 80/80, grammatical 77/80. These are AI labels, not a human annotation; a team member
-  must confirm them in the sheet's human columns before they are reported.
+  meaning changed 80/80, grammatical 77/80. On 13 Dec Berk Ötün went through all 80 rows with the AI
+  suggestions and confirmed them (same result; the note on row 24 was corrected: the trap is Azerbaijani).
+  This is a confirmation of the AI pre-check, not an independent human annotation.
 - `data/calibration/`: the blind bilingual review sheet for the 100 calibration items (round-1 A/B
   order, no system names, reference or judge answers) and `kappa.py` for Cohen's kappa between
   reviewers and judge round 1, following the frozen tie/review policy.
