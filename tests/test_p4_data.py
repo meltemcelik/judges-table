@@ -70,3 +70,24 @@ def test_trap_rules():
     assert traps.trap_antonym("O, şəhərin şimal hissəsində yaşayır.", "azj_Latn", r) == "O, şəhərin cənub hissəsində yaşayır."
     assert traps.trap_number("Burada 3 kitab var.", "azj_Latn", r) != "Burada 3 kitab var."
     assert traps.trap_omission("Bakan açıklama yaptı, ancak ayrıntı vermedi.", "tur_Latn", r) is None
+
+
+def test_trap_rules_avoid_known_grammar_breaks():
+    import random
+    r = random.Random(0)
+    assert traps.trap_number("bir oyuncunun COVID-19 testi", "tur_Latn", r) is None
+    assert traps.trap_number("ışığın yüzde 90'ını yansıtır.", "tur_Latn", r) == "ışığın yüzde 190'ını yansıtır."
+    assert traps.trap_negation("her şeyi yok edebilirler.", "tur_Latn", r) is None
+    assert traps.trap_negation("Mənzildə heç kəs yox idi.", "azj_Latn", r) is None
+    assert traps.trap_negation("Sadece http'yi değil bütün trafiği yönlendirir.", "tur_Latn", r) is None
+    assert traps.trap_omission("Çoğu aile hostellerde konaklar, fakat bazı hosteller özel odalara sahiptir.",
+                               "tur_Latn", r) == "Çoğu aile hostellerde konaklar."
+    assert traps.trap_omission("İki kenarı vardır. İki kenar, eğik olduğunda bile iyi tutar.", "tur_Latn", r) is None
+
+
+def test_trap_rules_second_round():
+    import random
+    r = random.Random(0)
+    assert "100 10 " not in (traps.trap_number("təxminən 100 000 taino öldürdülər.", "azj_Latn", r) or "")
+    assert traps.trap_negation("təkcə vandalizmə görə yox, icazəsiz girişə görə", "azj_Latn", r) is None
+    assert traps.trap_omission("La Leona, San Pedrillo, ve Los Patos kamp imkanı sunar.", "tur_Latn", r) is None
