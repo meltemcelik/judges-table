@@ -165,6 +165,9 @@ the adapter and all analyses on a Colab T4 on 13 Dec.
 - Bonus cross-group test: run on both of our directions and on Arabic → Indonesian (100 items).
 - The reverse direction's judge packets (three rounds) are ready in `results/p4/reverse_tur_azj/judge/`;
   the private A/B key is kept outside the repository for the analyst.
+- Trap check (Member 1's part): I confirmed the AI pre-check of 80 traps row by row with the AI
+  suggestions visible (meaning changed 80/80, grammatical 77/80; rows 24, 32 and 76 are ungrammatical)
+  and corrected the AI note on row 24. It is a confirmation, not an independent annotation.
 
 ## Attribution limitations
 
