@@ -1,0 +1,14 @@
+{
+  "direction": "tur_azj",
+  "assigned_reviewer": "Nila",
+  "recorded_at_utc": "2026-12-13T18:21:45.729926+00:00",
+  "review_protocol": "ai_assisted_reference_visible",
+  "ai_choices_recorded": 100,
+  "reasons_recorded": 100,
+  "human_confirmation_status": "pending",
+  "individual_human_choices_recorded": 0,
+  "kappa_computed": false,
+  "forward_approval_transferred": false,
+  "workbook_sha256": "1422cf02893aae9ef19aeb40e1d836f6c7713e723a02ba4787f086cd047da930",
+  "annotations_sha256": "9bcc477597eaac496acff79df2b4ce6594ecdde7fdb40bc176f8302293669eec"
+}
