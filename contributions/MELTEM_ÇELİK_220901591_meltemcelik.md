@@ -91,6 +91,19 @@ splits with hashes, automatic traps with a manual check, documented counts).
   checks that the archive matches the frozen test set's hashes and never overwrites a file.
 - `data/flores200/traps.py`: number, negation, antonym and omission rules for Turkish and
   Azerbaijani, with `traps_check.xlsx` for the team's manual check before any trap is used.
+- Generated on Colab from the official archive (hashes matched the frozen forward test set):
+  `tur_azj_devtest.jsonl` (1,012, exact mirror of the forward set), two dev sets (997 each) and
+  `eng_devtest.jsonl` (1,012).
+- Trap rule revision: a first look at the generated traps showed grammar breaks (a wrong suffix
+  after a changed number, negation flipped next to *hiç/heç*, the idioms *yok etmek* and contrastive
+  *X yox, Y*, omissions that cut a sentence in half). The rules were tightened (numbers with a case
+  suffix keep their last two digits, names such as COVID-19 are skipped, those negation contexts are
+  skipped, an omission only drops a clause that starts with a conjunction) and the traps were rebuilt
+  from the committed dev files: 390 for azj→tur (number 150, negation 68, antonym 150, omission 22)
+  and 401 for tur→azj (number 150, negation 58, antonym 150, omission 43).
+- `traps_check_ai_sample.xlsx`: an AI-assisted pre-check of 80 traps (10 per type and direction):
+  meaning changed 80/80, grammatical 77/80. These are AI labels, not a human annotation; a team member
+  must confirm them in the sheet's human columns before they are reported.
 - `data/calibration/`: the blind bilingual review sheet for the 100 calibration items (round-1 A/B
   order, no system names, reference or judge answers) and `kappa.py` for Cohen's kappa between
   reviewers and judge round 1, following the frozen tie/review policy.
