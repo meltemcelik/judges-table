@@ -160,6 +160,8 @@ the adapter and all analyses on a Colab T4 on 13 Dec.
   Azerbaijani chrF++ +1.38 (p < 0.001), BLEU +0.56 (p = 0.013) and 9 instead of 16 lost numbers; into
   Turkish no gain (chrF++ +0.08, BLEU −0.75). Dev scores fell after step 1,000 of 1,345 (over-fitting
   on small out-of-domain data), so step 1,000 was kept.
+  The trained adapter weights (34.7 MB, sha256 `a577c5e7…`) are in `results/p4/adapter/weights/`
+  with a README on loading them on the frozen checkpoint.
 - Bonus cross-group test: run on both of our directions and on Arabic → Indonesian (100 items).
 - The reverse direction's judge packets (three rounds) are ready in `results/p4/reverse_tur_azj/judge/`;
   the private A/B key is kept outside the repository for the analyst.
@@ -168,7 +170,7 @@ the adapter and all analyses on a Colab T4 on 13 Dec.
 
 The seq2seq code, the Project 4 code and data additions, unit tests, notebooks and this text were
 prepared with AI assistance under my direction. I ran all training, generation, evaluation and plotting myself on Google Colab, checked the
-logs and results, and committed the work from my own GitHub account. The model is a small baseline
+logs and results, and committed the work from my own GitHub account. The seq2seq model of the first (Tatoeba) version is a small baseline
 trained from scratch on Tatoeba only; it is not meant to compete with pretrained MT systems. Dev BLEU
 for model selection uses greedy decoding on 2,000 dev sources, while test results use beam 8, so the
 two numbers are not directly comparable. Each configuration was trained for a fixed 12 epochs because

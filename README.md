@@ -79,7 +79,7 @@ proposal from the instructor's required baseline and optional extensions.
 - [x] Implement the stateless, cached, resumable judge infrastructure and offline mock pilot check ([guide](src/deciders/README.md)).
 - [x] Freeze the reverse-direction test set, the dev sets and the target-side traps from the same archive ([guide](data/flores200/README.md)).
 - [ ] Confirm the AI pre-check of 80 traps (`data/flores200/traps_check_ai_sample.xlsx`).
-- [x] Go beyond BLEU on the forward direction: spBLEU, chrF++, paired bootstrap, pivot step 1 and lost numbers ([Member 2 guide](src/translate/README.md)).
+- [x] Go beyond BLEU in both directions: spBLEU, chrF++, paired bootstrap, pivot step 1 and lost numbers ([Member 2 guide](src/translate/README.md)).
 - [x] Bonuses (Member 2): reverse direction Turkish → Azerbaijani with its own pivot and judge packets, own tagged LoRA adapter, cross-group test ([results](src/translate/README.md#results-frozen-flores-200-devtest-1012-items-per-direction)).
 - [ ] Run the three blinded judge rounds for the reverse direction (`results/p4/reverse_tur_azj/judge/`).
 
